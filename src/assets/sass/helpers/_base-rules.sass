@@ -1,0 +1,333 @@
+.v-application
+  font-family: 'e-Ukraine' !important
+
+html
+  font-size: 62.5%
+
+body
+  // font-size: 1.6rem
+  font-size: 14px
+  font-weight: 400
+  color: $black
+  letter-spacing: 0.02em
+  font-family: 'e-Ukraine' !important
+
+.router-link-black
+  color: $black
+
+.login__block
+  display: flex
+  align-items: center
+  gap: 1.6rem
+  cursor: pointer
+  margin-left: auto
+
+.custom-link
+  font-size: 24px
+  &:hover
+    text-decoration-line: underline
+    cursor: pointer
+  & h5
+    font-size: 16px
+// Titles
+
+.title-h1
+  font-size: 6.4rem
+  line-height: 7.6rem
+  font-weight: 400
+  letter-spacing: 0.02em
+  @include s
+    font-size: 4.8rem
+    line-height: 6.4rem
+  @include xs
+    font-size: 2.4rem
+    line-height: 3.6rem
+
+.title-h2
+  font-size: 3.2rem
+  line-height: 4.5rem
+  font-weight: 400
+  @include xs
+    font-size: 3.6rem
+    line-height: 5.4rem
+  @include xxs
+    font-size: 2.0rem
+    line-height: 3.2rem 
+
+.title-h3
+  font-size: 4.8rem
+  line-height: 6.4rem
+  font-weight: 400
+  @include xs
+    font-size: 2.4rem
+    line-height: 3.6rem
+  @include xxs
+    font-size: 1.8rem
+    line-height: 2.4rem 
+
+.title-h4
+  font-size: 2.8rem
+  line-height: 3.2rem
+  font-weight: 400
+  @include xs
+    font-size: 2rem
+    line-height: 2rem
+  @include xxs
+    font-size: 1.8rem
+    line-height: 1.8rem 
+
+.title-h5
+  font-size: 2.4rem
+  line-height: 3.6rem
+  font-weight: 400
+  @include xs
+    font-size: 1.6rem
+    line-height: 2.4rem
+  // @include xxs
+  //   font-size: 1.4rem
+  //   line-height: 2.4rem 
+
+.subtitle
+  color: $gray
+  
+  
+// Icons
+  
+.exit-icon
+  width: 1.8rem
+  height: 2.0rem
+
+.sandwich-menu
+  display: none
+  @include s
+    display: flex
+    align-items: center
+
+.sandwich-icon
+  width: 1.8rem
+  height: 2.0rem
+
+.icon-arrow-back
+  width: 1.3rem
+  height: 2rem
+
+.logo-icon
+  cursor: pointer
+  border: 1px solid black
+  border-radius: 1.4rem
+  width: 4.8rem
+  height: 4.8rem
+  display: flex
+  align-items: center
+  justify-content: center
+
+.icon-eye
+  fill: $gray
+
+.icon-arrow-nav
+  height: 1.5rem
+
+.details-icon
+  height: 1.8rem
+  
+.details-icon-white
+  height: 1.8rem
+  filter: invert(100%)
+
+.details-block__wrapper
+  display: flex
+  align-items: center
+  cursor: pointer
+  text-align: right
+
+.details-block__link
+  margin-right: 20px
+  font-weight: 300
+  @include s
+    font-size: 16px
+    margin-right: 10px
+  @include xs
+    font-size: 14px
+  @include xxs
+    font-size: 12px
+    margin-right: 5px
+  &:hover
+    text-decoration: underline
+
+.details-block__icon
+  width: 32px
+  height: 18px
+  @include s
+    width: 16px
+    height: 14px
+  @include xs
+    width: 14px
+    height: 12px
+
+// Blocks
+
+.block__back
+  display: flex
+  align-items: center
+  margin-bottom: 50px
+  cursor: pointer
+  gap: 1.6rem
+
+.map__wrapper  
+  .ol-viewport
+    height: 300px !important
+
+.statistic__table-block
+  display: flex
+  justify-content: space-between
+  gap: 100px
+  @include m
+    flex-direction: column
+
+.statistic__table-item
+  width: 65%
+  max-width: 1000px
+  margin-right: 0.5rem
+  @include m
+    width: 100%
+    max-width: 100%
+    margin-right: 0
+    margin-bottom: 70px
+  @include xs
+    margin-bottom: 30px
+
+.statistic__view-item
+  display: flex
+  flex-direction: column
+  width: 35%
+  min-width: 400px
+  @include m
+    flex-direction: row
+    width: 100%
+  @include xs
+    flex-direction: column
+  @include xxs
+    min-width: 100%
+
+.statistic__widget
+  align-self: center
+  @include m
+    align-self: flex-start
+  @include s
+    align-self: center
+
+
+.statistic__info-tourists-block
+  display: flex
+  align-items: flex-end
+
+.statistic__info-tourists-number
+  margin-right: 20px
+
+.statistic__info-tourists-percent
+  transform: translateY(-10px)
+  @include xs
+    transform: translateY(-4px)
+  @include xxs
+    transform: translateY(0)
+
+.statistic__info-block
+  background: #FAFAFA
+  padding: 10px 20px 20px 20px
+
+.statistic__info-title
+  color: $gray
+  font-size: 14px
+  margin-bottom: 16px
+
+.statistic__info-arrow
+  width: 12px
+  height: 6px
+  transform: translateY(-3px)
+
+.grouwth
+  fill: $success
+.decrease
+  fill: #FF5552
+  transform: rotate(-180deg)
+
+// Paddings & margins
+
+.pb-24
+  padding-bottom: 2.4rem
+
+.mt-50
+  margin-top: 5rem
+
+.mb-40
+  margin-bottom: 4rem
+
+.mb-80
+  margin-bottom: 8rem
+
+// Scrollbar
+
+::-webkit-scrollbar 
+  width: 0.4rem
+  // transition: all 0.15s
+  // &:hover
+  //   width: 0.6rem
+  //   transition: all 0.15s
+    
+
+::-webkit-scrollbar-track
+  background: #f1f1f1
+  // &:hover
+  //   width: 0.6rem
+
+::-webkit-scrollbar-thumb 
+  background: $black
+  width: 0.4rem
+  // transition: all 0.15s
+  // &:hover
+  //   width: 0.6rem
+  //   transition: all 0.15s
+
+.required_el, .required_date-picker
+  &:after
+    content: "*"
+    font-size: 1.8rem
+    color: $error
+
+.required_date-picker
+  position: relative
+  &:after
+    position: absolute
+
+.error-message
+  padding-top: 0
+    
+
+// ===== pdf viewer styling ====== //
+.pdf-app
+  #thumbnailView
+    width: 100%
+
+  .pdfViewer .page
+    margin-bottom: 20px
+    transform: scale(0.98)
+    box-shadow: 0 0 10px 5px rgb(0 0 0 / 20%)
+    border-image: none
+    background-clip: unset
+    border: none
+
+  .thumbnailSelectionRing
+    padding: 1px 3px 3px 1px
+
+  .thumbnailImage
+    transform: scale(0.95)
+
+  .vue-pdf-app-icon.sidebar-toggle::before
+    position: relative
+    left: 5px
+
+  #toolbarContainer button
+    left: 5px
+
+  .toolbarField.pageNumber
+    text-align: center

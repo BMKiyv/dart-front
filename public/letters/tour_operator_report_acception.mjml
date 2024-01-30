@@ -1,0 +1,174 @@
+<mjml>
+  <mj-head>
+    <mj-style>
+      .header-block {
+      border-bottom: solid 2px #BDBDBD; padding-bottom: 20px}
+       .txt-info p { width:
+      80%; margin: 0 auto; line-height: 25px; }
+      .img-txt-block {
+        height: 205px;
+      }
+      .txt-button a {
+        display: block;
+        cursor: pointer;
+        height: 50px;
+        width: 240px;
+        font-family: Helvetica;
+        background-color: black;
+        color: white;
+        font-size: 16px;
+        line-height: 50px;
+        text-decoration: none;
+        border-radius: 50px;
+        outline: 0;
+        border: solid 1px black;
+      }
+
+      .img-txt-block p { width: 220px; line-height: 30px;
+        margin-bottom: 50px; padding-left: 30px; padding-top: 10px;}
+      .img-txt-block a { 
+        color: #808080;
+        font-family: "Helvetica";
+        padding-left: 30px;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 14px;
+      }
+    </mj-style>
+    <mj-style>
+      @media only screen and (max-width: 600px) {
+        .body-block {
+          width: 100%;
+        }
+        .header-title p {
+          font-size: 20px
+        }
+        .txt-info p {
+          width: 100%;
+        }
+        .img-txt-block {
+          height: 150px;
+        }
+        .img-txt-block p {
+          
+          line-height: 24px;
+          padding-top: 20px;
+          padding-left: 20px;
+          margin-bottom: 80px;
+        }
+        .img-txt-block a {
+          padding-left: 20px;
+        }
+        
+      }
+    </mj-style>
+    <mj-style>
+      @media only screen and (max-width: 450px) {
+        .body {
+          width: 100%;
+        }
+        .header-title p {
+          font-size: 20px
+        }
+        .txt-info p {
+          width: 100%;
+        }
+        .img-txt-block {
+          height: 70px;
+        }
+        .img-txt-block p {
+          
+          line-height: 24px;
+          padding-top: 0;
+          padding-left: 20px;
+          margin-bottom:60px;
+        }
+        .img-txt-block a {
+          padding-left: 20px;
+        }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body
+    width="640px"
+    padding="0"
+    background-color="#ffffff"
+    css-class="body-block"
+    font-family="Helvetica"
+  >
+    <mj-section>
+      <mj-group css-class="header-block">
+        <mj-column width="15%">
+          <mj-image
+            width="40px"
+            height="40px"
+            src="{{ $url['logo'] }}"
+            css-class="header-img"
+            padding="0"
+          />
+        </mj-column>
+        <mj-column width="85%">
+          <mj-text
+            font-size="24px"
+            line-height="10px"
+            font-weight="bold"
+            font-family="Helvetica"
+            padding="0"
+            color="#000000"
+            css-class="header-title"
+          >
+            <p>Єдиний туристичний реєстр</p>
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section>
+      <mj-column padding-bottom="20px">
+        <mj-text
+          font-size="34px"
+          font-weight="bold"
+          color="#000000"
+          align="center"
+          padding-bottom="20px"
+          font-family="Helvetica"
+        >
+          Звіт Туроператора
+        </mj-text>
+        <mj-text
+          font-size="16px"
+          color="#000000"
+          align="center"
+          padding-bottom="40px"
+          css-class="txt-info"
+          font-family="Helvetica"
+        >
+          <h4>Шановний {{ $user['full_name'] }}!</h4>
+          <p>Звіт Туроператора {{ $tour_operator['name'] }} був оброблений та прийнятий.</p>
+          <p>Ознайомитись з документом ви можете за посиланням:</p>
+        </mj-text>
+        <mj-button
+          padding="0"
+          inner-padding="0"
+          css-class="txt-button"
+          background-color="transparent"          
+        >
+          <a href="{{ $url['view_report'] }}" target="_blank">Переглянути звіт</a>          
+        </mj-button>    
+
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="{{ $url['background'] }}" background-repeat="no-repeat">
+      <mj-group>
+        <mj-column css-class="img-block">
+          <mj-text font-family="Helvetica" font-size="17px" css-class="img-txt-block" color="black">
+            <p>
+              Ресурс, в якому зібрані всі дані суб’єктів туристичної діяльності
+            </p>
+            <a href="{{ $url['web_site'] }}" target="_blank" css-class="img-link">etr.gov.ua</a>
+          </mj-text>
+      </mj-column>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+  </mj-body>
+</mjml>

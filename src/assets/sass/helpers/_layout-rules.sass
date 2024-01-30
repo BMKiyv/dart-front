@@ -1,0 +1,242 @@
+
+.main_container
+  // margin: 0 auto
+  background: $background_main
+  // max-width: 1920px
+  height: 100%
+.block_container
+  max-width: 1920px
+  margin: 0 auto
+
+.main__wrapper, .header__wrapper, .profile__wrapper, .main__content, .table__wrapper
+  padding-right: 6.4rem
+  padding-left: 6.4rem
+  max-width: 1920px
+  margin: 0 auto
+  @include s
+    padding-right: 2.4rem
+    padding-left: 2.4rem
+  @include xs
+    padding-right: 1.6rem
+    padding-left: 1.6rem
+
+.table__wrapper, .main__content
+  background: $white
+  padding-top: 1px
+
+.main__wrapper
+  background: $white
+  padding-top: 40px
+  padding-bottom: 20px 
+  @include s
+    padding-top: 4rem
+    padding-bottom: 4rem
+  @include xs
+    padding-top: 2rem
+    padding-bottom: 50px
+
+.header__wrapper
+  padding-top: 4rem
+  padding-bottom: 4rem
+  @include s
+    padding-top: 3.2rem
+    padding-bottom: 3.2rem
+  @include xs
+    padding-top: 1rem
+    padding-bottom: 1rem
+
+.table__header_bar
+  padding: 5rem 0
+  display: flex
+  flex-wrap: wrap
+  justify-content: space-between
+  @include xs
+    padding: 3rem 0
+    flex-direction: column-reverse
+    align-items: start
+    // flex-direction: row-reverse
+    // justify-content: center
+
+  // Profile
+.table__header_bar .input-search__form
+  max-width: 300px
+  @include xs
+    max-width: 100%
+.profile__wrapper
+  background-color: $white
+  padding-top: 40px
+  padding-bottom: 40px
+  @include s
+    padding-top: 2rem
+    padding-bottom: 2rem
+
+.profile__grid, .report__grid
+  display: grid
+  grid-template-columns: repeat(3, 1fr)
+  grid-gap: 4rem 4rem
+  margin-bottom: 8rem
+  align-items: end
+  @include s
+    grid-template-columns: 1fr
+    grid-gap: 2rem 2rem
+  @include xs
+    grid-template-columns: 1fr
+    grid-gap: 1rem 1rem
+
+
+.report__grid
+  margin-bottom: 0
+
+.profile__grid
+  @include s
+    grid-template-columns: repeat(2, 1fr)
+    margin-bottom: 4rem
+  @include xs
+    margin-bottom: 1rem
+
+.image__grid
+  display: grid
+  grid-gap: 2rem 2rem
+  margin-bottom: 8rem
+  align-items: end
+  @include s
+    margin-bottom: 4rem
+
+.profile__grid-table
+  display: grid
+  grid-gap: 0rem 4rem
+  grid-template-columns: repeat(3, 1fr)
+  margin-bottom: 4rem
+  align-items: end
+  @include s
+    grid-template-columns: repeat(2, 1fr)
+    margin-bottom: 2rem
+  @include xs
+    grid-template-columns: 1fr
+
+.profile__grid-subitems
+  display: grid
+  grid-template-columns: repeat(3, 1fr)
+  grid-gap: 4rem 4rem
+  margin-bottom: 4rem
+  align-items: end
+  @include s
+    grid-template-columns: repeat(2, 1fr)
+    margin-bottom: 2rem
+  @include xs
+    grid-template-columns: 1fr
+
+.profile__title
+  margin-bottom: 6rem
+  @include xs
+    margin-bottom: 3rem
+
+.profile__subtitle
+  margin-bottom: 4rem
+  line-height: 30px
+  @include s
+    margin-bottom: 2rem
+  @include xs
+    line-height: 20px
+
+.full-row
+  grid-column: span 3
+  @include s
+    grid-column: span 2
+  @include xs
+    grid-column: span 3
+
+.full-row-report
+  grid-column: span 3
+  // @include xs
+  //   grid-column: span 3
+
+.two-third-row
+  grid-column: span 2
+  @include xs
+    grid-column: span 3
+
+.one-third-row
+  grid-column: span 1
+  @include xs
+    grid-column: span 3
+
+.print__btn
+  margin-left: auto
+
+.profile__qr-code-block
+  margin-bottom: 8rem
+
+.categorisation__block
+  @include xs
+    margin-bottom: 20px
+
+.profile__block
+  @include s
+    // border: solid 1px red
+    margin-bottom: 30px
+  
+.profile__btn-wrapper
+  display: flex
+  justify-content: flex-end
+  @include xs
+    flex-direction: column
+    align-items: center
+
+.profile__btn
+  &:first-child
+    margin-right: 30px
+
+    @include xs
+      margin-right: 0
+      margin-bottom: 20px
+
+.report__block
+  // padding: 1rem 3rem
+  margin-bottom: 6rem
+
+.report__sub-block
+  background-color: $gray-background
+  padding: 1rem 3rem
+  margin: 6rem 0
+  @include xs
+    padding: 12px 20px
+
+.control__btn-wrapper
+  justify-content: end
+  display: flex
+  gap: 4rem
+  flex-wrap: wrap
+
+.auth__block
+  padding: 6.4rem
+  @include s
+    padding: 2.4rem
+  @include xs
+    padding: 1.6rem
+
+.auth__btn-wrapper
+  display: flex
+  justify-content: end
+  margin-top: 6.4rem
+
+.auth__title
+  padding-bottom: 4rem
+  font-size: 3.2rem
+  @include xxs
+    padding-bottom: 5rem
+    min-width: 100%
+
+.auth__text
+  margin-bottom: 4rem
+
+
+// Tables
+  // Table hotel request list
+
+.request-list__four-columns
+  grid-template-columns: 13% 26% 35% 21% 5%
+
+
+.voting__table
+  grid-template-columns: 5% 50% 20% 25% 0%

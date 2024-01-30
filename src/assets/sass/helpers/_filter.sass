@@ -1,0 +1,207 @@
+.filter-options__wrapper
+  border: solid 2px #EDEDED
+  width: auto
+  box-sizing: content-box
+  margin-bottom: 50px
+
+.filter-options__container
+  display: flex
+  flex-wrap: wrap
+
+.filter-options__list
+  border-right: solid 2px #EDEDED
+  color: $gray_notification
+  max-width: 400px
+  width: 20%
+  // min-width: 20%
+  min-height: 296px
+  max-height: 296px
+  overflow: auto
+  @include m
+    font-size: 1.3rem
+  @include s
+    min-width: 50%
+    font-size: 14px
+    &:nth-child(even)
+      border-right: none
+  @include xs
+    font-size: 1.3rem
+  @include xxs
+    min-width: 100%
+    border-bottom: solid 2px #EDEDED
+    &:nth-child(odd)
+      border-right: none
+  &:nth-child(4)    
+    border-right: none
+
+.filter-options__list_lvl-3
+  @include s
+    border-bottom: solid 2px #EDEDED
+
+
+.filter-options__list_block
+  cursor: pointer
+
+.options-element
+  display: flex
+  justify-content: space-between
+  align-items: center
+  min-height: 44px
+  padding-left: 20px
+  padding-right: 20px
+  @include m
+    padding-left: 7px
+    padding-right: 10px
+
+
+.filter-options__list_block:hover, .filter-options__list_active
+  transition: all 0.25s
+  &:not(.filter-options__list_has-sublist, .filter-options__list_disabled)
+    color: $black
+    background: #EFEFEF
+    .element-arrow
+      fill: $black
+      transition: all 0.35s
+      transform: rotate(-180deg)
+    .options-element__checkbox
+      border-color: $black
+
+.filter-options__list_has-sublist
+  padding: 0
+
+.filter-options__list_disabled
+  opacity: 0.5
+  cursor: default
+
+
+.options-element__title
+  width: 90%
+  line-height: 17px
+
+.options-element__counter
+  min-width: 17px
+  margin-right: 20px
+  // @include s
+  //   // margin-right: 10px
+
+
+.options-element__checkbox-wrapper
+  min-width: 20px
+
+.element-arrow
+  width: 5px
+  height: 7px
+  fill: $gray_notification
+  transition: all 0.5s  
+
+.filter-options__list_title, .filter-content__title, .filter-content__sub-title
+  font-size: 12px
+  font-weight: bold
+  color: $black
+
+.filter-options__list_title, .filter-content__wrapper
+  padding: 6px 20px
+
+.filter-options__list_title
+  position: sticky
+  top: 0
+  left: 0
+  right: 0
+  z-index: 999
+  background-color: #fff
+  border-bottom: solid 2px #EDEDED
+
+.filter-options__control
+  display: flex
+  justify-content: space-between
+  align-items: center  
+  border-top: solid 2px #EDEDED
+  padding: 16px 24px
+
+  @include xs
+    flex-direction: column
+  @include xxs
+    border: none
+
+.filter-options__counter
+  margin-bottom: 20px
+
+.filter-options__btn-wrapper
+  display: flex
+  @include xxs
+    flex-wrap: wrap
+    justify-content: center
+
+.filter-options__btn
+  &:first-child
+    margin-right: 20px
+    @include xxs
+      margin-right: 10px
+
+  @include xxs
+    margin: 0 10px 10px 10px  
+    min-width: 180px
+
+.filter-options__accordion
+  .v-expansion-panel
+    color: $gray_notification !important
+    background: $gray_border !important
+
+  .v-expansion-panel-header
+    padding-left: 20px !important
+    padding-right: 20px !important
+    min-height: 44px
+
+    @include m
+      padding-left: 7px !important
+      padding-right: 10px !important
+
+    .options-element__title
+      @include m
+        font-size: 1.3rem
+
+    .options-element__counter
+      &:not(.options-element__counter_mobile)
+        margin-right: 15px
+      &.options-element__counter_mobile
+        margin-right: 0
+
+  .v-expansion-panel-header:hover
+    background: #EFEFEF
+
+  .v-expansion-panel-header__icon
+    @include xs
+      transform: translateX(4px)
+      .v-icon
+        font-size: 20px
+
+  .v-expansion-panel-header.v-expansion-panel-header--active
+    color: $black
+    background: $gray_border
+    min-height: 44px
+    .v-icon
+      color: $black
+
+  .v-expansion-panel-content__wrap
+    padding: 0
+
+  .v-expansion-panel-content
+    padding: 1px 0
+
+  .vue-star-rating
+    justify-content: center
+
+  .vue-star-rating-rating-text
+    width: 20px
+  
+
+.filter-content__title
+  margin-bottom: 30px
+
+.options-element__counter_mobile
+  width: 52px
+  margin-right: 5px
+
+  
+
+

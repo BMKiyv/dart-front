@@ -1,0 +1,122 @@
+{
+  "name": "dart-front-end",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve --skip-plugins @vue/cli-plugin-eslint",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint",
+    "build-dev": "vue-cli-service build --mode development --skip-plugins @vue/cli-plugin-eslint",
+    "build-prod": "vue-cli-service build --mode production --skip-plugins @vue/cli-plugin-eslint",
+    "cypress:open": "cypress open",
+    "test": "cypress run",
+    "commit": "commit-wizard",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@ampproject/remapping": "^2.1.2",
+    "@cypress/webpack-preprocessor": "^5.11.0",
+    "@johmun/vue-tags-input": "^2.1.0",
+    "@tiptap/extension-text-align": "^2.0.0-beta.29",
+    "@tiptap/extension-underline": "^2.0.0-beta.23",
+    "@tiptap/starter-kit": "^2.0.0-beta.185",
+    "@tiptap/vue-2": "^2.0.0-beta.79",
+    "@vue/composition-api": "^1.4.2",
+    "ansi-html-community": "^0.0.8",
+    "axios": "^0.23.0",
+    "chart.js": "^3.7.0",
+    "console": "^0.7.2",
+    "core-js": "^3.6.5",
+    "cypress": "^9.3.1",
+    "cypress-file-upload": "^5.0.8",
+    "cypress-fill-command": "^1.0.2",
+    "husky": "^7.0.4",
+    "jwt-decode": "^3.1.2",
+    "lodash": "^4.17.21",
+    "moment": "^2.29.1",
+    "ol": "^6.14.1",
+    "print-js": "^1.6.0",
+    "start-server-and-test": "^1.14.0",
+    "text-mask-addons": "^3.8.0",
+    "tiptap": "^1.32.2",
+    "v-click-outside": "^3.1.2",
+    "v-mask": "^2.3.0",
+    "v-money": "^0.8.1",
+    "vue": "^2.6.11",
+    "vue-chartjs": "^3.5.1",
+    "vue-currency-input": "^2.3.0",
+    "vue-google-charts": "^0.3.3",
+    "vue-i18n": "^8.26.2",
+    "vue-pdf-app": "^2.1.0",
+    "vue-router": "^3.2.0",
+    "vue-star-rating": "^1.7.0",
+    "vue-text-mask": "^6.1.2",
+    "vue-tween-number": "^1.0.3",
+    "vue-window-size": "^0.6.2",
+    "vue2-datepicker": "^3.10.3",
+    "vuedraggable": "^2.24.3",
+    "vuelidate": "^0.7.6",
+    "vuetify": "^2.4.0",
+    "vuex": "^3.4.0",
+    "xvfb": "^0.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^17.0.10",
+    "@vue/runtime-dom": "latest",
+    "@vue/cli-plugin-babel": "~4.5.0",
+    "@vue/cli-plugin-eslint": "~4.5.0",
+    "@vue/cli-plugin-router": "~4.5.0",
+    "@vue/cli-plugin-vuex": "~4.5.0",
+    "@vue/cli-service": "~4.5.0",
+    "@vue/eslint-config-prettier": "^6.0.0",
+    "babel-eslint": "^10.1.0",
+    "eslint": "^6.7.2",
+    "eslint-plugin-prettier": "^3.3.1",
+    "eslint-plugin-vue": "^6.2.2",
+    "prettier": "^2.2.1",
+    "sass": "~1.32.0",
+    "sass-loader": "^10.0.0",
+    "svg-sprite-loader": "^6.0.9",
+    "svgo-loader": "^3.0.0",
+    "vue-cli-plugin-svg-sprite": "^1.1.0",
+    "vue-cli-plugin-vuetify": "~2.4.2",
+    "vue-template-compiler": "^2.6.11",
+    "vuetify-loader": "^1.7.0"
+  },
+  "optionalDependencies": {
+    "fsevents": "^2.3.2"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true,
+      "browser": true,
+      "es6": true
+    },
+    "plugins": [
+      "prettier"
+    ],
+    "extends": [
+      "plugin:vue/essential",
+      "eslint:recommended",
+      "@vue/prettier"
+    ],
+    "parserOptions": {
+      "parser": "babel-eslint"
+    },
+    "rules": {
+      "prettier/prettier": "error",
+      "arrow-body-style": "off",
+      "prefer-arrow-callback": "off"
+    }
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "release": {
+    "analyzeCommits": "simple-commit-message"
+  },
+  "config": {}
+}

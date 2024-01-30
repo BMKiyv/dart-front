@@ -1,0 +1,114 @@
+@import '~vue2-datepicker/scss/index.scss'
+
+
+.mx-datepicker
+  width: 100%
+  height: 100%
+  // max-width: 384px
+  // height: 304px
+  // min-height: 48px
+  
+
+  &.disabled
+    .mx-input-wrapper
+      border-bottom-color: $gray_light
+
+  &.is-error    
+    .mx-input-wrapper
+      border-bottom-color: $error
+
+
+.mx-input-wrapper
+  height: 100%
+  min-height: 48px
+  width: 410px
+  border-bottom: 2px solid $gray
+  @include xs
+    width: 100%
+
+.mx-icon-calendar
+  color: $gray
+
+.mx-datepicker-main
+  font-size: 16px
+  line-height: 24px
+  font-family: 'e-Ukraine' !important
+  font-weight: 400
+  color: $black
+
+.mx-input
+  height: 100%
+  min-height: 48px
+  border-color: transparent
+  outline: none
+  box-shadow: none
+  padding-left: 0
+
+  &:hover, &:focus
+    border-color: transparent
+
+  &:disabled
+    // opacity: 0.7
+    // transition: opacity 0.3s
+    background-color: transparent
+    border-color: transparent
+    cursor: inherit
+    &::placeholder
+      color: $gray_light
+    
+
+.mx-input:disabled + .mx-icon-calendar
+  opacity: 0.7
+
+.cell.not-current-month.disabled
+  background: #f3f3f3
+
+.mx-calendar-content
+  .cell.active
+    line-height: 32px
+    background: $gray_active
+    color: $white
+    vertical-align: middle !important
+
+  .mx-table-month, .mx-table-year
+    .cell
+      height: 56px
+      line-height: 56px 
+
+.mx-table-date .cell, .mx-table-year .cell, .mx-table-month .cell
+  transition: background 0.15s
+  &:hover
+    &:not(.disabled, .active)
+      background: $gray_light
+      color: $black
+      transition: background 0.25s
+
+.mx-table-date
+  th
+    text-transform: capitalize
+
+.mx-calendar
+  font-weight: 400
+  font-size: 14px
+  color: $black
+  width: 300px
+  .mx-btn
+    font-weight: 400
+    font-size: 14px
+    color: $gray
+    transition: color 0.15s
+    &:hover
+      color: black
+      transition: color 0.25s
+    
+    &.mx-btn-current-month
+      text-transform: capitalize
+
+.mx-datepicker-popup
+  border-color: $gray
+  border-bottom-left-radius: 8px
+  border-bottom-right-radius: 8px
+  padding: 16px
+
+
+

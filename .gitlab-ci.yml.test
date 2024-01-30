@@ -1,0 +1,53 @@
+# stages:
+#   - test
+#   # - test
+
+# # to cache both npm modules and Cypress binary we use environment variables
+# # to point at the folders we can list as paths in "cache" job settings
+# # variables:
+# #   npm_config_cache: "$CI_PROJECT_DIR/.npm"
+# #   CYPRESS_CACHE_FOLDER: "$CI_PROJECT_DIR/cache/Cypress"
+
+# # # cache using branch name
+# # # https://gitlab.com/help/ci/caching/index.md
+# # cache:
+# #   key: ${CI_COMMIT_REF_SLUG}
+# #   paths:
+# #     - .npm
+# #     - cache/Cypress
+# #     - node_modules
+
+
+# # this job installs NPM dependencies and Cypress
+# test:
+#   image: cypress/base:14.17.0
+#   stage: test
+#   script:
+#     - npm install -g npm@latest
+#     - npm ci
+#     # show where the Cypress test runner binaries are cached
+#     - $(npm bin)/cypress cache path
+#     # show all installed versions of Cypress binary
+#     - $(npm bin)/cypress cache list
+#     - $(npm bin)/cypress verify
+#     - npx browserslist@latest --update-db
+    
+#     - $(npm bin)/cypress run --port 8080 --record --key 1c7645ed-53cc-414e-a5aa-de6452eab85a
+    
+
+# # two jobs that run after "install" job finishes
+# # NPM dependencies and Cypress binary should be already installed
+# # cypress-e2e:
+# #   image: cypress/base:14.17.0
+# #   stage: test
+# #   script:
+# #     - $(npm bin)/cypress run
+ 
+
+# # cypress-e2e-chrome:
+# #   image: cypress/browsers:chrome67
+# #   stage: test
+# #   script:
+# #     - $(npm bin)/cypress run --browser chrome
+  
+

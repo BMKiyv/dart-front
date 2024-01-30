@@ -1,0 +1,43 @@
+export default [
+  {
+    filing_status: 'submitted',
+    review_status: 'approved',
+    buttons: ['print', 'downloadPDF'],
+    comments_visible: false,
+    can_comment: false,
+    edit: 'not_allowed',
+  },
+  {
+    filing_status: 'submitted',
+    review_status: 'pending_review',
+    buttons: ['print'],
+    comments_visible: false,
+    can_comment: false,
+    edit: 'not_allowed',
+    schedule: 'none',
+  },
+  {
+    filing_status: 'draft',
+    review_status: 'waiting_for_submission',
+    buttons: ['saveAsDraft', 'signAndSend'],
+    comments_visible: false,
+    can_comment: false,
+    edit: 'can_edit_all_field',
+  },
+  {
+    filing_status: 'draft',
+    review_status: 'needs_improvement',
+    buttons: ['makeImprovement', 'saveAsDraft', 'print'],
+    comments_visible: true,
+    can_comment: false,
+    edit: 'can_edit_commented_fields',
+  },
+  {
+    filing_status: undefined,
+    review_status: undefined,
+    buttons: ['saveAsDraft', 'signAndSend'],
+    comments_visible: false,
+    can_comment: false,
+    edit: 'can_edit_all_fields',
+  },
+];

@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url("./assets/fonts/e-Ukraine-Regular.eot");
+  src: local("e-Ukraine Regular"), url("./assets/fonts/e-Ukraine-Regular.woff2") format("woff2"), url("./assets/fonts/e-Ukraine-Regular.woff") format("woff"), url("./assets/fonts/e-Ukraine-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url("./assets/fonts/e-Ukraine-Light.eot");
+  src: local("e-Ukraine Light"), url("./assets/fonts/e-Ukraine-Light.woff2") format("woff2"), url("./assets/fonts/e-Ukraine-Light.woff") format("woff"), url("./assets/fonts/e-Ukraine-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url("./assets/fonts/e-Ukraine-Regular.eot");
+  src: local("e-Ukraine Regular"), url("./assets/fonts/e-Ukraine-Regular.woff2") format("woff2"), url("./assets/fonts/e-Ukraine-Regular.woff") format("woff"), url("./assets/fonts/e-Ukraine-Regular.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url("./assets/fonts/e-Ukraine-Bold.eot");
+  src: local("e-Ukraine Bold"), url("./assets/fonts/e-Ukraine-Bold.woff2") format("woff2"), url("./assets/fonts/e-Ukraine-Bold.woff") format("woff"), url("./assets/fonts/e-Ukraine-Bold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+/*# sourceMappingURL=fonts.css.map */
