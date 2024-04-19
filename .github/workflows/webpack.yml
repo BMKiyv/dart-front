@@ -27,4 +27,5 @@ jobs:
         cp .env.development .env
         npm install
         npm i --save-dev eslint-plugin-vue@next
+        npm run lint
         npm run build
