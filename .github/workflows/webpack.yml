@@ -27,4 +27,5 @@ jobs:
         npm install
         npx browserslist@latest --update-db
         npm run build-prod
-        ls -al
+        npm run test
+        ls -al dist/
