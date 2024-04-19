@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-20.04
 
     strategy:
       matrix:
@@ -26,4 +26,5 @@ jobs:
       run: |
         cp .env.development .env
         npm install
+        npm i --save-dev eslint-plugin-vue@next
         npm run build
