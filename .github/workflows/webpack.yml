@@ -24,6 +24,7 @@ jobs:
 
     - name: Build
       run: |
+        cp .env.production .env
         npm install
         npx browserslist@latest --update-db
         npm run build-prod
