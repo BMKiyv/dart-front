@@ -108,7 +108,7 @@
 
             <b>
               <span v-if="value[0] === 'hotel_star_category'">{{ item.id.split(',')[0] }}</span>
-              <span v-else>{{ item.name ? item.name : item.id }}</span>
+              <span v-else>{{ item.name ? item.name.replace(',', '-') : item.id.replace(',', '-') }}</span>
             </b>
 
             <div
