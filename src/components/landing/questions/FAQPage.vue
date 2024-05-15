@@ -129,27 +129,27 @@ export default {
           list: ['list_0', 'list_1', 'list_2', 'list_3', 'list_4'],
           additional_content: ['section_1'],
         },
-        {
-          path: 'who-is-user',
-          content: ['section_0'],
-          title: 'who-is-user.title',
-          list: ['list_0', 'list_1', 'list_2', 'list_3', 'list_4'],
-        },
-        {
-          path: 'who-can-enter',
-          content: ['section_0'],
-          title: 'who-can-enter.title',
-        },
-        {
-          path: 'system-secure',
-          content: ['section_0', 'section_1', 'section_2'],
-          title: 'system-secure.title',
-        },
-        {
-          path: 'what-data-published',
-          content: ['section_0', 'section_1', 'section_2'],
-          title: 'what-data-published.title',
-        },
+        // {
+        //   path: 'who-is-user',
+        //   content: ['section_0'],
+        //   title: 'who-is-user.title',
+        //   list: ['list_0', 'list_1', 'list_2', 'list_3', 'list_4'],
+        // },
+        // {
+        //   path: 'who-can-enter',
+        //   content: ['section_0'],
+        //   title: 'who-can-enter.title',
+        // },
+        // {
+        //   path: 'system-secure',
+        //   content: ['section_0', 'section_1', 'section_2'],
+        //   title: 'system-secure.title',
+        // },
+        // {
+        //   path: 'what-data-published',
+        //   content: ['section_0', 'section_1', 'section_2'],
+        //   title: 'what-data-published.title',
+        // },
       ],
     };
   },
