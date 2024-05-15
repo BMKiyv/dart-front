@@ -46,7 +46,7 @@ export default {
     },
   },
   computed: {
-    ...mapGetters(['getClearData', 'getSelectedFiltersByRoleAndNameOfFilter']),
+    ...mapGetters(['getClearData', 'getSelectedFiltersByRoleAndNameOfFilter', 'getCerrentRatingFilterByHotel']),
   },
 
   mounted() {
@@ -67,6 +67,12 @@ export default {
         [this.filterName]: !!val ? [{ id: `${val},${val}` }] : '',
       })
     },
+
+    getCerrentRatingFilterByHotel(val) {
+      if(!this.getCerrentRatingFilterByHotel) {
+        this.currentRate = 0
+      }
+    }
   },
 
   data() {

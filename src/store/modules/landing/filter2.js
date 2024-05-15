@@ -259,6 +259,13 @@ export default {
     getSelectedFiltersByRole: (state) => (role) => state.selectedFilters[role] || [],
     getSelectedFiltersByRoleAndNameOfFilter: (state) => (role, name) => state.selectedFilters[role][name] || [],
 
+    getCerrentRatingFilterByHotel: (state) => {
+      const rating = state.selectedFilters['hotel']['hotel_star_category']?.[0]?.id || 0;
+      const value = rating ? rating.split(',')[0] : rating;
+
+      return value;
+    },
+
     getSelectedFiltersCounter: (state) => {
       let quantity = 0;
 
