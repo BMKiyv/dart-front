@@ -161,7 +161,6 @@ export default {
       this.$store.commit('SET_SELECTED_ACSK_TYPE', val);
     },
     changeUploadFile2() {
-      console.log('>>> click');
       if (!!this.getKeyFileData) {
         this.$refs.signature_key.value = null;
         this.$store.commit('SET_KEY_FILE_DATA', null);
@@ -183,7 +182,6 @@ export default {
           ? this.fileSign
           : this.hardwareSign;
 
-      console.log('report-sign', sign);
     },
   },
 };

@@ -147,12 +147,10 @@ export default {
 
     columnsSizeStyle() {
       let columnsSize = 'grid-template-columns: ';
-      // console.log('tableColumnsSize', this.tableColumnsSize);
-      // console.log('columns', this.columns);
       this.columns?.forEach((element) => {
         columnsSize += this.tableColumnsSize[element.name] + ' ';
       });
-      // console.log(columnsSize);
+
       return columnsSize;
     },
 
@@ -175,7 +173,7 @@ export default {
           iconStatus = element.icon;
         }
       });
-      // console.log(">>>> iconStatus", iconStatus);
+
       return iconStatus;
     },
 

@@ -151,7 +151,6 @@ export default {
   watch: {
     currentContinents: {
       handler(val) {
-        console.log("currentContinents <<<", val);
         let data = val.map((el) => el.id);
         !!this.period?.length && this.getStatisticsTable();
         this.getCountriesList(data);
@@ -220,11 +219,9 @@ export default {
   methods: {
     selectContinents(val) {
       this.currentContinents = val;
-      // console.log('selectContinents', val);
     },
     selectCountries(val) {
       this.currentCountries = val;
-      // console.log('selectCountries', val);
     },
     async getSavedTourismReports() {
       let res;

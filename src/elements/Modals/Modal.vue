@@ -57,7 +57,6 @@ export default {
       'getModalProps',
     ]),
     modalName() {
-      // console.log(this.getModalName);
       return this.getModalName ? `${this.getModalName}-modal` : '';
     },
     isPdfViewer() {

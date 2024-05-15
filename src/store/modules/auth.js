@@ -55,7 +55,6 @@ export default {
     },
 
     LOGOUT_USER(state) {
-      console.log('>>>> Logout mutation');
       localStorage.clear();
       state.token = null;
       state.currentRole = '';
@@ -97,7 +96,6 @@ export default {
     },
 
     async authorisationWithEuKey({ commit, dispatch }, data) {
-      console.log('>>> authorisationWithEuKey');
       commit('SET_RQUEST_LOADED', false);
       let res;
       try {
@@ -126,10 +124,8 @@ export default {
       let res;
       try {
         res = await logout();
-        // console.log('>>> res status', res.status);
 
         if (res.status === 200) {
-          // console.log('>>> logout');
           commit('LOGOUT_USER');
           commit('SET_AUTH_USER_DATA', null); //================ ??
           commit('RESET_CURRENT_FORM_TYPE');

@@ -112,7 +112,6 @@ export default {
           obj[key] = `${val}`;
         }
 
-        // console.log('>>>', obj);
         obj.title = !!this.getAuthUserData.certificate_history?.title
           ? this.getAuthUserData.certificate_history?.title
           : '-';

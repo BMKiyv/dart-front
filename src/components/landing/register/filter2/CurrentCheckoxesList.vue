@@ -126,8 +126,6 @@ export default {
         return this.selectedItems
       },
       set(val) {
-        // console.log('val', val)
-        // console.log('filterName >>', this.filterName)
 
         this.$emit('set-selected-list', val)
 
@@ -161,7 +159,6 @@ export default {
 
   methods: {
     clearFilterHandler(item) {
-      console.log('clearFilterHandler', item)
       if (item.id && item.state_id) {
         this.$store.commit(
           'CLEAR_SETTLEMENTS_OF_TOUR_OPERATOR_BY_DISTIRCT_ID',
@@ -172,7 +169,6 @@ export default {
     },
 
     unHoverHandler(item) {
-      // console.log('unHoverHandler', item)
 
       if (this.hoveredItem === item.id) {
         this.nexBlockElementName = ''
@@ -183,7 +179,6 @@ export default {
     hoverHandler(item) {
       let currentHoverItem = item.id
       if (this.hoveredItem !== currentHoverItem) {
-        // console.log('hoverHandler', item)
         this.nexBlockElementName = item.nextBlockName
 
         this.$emit('hover-block-name', {

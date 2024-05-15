@@ -193,7 +193,6 @@ export default {
   watch: {
     value: {
       handler(val) {
-        // console.log('>>>> watch', val);
         if (!!val) {
           // this.searchQuery = this.isObjectType
           //   ? this.value[this.titleKey]
@@ -225,17 +224,14 @@ export default {
 
     searchQuery: function (val) {
       this.filteredContent = this.items;
-      // console.log('>>> search', this.filteredContent);
+
       if (!!val && !this.isMultiSelect) {
         this.filteredContent = this.items;
         const query = this.searchQuery.toLowerCase();
         this.filteredContent = this.items.filter((item) => {
           let value = String(item[this.titleKey]).toLowerCase();
+          
           return value.includes(query);
-          // console.log('>>> filter', item[this.titleKey].includes(query));
-          // return Object.values(item).some((word) => {
-          //   String(word).toLowerCase().includes(query);
-          // });
         });
       } else this.filteredContent = this.items;
     },
@@ -272,12 +268,7 @@ export default {
             this.$emit('select-value', item[`${this.titleKey}`]);
           }
           this.isVisible = false;
-        }
-        // if (this.isMultiSelect) {
-        //   console.log('>>> if isMultiSelect', item);
-        //   this.$emit('select-value', item);
-        // }
-        else {
+        } else {
           this.filteredContent = this.items;
           this.$emit('select-value', item);
           this.searchQuery = item;

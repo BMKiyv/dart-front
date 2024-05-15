@@ -99,7 +99,6 @@ export default {
 
   methods: {
     setSelectedKeyType(value) {
-      console.log('value', value);
       this.$store.commit('SET_SELECTED_KEY_TYPE', value);
       this.$store.commit('SET_INIT_EU_SIGN', false);
     },

@@ -118,14 +118,12 @@ export default new Vuex.Store({
     },
 
     getCurrentIconStatus: (state, rootGetters) => {
-      // console.log(rootGetters.getCurrentRole);
       return !!rootGetters.getCurrentRole
         ? require(`@/models/${rootGetters.getCurrentRole}/icons`)?.default
         : [];
     },
 
     getStatusModel: (state, rootGetters) => {
-      // console.log(rootGetters.getCurrentRole);
       return !!rootGetters.getCurrentRole
         ? require(`@/models/${rootGetters.getCurrentRole}/categorization`)
           ?.default
@@ -196,7 +194,6 @@ export default new Vuex.Store({
 
       for (let key in state.tableSortData) {
         if (state.tableSortData[key]) {
-          // console.log('tableSortData', key);
           switch (key) {
             case 'sort':
               const { item, type } = state.tableSortData[key];
@@ -293,7 +290,6 @@ export default new Vuex.Store({
       state.searchResults = [...payload];
     },
     SET_SEARCH_RESULT_DATA_DETAILS(state, payload) {
-      // console.log('payload mut', payload);
       state.searchResultDetails = payload;
     },
     SET_AUTH_USER_DATA(state, payload) {
@@ -315,8 +311,6 @@ export default new Vuex.Store({
       state.routeFromTable = payload;
     },
     SET_TABLE_SORT_DATA(state, payload) {
-      // console.log('SET_TABLE_SORT_DATA', state.tableSortData);
-      // console.log('SET_TABLE_SORT_DATA', payload);
       state.tableSortData = { ...state.tableSortData, ...payload };
     },
 
@@ -378,11 +372,8 @@ export default new Vuex.Store({
         if (tableReportData[keysOfData[item]].rowsToSum) {
           let valuesToSum = tableReportData[keysOfData[item]].rowsToSum;
           let newValue1 = 0;
-          console.log(valuesToSum);
 
           valuesToSum.forEach((element) => {
-            console.log(element);
-
             newValue1 += parseFloat(tableReportData[element].values[0]);
           });
           let newValue2 = 0;
@@ -454,7 +445,6 @@ export default new Vuex.Store({
       try {
         res = await signVotingResult({ ...payload });
         if (res.status === 200) {
-          // console.log('>>>> sign res', res);
           router.go(-2);
           commit('SET_RQUEST_LOADED', true);
           commit('GET_IS_ERROR', false);
@@ -471,14 +461,13 @@ export default new Vuex.Store({
     },
 
     async getLocationState({ commit, state }) {
-      // console.log('>>> getLocationState', state.cancelTokenSourceStates);
 
       if (state.cancelTokenSourceStates) {
         state.cancelTokenSourceStates.cancel();
       }
 
       const cancelTokenSourceStates = Axios.CancelToken.source();
-      console.log('>>> cancelTokenSourceStates', cancelTokenSourceStates);
+
       commit('SET_CANCEL_TOKEN_SOURCE', cancelTokenSourceStates);
 
       try {
@@ -542,7 +531,6 @@ export default new Vuex.Store({
         // );
 
         // return res.data.data.settlements;
-        // console.log('>>> getLocationState res', res.data.data.settlements);
       } catch (e) {
         // console.log('>>> getLocationSettlements error', e);
       }
@@ -580,7 +568,7 @@ export default new Vuex.Store({
 
     async sendCertificateData({ commit }, payload) {
       let res;
-      // console.log('>>> ', data);
+
       const { data, id } = payload;
       try {
         res = await sendCertificateData(data);

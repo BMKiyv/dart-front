@@ -29,8 +29,6 @@ export default {
         icon = icon.default;
       }
 
-      // console.log('>>', icon.url);
-
       return icon.url;
     },
 

@@ -177,8 +177,6 @@ export default {
 
     let categorizationRequestUUUID = this.$route.params.id;
 
-    // console.log('>>> route.params', this.$route.params.activity);
-
     if (this.$route.params.activity !== 'create' && !!this.$route.params.id) {
       let categorizationRequestUUUID = this.$route.params.id;
       await this.$store.dispatch(
@@ -195,7 +193,6 @@ export default {
         'getCommentsHotel',
         categorizationRequestUUUID
       );
-      console.log('getCommentsHotel dispatched', this.getCommentsHotel);
     }
   },
 
@@ -346,7 +343,6 @@ export default {
 
   methods: {
     async getCategorizationStructure() {
-      // console.log(">>>> if create", this.$route.params.activity === 'create');
       let data = { lang: 'uk' };
       if (this.$route.params.activity !== 'create' && !!this.$route.params.id) {
         data.uuid = this.$route.params.id;
@@ -403,7 +399,6 @@ export default {
           })
         )
       );
-      // console.log(">>> structure", this.structure);
     },
 
     async createFile(url, type) {
@@ -454,33 +449,27 @@ export default {
     },
 
     checkFilesIdentity(fileOne, fileTwo) {
-      // console.log('Checking files identity', fileOne, fileTwo);
       if (
         fileOne.size == fileTwo.size &&
         fileOne.original_url.split('/').at(-1) == fileTwo.name
       ) {
-        // console.log('---File found---');
-
         return true;
       }
     },
 
     addToDataToSend(uuid, value) {
-      // console.log('Data appended!!!', uuid, value);
       this.dataToSend.append(`criterias[${this.idx}][uuid]`, uuid);
       this.dataToSend.append(`criterias[${this.idx}][value]`, value);
       this.idx += 1;
     },
 
     addFileToSend(uuid, value) {
-      // console.log('File appended!!!', uuid, value);
       this.dataToSend.append(`criterias[${this.idx}][uuid]`, uuid);
       this.dataToSend.append(`criterias[${this.idx}][value]`, value);
       this.idx += 1;
     },
 
     addMultipleFilesToSend(uuid, values) {
-      // console.log('Files appended!!!', uuid, values);
       this.dataToSend.append(`criterias[${this.idx}][uuid]`, uuid);
       for (let i = 0; i < values.length; i++) {
         this.dataToSend.append(
@@ -501,13 +490,10 @@ export default {
 
     createDraft() {
       this.gatherAllCriteriasCreate();
-      console.log('>>> create draft');
-      // console.log(">>> create draft", [...this.dataToSend]);
       this.$store.dispatch('addCategorizationRequestDraft', this.dataToSend);
     },
 
     async createAndSignReport() {
-      console.log('>>> createAndSignReport');
       this.gatherAllCriteriasCreate();
       this.$v.$reset();
       this.$v.$touch();
@@ -516,7 +502,6 @@ export default {
           .getElementById(this.errorFieldId)
           .scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else {
-        // console.log(">>> create draft", [...this.dataToSend]);
         this.$store.dispatch(
           'createFullCategorizationRequest',
           this.dataToSend
@@ -526,14 +511,11 @@ export default {
 
     editDraft() {
       this.gatherAllCriteriasEdit();
-      console.log('>>> save edited draft');
 
-      // console.log(">>> save edited draft", [...this.dataToSend]);
       this.$store.dispatch('editCategorizationRequest', this.dataToSend);
     },
 
     signAndSendReport() {
-      console.log('>>> sign draft');
       this.gatherAllCriteriasEdit();
       this.$v.$reset();
       this.$v.$touch();
@@ -542,7 +524,6 @@ export default {
           .getElementById(this.errorFieldId)
           .scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else {
-        // console.log('Editing report', [...this.dataToSend]);
         this.$store.commit(
           'SET_DATA_TO_SIGN',
           this.getCategorizationHotel.uuid
@@ -555,7 +536,6 @@ export default {
     },
 
     gatherAllCriteriasCreate() {
-      // console.log('Gathering all criterias with status', signStatus);
 
       this.dataToSend = new FormData();
 
@@ -592,11 +572,9 @@ export default {
           })
         )
       );
-      // console.log('----------------------------------', [...this.dataToSend]);
     },
 
     gatherAllCriteriasEdit() {
-      // console.log('Editing all criterias', signStatus);
       this.dataToSend = new FormData();
       this.dataToSend.append(
         'categorization_application_uuid',
@@ -611,12 +589,6 @@ export default {
               // Checking for prefilling
               if (this.prefilledCriterisUUID.includes(c.uuid)) {
                 if (c.value === '') {
-                  console.log(
-                    '>>>> else delete',
-                    this.prefilledCriteris,
-                    c.uuid,
-                    c.value
-                  );
                   this.addDeleteCriteria(this.prefilledCriteris[c.uuid].uuid);
                 } else {
                   let val = c.value;
@@ -624,10 +596,8 @@ export default {
                     c.validation.includes('int') &&
                     !Number.isInteger(c.value)
                   ) {
-                    // val = c.value.replace(/\D/g, '');
                     val = parseInt(c.value);
                   }
-                  // console.log(">>>> else old field", typeof val, val, c.uuid);
                   this.addToDataToSend(c.uuid, val);
                 }
               } else {
@@ -637,14 +607,11 @@ export default {
                       ? parseInt(c.value)
                       : c.value;
 
-                  // console.log(">>>> else new field", typeof val, val);
-                  // console.log('>>>> else old field', c.uuid, val);
                   if (!!val) {
                     this.addToDataToSend(c.uuid, val);
                   }
                 }
               }
-              // console.log(">>>> else old field", c.uuid, val);
             }
             // Single file
             if (c.type == 'file') {
@@ -660,7 +627,6 @@ export default {
                     c.value[0]
                   );
                   if (!prefilledFileInSubmitted) {
-                    console.log('>>>> file', c.uuid, c.value[0]);
                     this.addFileToSend(c.uuid, c.value[0]);
                   }
                 }
@@ -675,15 +641,12 @@ export default {
                 this.preLoadedFiles[c.uuid].forEach((preloaded) => {
                   let prefilledFileInSubmitted = false;
                   c.value.forEach((submitting) => {
-                    // console.log('>>> if', submitting);
                     if (this.checkFilesIdentity(preloaded, submitting)) {
                       prefilledFileInSubmitted = true;
                       return;
                     }
                   });
                   if (!prefilledFileInSubmitted) {
-                    // console.log('!!! Deleting item: ', preloaded);
-                    console.log('>>>> files delete', c.uuid, preloaded);
                     this.addDeleteCriteriaAttachment(preloaded.id);
                   }
                 });
@@ -696,7 +659,6 @@ export default {
                     }
                   });
                   if (!submittedFileInPreloaded) {
-                    console.log('!!! Adding item: ', submitting);
                     this.dataToSend.append(
                       `criterias[${this.idx}][uuid]`,
                       c.uuid
@@ -710,13 +672,11 @@ export default {
                   }
                 });
               } else if (!!c.value?.length) {
-                // console.log(">>>> files else value");
                 this.addMultipleFilesToSend(c.uuid, c.value);
               }
             }
             //switcher
             if (c.type == 'switcher') {
-              // console.log(">>>> if switcher", c.uuid, c.value);
               this.addToDataToSend(c.uuid, c.value ? 1 : 0);
             }
           })

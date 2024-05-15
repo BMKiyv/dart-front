@@ -77,7 +77,6 @@ export default {
   methods: {
     tooltipHandler(obj) {
       const { name, type_action, isRouting, handler, path } = obj;
-      // console.log('>>>', obj);
 
       let params_data = {
         id: this.item.uuid,
@@ -95,7 +94,6 @@ export default {
         });
 
       if (!!handler) {
-        // console.log('>>> handler', this.item);
         if ('is_active' in this.item) {
           this.$store.dispatch(handler, {
             is_active: !this.item.is_active,

@@ -72,7 +72,6 @@ export default {
 
   methods: {
     hoverHandler(item) {
-      // console.log('hoverHandler', item)
       this.nexBlockElementName = item.name
       this.$emit('hover-block-name', {
         nextBlockName: item.name,
@@ -81,7 +80,7 @@ export default {
       })
     },
     clearFilterHandler(name) {
-      console.log('clearFilterHandler', name)
+      
     },
   },
 }

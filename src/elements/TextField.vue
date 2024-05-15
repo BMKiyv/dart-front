@@ -259,16 +259,8 @@ export default {
 
     valueModel: {
       get() {
-        // console.log('get', this.value);
         if (this.isDisabled) this.updateKeyForReload();
-        // else if(!!this.value && this.keyForReload === 0) {
-        //   this.updateKeyForReload();
-        //   console.log('if', this.value, this.keyForReload);
-        // }
-        // else {
-        //   this.keyForReload = 0;
-        //   console.log('else', this.value, this.keyForReload);
-        // }
+
         if (this.isTranslate && !!this.translateFrom.length && !!this.value) {
           return this.$t(`${this.translateFrom}.${this.value}`);
         }
@@ -279,7 +271,6 @@ export default {
         }
       },
       set(value) {
-        // console.log('set', this.value);
         this.$emit('input', value);
       },
     },

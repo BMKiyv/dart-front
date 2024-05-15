@@ -56,10 +56,6 @@ export default {
     return {};
   },
 
-  created() {
-    // console.log(">>> route", this.$route);
-  },
-
   computed: {
     ...mapGetters(['getCurrentRole']),
 

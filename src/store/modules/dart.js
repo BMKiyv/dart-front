@@ -100,7 +100,6 @@ export default {
     async getCategorizationDart({ commit, dispatch }, uuid) {
       let res;
       try {
-        // console.log(uuid);
         res = await getCategorizationDart(uuid);
         if (res.status === 200) {
           commit(
@@ -117,7 +116,6 @@ export default {
     async getCommentsDart({ commit }, uuid) {
       let res;
       try {
-        // console.log(uuid);
         res = await getCommentsDart(uuid);
         commit('SET_COMMENTS_DART', res.data.data.criterias);
       } catch (e) {

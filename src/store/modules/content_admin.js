@@ -73,7 +73,6 @@ export default {
       try {
         res = await getNewsTableContentAdmin(getters.getTableSortData);
         if (res.status === 200) {
-          // console.log('SET_NEWS_TABLE_CONTENT_ADMIN', res.data.data.table.items);
           commit('SET_NEWS_TABLE_CONTENT_ADMIN', res.data.data.table.items);
           commit('SET_CURRENT_PAGE', res.data.data.table.current_page);
           commit('SET_LAST_PAGE', res.data.data.table.last_page);
@@ -226,7 +225,6 @@ export default {
       try {
         res = await tourismReportArchiveContentAdmin({ type });
         if (res.status === 200) {
-          // console.log('>>> res', res.data.data.tourism_reports);
           commit(
             'SET_TOURISM_REPORT_ARCHIVE_ADMIN',
             res.data.data.tourism_reports

@@ -16,7 +16,6 @@ export const savedTourismReports = (type) => {
 };
 
 export const statisticsTableTourism = (data) => {
-  console.log(data);
   const url = `${API_VERSION}/web-site/statistics/table`;
   return Axios.get(url, { params: { ...data } });
 };

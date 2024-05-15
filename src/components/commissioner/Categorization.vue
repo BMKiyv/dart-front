@@ -207,20 +207,12 @@ export default {
       'getCategorizationCommissioner',
       categorizationRequestUUUID
     );
-    console.log(
-      'getCategorizationCommissioner dispatched',
-      this.getCategorizationCommissioner
-    );
 
     this.statusModelHandler();
     if (this.commentsVisible) {
       await this.$store.dispatch(
         'getCommentsCommissioner',
         categorizationRequestUUUID
-      );
-      console.log(
-        'getCommentsCommissioner dispatched',
-        this.getCommentsCommissioner
       );
     }
 
@@ -307,7 +299,6 @@ export default {
     },
 
     statusModelHandler() {
-      // console.log('statusModelHandler', this.getStatusModel);
       this.getStatusModel.forEach((element) => {
         if (
           element.filing_status ==

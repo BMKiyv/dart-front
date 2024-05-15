@@ -25,19 +25,7 @@ export default {
       if (!this.$v.email.email) {
         return this.$t('error.invalid_email');
       }
-      // if (this.serverError) {
-      //   return this.$t('error.text');
-      // }
     },
-    // getInvalidPassword() {
-    //   return !!(this.$v.password.valid && this.password);
-    //   this.$v.password.$dirty &&
-    // },
-
-    // passInvalidText() {
-    //   // console.log(this.getInvalidPassword);
-    //   return this.getInvalidPassword ? 'DDDDD' : '1212';
-    // },
   },
   methods: {
     showAuthValidationErrors() {

@@ -183,7 +183,7 @@ export default {
     async signTourOperatorReport({ commit }, payload) {
       let res;
       commit('SET_RQUEST_LOADED', false);
-      // console.log('>>> sign data', payload);
+
       try {
         res = await іsignTourOperatorReport({ ...payload });
         if (res.status === 200) {
@@ -208,7 +208,6 @@ export default {
       try {
         res = await getReportsComments({ report_uuid: uuid });
         if (res.status === 200) {
-          // console.log(">>> data", res.data.data.criterias);
           commit('SET_REPORTS_COMMENTS', res.data.data.criterias);
         }
       } catch (e) {

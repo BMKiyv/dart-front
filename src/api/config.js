@@ -10,7 +10,6 @@ export const checkUserToken = () => {
 
   if (token) {
     const decoded = jwt_decode(token);
-    // console.log('>>> checkUserToken', new Date(decoded.exp * 1000));
     return Date.now() >= decoded.exp * 1000 ? false : token;
   }
 
@@ -22,8 +21,6 @@ const authInterceptor = (config) => {
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
-  } else {
-    console.log('>>> authInterceptor else');
   }
 
   // if (cancelSource) {
@@ -48,7 +45,6 @@ const config = {
 const errorComposer = (error) => {
   const statusCode = !!error?.response?.status ? error.response.status : null;
   if (statusCode === 401) {
-    console.log('>>>> 401', statusCode);
     router.push({ name: 'auth' });
     store.commit('LOGOUT_USER');
     return;
@@ -68,7 +64,6 @@ Axios.interceptors.response.use(
   (response) => response,
   (error) => {
     if (axios.isCancel(error)) {
-      console.log(error);
       return
     } else {
       error.handleGlobally = errorComposer(error);

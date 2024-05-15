@@ -119,7 +119,7 @@ export default {
       this.$store.dispatch('userLogout');
     },
     check() {
-      console.log('kek');
+      
     },
     toggleSandwichMenu() {
       this.isSandwichOpen = !this.isSandwichOpen;

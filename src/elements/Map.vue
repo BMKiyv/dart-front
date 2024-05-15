@@ -51,7 +51,6 @@ export default {
     };
   },
   mounted() {
-    // console.log('>>> mount', this.getIsTouchDevice);
     this.tooltip = this.$refs.tooltip;
     this.tail = this.$refs.tail.$el;
 
@@ -77,7 +76,6 @@ export default {
   watch: {
     country: {
       async handler() {
-        // console.log('>>> www');
         this.selectionLayer.changed();
         // this.selectionLayer.getSource().clear();
         // this.selectionLayer.getSource().changed();
@@ -161,10 +159,7 @@ export default {
         renderBuffer: 700,
         style: (feature) => {
           if (this.country.find((el) => el.map_id === feature.getId())) {
-            // console.log(
-            //   '>>> set',
-            //   this.country.find((el) => el.map_id === feature.getId()).map_id
-            // );
+
             return !!this.country.find((el) => el.map_id === feature.getId())
               .number_of_tourists
               ? this.getVisitedCountry
@@ -221,7 +216,7 @@ export default {
         let curCountry = this.country.find(
           (el) => el.map_id === feature['id_']
         );
-        // console.log('>>>', curCountry.number_of_tourists);
+
         this.countryName = curCountry.name;
         this.touristsNumber = curCountry.number_of_tourists;
         this.tooltip.style.display = 'block';

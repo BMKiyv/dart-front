@@ -146,7 +146,6 @@ export default {
     createReport() {
       this.dataToSend = new FormData();
       this.gatherAllCriteriasCreate('draft');
-      console.log('Create report', [...this.dataToSend]);
       this.$store.dispatch('addCategorizationRequestDraft', this.dataToSend);
     },
   },

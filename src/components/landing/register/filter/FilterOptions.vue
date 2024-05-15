@@ -208,7 +208,6 @@ export default {
           this[`listNameLvl${+level + 1}`] = ''
         }
 
-        // console.log('>>> lvl', level);
       }
     },
 

@@ -339,7 +339,6 @@ export default {
         Vue.delete(state.selected_filters, 'hotel');
       }
 
-      // console.log('>>> set filter', state.selected_filters);
     },
 
     SET_COUNTER(state, { field_name, counter_name, isSet = true }) {
@@ -371,11 +370,9 @@ export default {
 
   actions: {
     async clearCurrentFilterSection({ commit, dispatch, getters }, name) {
-      // console.log('>>> ac name', name);
       await commit('SET_CLEAR_DATA', name);
       getters.getFiltersCounterData[name].clearList.map((l) => {
         commit('RESET_COUNTERS', l);
-        // console.log('>>> ac', l, getters.getFiltersCounterData[l].counter);
       });
 
       getters.getFiltersCounterData[name]?.filtersList?.map((f) => {
@@ -387,7 +384,6 @@ export default {
       });
 
       let isClearAllCounters = await dispatch('isClearAllCounters', name);
-      // console.log('>>> ac isClearAllCounters', isClearAllCounters);
 
       if (isClearAllCounters) {
         await commit('SET_CLEAR_DATA', '');

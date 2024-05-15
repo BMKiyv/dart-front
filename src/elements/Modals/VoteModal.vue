@@ -46,7 +46,6 @@ export default {
       this.$store.commit('modal/SET_MODAL', { state: false });
     },
     vote(decision) {
-      // console.log(this.getModalHandler);
       this.$store.commit('modal/SET_MODAL', {
         state: true,
         name: 'accept-vote',

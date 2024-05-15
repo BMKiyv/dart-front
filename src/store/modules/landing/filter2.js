@@ -278,7 +278,6 @@ export default {
 
 
     getAllRegistryFiltersForBackend: (state) => (role) => {
-      // console.log('getAllRegistryFiltersForBackend', role)
 
       const selectedRole = role && role !== 'all' ? `filter[${role}]` : null;
       const filterObject = {};
@@ -292,9 +291,7 @@ export default {
         filterObject['filter[hotel]'] = 1;
       }
 
-      // console.log('selectedFiltersBackEnd filters >>>>>', role)
       const filters = state.selectedFiltersBackEnd[role === 'all' ? 'tour_operator' : role];
-      // const filtersHotel = state.selectedFiltersBackEnd['hotel'];
 
       if (filters && Object.keys(filters).length > 0) {
         for (const key in filters) {
@@ -335,8 +332,6 @@ export default {
     SET_BACKEND_DATA(state, data) {
       const { role, back_end_id = 'id', filter_name, ...items } = data;
 
-      // console.log('SET_BACKEND_DATA', role, back_end_id, filter_name, items[filter_name])
-
       if (Object.keys(items[filter_name]).length > 0) {
         state.selectedFiltersBackEnd[role][filter_name] = items[filter_name].map(item => item[back_end_id]).join(',');
       } else {
@@ -349,7 +344,6 @@ export default {
     },
 
     SET_SELECTED_REGIONS_OF_TOUR_OPERATOR(state, data) {
-      console.log('SET_SELECTED_REGIONS_OF_TOUR_OPERATOR', data)
       state.selectedFilters.tour_operator.location_state = data;
 
       const coutOfRegions = state.selectedFiltersBackEnd.tour_operator.location_state.length ? state.selectedFiltersBackEnd.tour_operator.location_state.split(',').length : 0
@@ -358,18 +352,12 @@ export default {
 
       state.total_counter_tour_operator = coutOfRegions + coutOfDistricts + coutOfSettlments;
       state.filtersLists.tour_operator.find(el => el.id === 'regions').counter = state.total_counter_tour_operator;
-
-      // state.filtersLists.tour_operator.find(el => el.id === 'regions').districts;
-
-      // console.log('SET_SELECTED_REGIONS_OF_TOUR_OPERATOR', state.filtersLists.tour_operator.find(el => el.id === 'regions').districts);
     },
 
     SET_SELECTED_REGIONS_OF_HOTEL(state, data) {
       state.selectedFilters.hotel.location_state = data;
 
       state.filtersLists.hotel.find(el => el.id === 'regions').counter = data.length;
-
-      // // console.log('SET_SELECTED_REGIONS_OF_HOTELS', state.selectedFilters.hotel);
     },
 
     SET_SELECTED_DISTRICTS_OF_TOUR_OPERATOR(state, data) {
@@ -389,10 +377,7 @@ export default {
           state_id: id,
         }
       })
-      console.log('counters for regions with districts', statesIdLengthObject);
-      console.log('uniqueStatesId', uniqueStatesId);
 
-      // console.log('settitg counter for regions with districts',
       const updatedRegions = allRegionsList.map(region => {
         const counter = statesIdLengthObject.find(el => el.state_id === region.id);
         return {
@@ -413,23 +398,16 @@ export default {
 
     },
 
-
     CLEAR_SETTLEMENTS_OF_TOUR_OPERATOR_BY_DISTIRCT_ID(state, id) {
-      console.log('CLEAR_DISTRICTS_OF_TOUR_OPERATOR_BY_ID', id);
-
-      console.log('state.selectedFilters.tour_operator.location_settlement', state.selectedFilters.tour_operator.location_settlement);
       state.selectedFilters.tour_operator.location_settlement = state.selectedFilters.tour_operator.location_settlement.filter(el => el.district_id !== id);
     },
 
     SET_SELECTED_DISTRICTS_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_DISTRICTS_OF_HOTEL', data);
       state.selectedFilters.hotel.location_district = data;
     },
 
     SET_SELECTED_SETTLEMENTS_OF_TOUR_OPERATOR(state, data) {
-      // console.log('SET_SELECTED_SETTLEMENTS_OF_TOUR_OPERATOR', data);
       state.selectedFilters.tour_operator.location_settlement = data;
-
 
       const allDistrictsList = state.filtersLists.tour_operator.find(list => list.id === 'regions').districts;
 
@@ -445,10 +423,6 @@ export default {
         }
       })
 
-      console.log('counters for regions with districts', districtIdLengthObject);
-      console.log('uniquedistrictId', uniquedistrictId);
-
-      // console.log('settitg counter for regions with districts',
       state.filtersLists.tour_operator.find(list => list.id === 'regions').districts = allDistrictsList.map(distirct => {
         const counter = districtIdLengthObject.find(el => el.district_id === distirct.id);
         return {
@@ -468,43 +442,35 @@ export default {
     },
 
     SET_SELECTED_SETTLEMENTS_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_SETTLEMENTS_OF_HOTEL', data);
       state.selectedFilters.hotel.location_settlement = data;
     },
 
     SET_SELECTED_HOTEL_STAR_CATEGORY_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_HOTEL_STAR_CATEGORY_OF_HOTEL', data);
       state.selectedFilters.hotel.hotel_star_category = data;
     },
 
     SET_SELECTED_HOTEL_NUMBER_OF_CONFERENCE_HALLS_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_HOTEL_NUMBER_OF_CONFERENCE_HALLS_OF_HOTEL', data);
       state.selectedFilters.hotel.hotel_number_of_conference_halls = data;
     },
+
     SET_SELECTED_HOTEL_CAPACITY_OF_CONFERENCE_HALLS_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_HOTEL_CAPACITY_OF_CONFERENCE_HALLS_OF_HOTEL', data);
       state.selectedFilters.hotel.hotel_capacity_of_conference_halls = data;
     },
 
     SET_SELECTED_HOTEL_TOTAL_SUM_NUMBER_ROOMS_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_HOTEL_TOTAL_SUM_NUMBER_ROOMS_OF_HOTEL', data);
       state.selectedFilters.hotel.hotel_total_sum_number_rooms = data;
     },
 
     SET_SELECTED_HOTEL_TOTAL_BEDS_QUANTITY_OF_HOTEL(state, data) {
-      // console.log('SET_SELECTED_HOTEL_TOTAL_BEDS_QUANTITY_OF_HOTEL', data);
       state.selectedFilters.hotel.hotel_total_beds_quantity = data;
     },
 
     SET_SELECTED_TOUR_OPERATOR_TYPE_OF_ACTIVITY_OF_TOUR_OPERATOR(state, data) {
       state.selectedFilters.tour_operator.tour_operator_type_of_activity = data;
       state.filtersLists.tour_operator.find(el => el.id === 'activity_type').counter = data.length;
-
-      // console.log('SET_SELECTED_ACTIVITY_TYPE_OF_TOUR_OPERATOR', data.length);
     },
 
     SET_SELECTED_DATE_OF_STATE_REGISTRATION_OF_TOUR_OPERATOR(state, data) {
-      console.log('SET_SELECTED_DATE_OF_STATE_REGISTRATION_OF_TOUR_OPERATOR', data);
       state.selectedFilters.tour_operator.date_of_state_registration = data;
       state.filtersLists.tour_operator.find(el => el.id === 'activity_period').counter = data.length;
 
@@ -711,7 +677,6 @@ export default {
     clearCurrentFilters({ commit }) {
     },
     updateFiltersByType({ state, commit }, { role, selected_list_type, back_end_id, filter_name, ...items }) {
-      // console.log('updateFiltersByType', role, filter_name, items)
       if (items[filter_name].length > 0) {
         commit('SET_BACKEND_DATA', { role, filter_name, back_end_id, [filter_name]: items[filter_name] });
       } else {
@@ -719,44 +684,13 @@ export default {
       }
       commit(`SET_SELECTED_${selected_list_type.toUpperCase()}_OF_${role.toUpperCase()}`, items[filter_name]);
 
-      // console.log('by role >>>', state.filtersLists[role])
-      // console.log('selected_list_type >>>', selected_list_type)
-      // console.log('>>>', state.filtersLists[role].find(el => el.id === selected_list_type))
-      // capacity_halls
-
-
       let elForCounter = state.filtersLists[role].find(el => {
         if (selected_list_type === 'hotel_capacity_of_conference_halls') {
           return el.id === 'hotel_number_of_conference_halls'
         }
 
-        // if ((selected_list_type === 'settlements' || selected_list_type === 'districts') && el.id === 'regions') {
-        //   console.log('elements of regions >>>', el)
-        //   // hotel // location_settlement
-        //   return el
-        // }
         return el.id === selected_list_type
       })
-      // console.log('elForCounter', elForCounter)
-
-      // !!elForCounter && (elForCounter.counter = items[filter_name].length)
-
-
-      // const totalCounter = state.filtersLists[role].reduce((accumulator, filter) => {
-      //   if (filter.id === 'regions') {
-      //     console.log('filter', state.selectedFilters[role])
-      //     accumulator += state.selectedFilters[role].location_state.length;
-      //     accumulator += state.selectedFilters[role].location_district.length;
-      //     accumulator += state.selectedFilters[role].location_settlement.length;
-      //     console.log('accumulator', accumulator)
-      //     return accumulator;
-      //   }
-      //   return accumulator + filter.counter;
-      // }, 0);
-
-      // state.filtersLists.main.find(el => el.name === role).counter = totalCounter;
-
-      // commit(`SET_SELECTED_${selected_list_type.toUpperCase()}_OF_${role.toUpperCase()}`, items[filter_name]);
     },
 
     async getRegistryPageTableData({ commit, getters }, { role }) {
@@ -770,7 +704,6 @@ export default {
           ...getters.getAllRegistryFiltersForBackend(role),
         };
       }
-      console.log('getRegistryPageTableData', role);
 
       try {
         res = await getRegistryTableData(payload);

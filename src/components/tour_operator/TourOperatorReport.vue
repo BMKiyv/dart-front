@@ -282,7 +282,6 @@ export default {
         el.subgroups.find((s) =>
           s.criterias.find((c) => {
             if (c.validation.includes('required') && !Boolean(c.value)) {
-              // console.log(">>>", c.value, c.uuid);
               return (res = c.uuid);
             }
           })
@@ -331,7 +330,6 @@ export default {
       this.structure?.map((g) =>
         g.subgroups.map((s) =>
           s.criterias.map((c) => {
-            // console.log('>>> c', c.uuid, userData[c.uuid]);
             let key = userData[c.uuid];
             if (!!this.getAuthUserData) {
               let val = this.getAuthUserData[key];
@@ -362,7 +360,6 @@ export default {
                     (s) => s.uuid === el.criterion_select_option_uuid
                   );
                 });
-                // console.log('>>> select', selected);
                 c.value = selected;
               } else {
                 c.value = this.reportsDataObj[c.uuid]?.value;
@@ -408,13 +405,11 @@ export default {
     saveDraftHandler() {
       if (this.isEditReport) {
         // this.getDataForSave.report_uuid = this.$route.params.id;
-        // console.log('>>> edit', [...this.getDataForSave]);
         this.getDataForSave.append('report_uuid', this.$route.params.id);
         this.$store.dispatch('editReportAsDraft', {
           data: this.getDataForSave,
         });
       } else {
-        // console.log('>>> create', [...this.getDataForSave]);
         this.$store.dispatch('saveReportAsDraft', {
           data: this.getDataForSave,
         });
@@ -430,7 +425,6 @@ export default {
           .scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else {
         if (this.isEditReport) {
-          // console.log(">>> edit draft", this.isEditReport);
           this.getDataForSave.append('report_uuid', this.$route.params.id);
           this.$store.commit('SET_DATA_TO_SIGN', this.$route.params.id);
           this.$store.dispatch('editReportAsDraft', {
@@ -438,7 +432,6 @@ export default {
             isSign: true,
           });
         } else {
-          // console.log(">>> create draft", this.isEditReport);
           this.$store.dispatch('saveReportAsDraft', {
             data: this.getDataForSave,
             isSign: true,

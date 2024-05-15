@@ -188,7 +188,6 @@ export default {
           this.getDataForSave
         );
       }
-      // console.log('>>> file', [...this.getDataForSave]);
     },
   },
 

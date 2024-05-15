@@ -163,7 +163,6 @@ export default {
               password: password,
             }
             this.$store.dispatch('createAccessAdminAccessAdmin', payload)
-            // console.log('>>>> create');
           }
         })
       } else {
@@ -172,7 +171,6 @@ export default {
           uuid: this.getUserDetailsAccessAdmin.uuid,
         }
         this.$store.dispatch('updateAccessAdminAccessAdmin', { data: payload })
-        // console.log('>>>> update');
       }
     },
     print() {

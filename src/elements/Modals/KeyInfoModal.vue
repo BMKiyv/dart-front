@@ -50,10 +50,6 @@ export default {
     };
   },
 
-  created() {
-    // console.log('>>>> modal', this.getModalProps);
-  },
-
   computed: {
     ...mapGetters('modal', ['getModalProps']),
     ...mapGetters([
@@ -114,8 +110,6 @@ export default {
       } else {
         data.raw_sign = this.getKeySignData;
       }
-
-      // console.log(">>> getDataToSign if", this.getModalProps);
 
       this.$store.commit('modal/SET_MODAL', {
         state: true,

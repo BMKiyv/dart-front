@@ -166,10 +166,6 @@ export default {
 
   methods: {
     openModalOfMap() {
-      console.log(
-          'open modal',
-          this.getCurSTDInfo.address.replaceAll(' ', '+')
-      );
       this.$store.commit('modal/SET_MODAL', {
         state: true,
         name: 'map',

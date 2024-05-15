@@ -46,7 +46,6 @@ export default {
     },
 
     resetValidationData() {
-      // console.log('>>> reset');
       this.readingKeyError = false;
       this.readingKeyErrorMsg = '';
       this.$v.$reset();

@@ -66,7 +66,6 @@ export default {
         return this.checked
       },
       set(val) {
-        console.log('checkbox', val)
         this.$emit('change', val)
       },
     },

@@ -102,7 +102,6 @@ export default {
     async getCategorizationSecretary({ commit }, uuid) {
       let res;
       try {
-        console.log(uuid);
         res = await getCategorizationSecretary(uuid);
         commit(
           'SET_CATEGORIZATION_SECRETARY',
@@ -115,7 +114,6 @@ export default {
     async getCommentsSecretary({ commit }, uuid) {
       let res;
       try {
-        console.log(uuid);
         res = await getCommentsSecretary(uuid);
         commit('SET_COMMENTS_SECRETARY', res.data.data.criterias);
       } catch (e) {
@@ -153,7 +151,6 @@ export default {
       let res;
       commit('SET_RQUEST_LOADED', false);
       try {
-        console.log('>>> signVotingDateSecretary', { ...payload });
         res = await signVotingDateSecretary({ ...payload });
         if (res.status === 200) {
           commit('SET_RQUEST_LOADED', true);

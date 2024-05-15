@@ -268,7 +268,6 @@ export default {
         let res;
         res = await getUserAccessAdmin(uuid);
         if (res.status === 200) {
-          // console.log('>>> res', res.data.data.user);
           commit('SET_USER_DETAILS_ACCESS_ADMIN', res.data.data.user);
         }
       } catch (e) {

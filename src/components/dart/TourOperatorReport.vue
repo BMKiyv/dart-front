@@ -182,7 +182,6 @@ export default {
                     (s) => s.uuid === el.criterion_select_option_uuid
                   );
                 });
-                // console.log('>>> select', selected);
                 c.value = selected;
               } else {
                 c.value = this.reportsDataObj[c.uuid]?.value;

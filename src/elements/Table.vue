@@ -279,8 +279,7 @@ export default {
 
     columnsSizeStyle() {
       let columnsSize = 'grid-template-columns: '
-      // console.log('tableColumnsSize', this.tableColumnsSize);
-      // console.log('columns', this.columns);
+
       this.columns?.forEach((element) => {
         columnsSize += this.tableColumnsSize[element.name] + ' '
       })
@@ -313,13 +312,11 @@ export default {
           iconStatus = element.icon
         }
       })
-      // console.log(">>>> iconStatus", iconStatus);
+
       return iconStatus
     },
 
     openCardItem(item) {
-      // console.log('>>> openCardItem', item);
-
       let item_action = ''
       let item_path_name = ''
 
@@ -360,8 +357,6 @@ export default {
       if ('props' in item) {
         params_data = { ...params_data, ...item.props }
       }
-
-      // console.log('>>> item_action', item_action, item_path_name);
 
       !!item_path_name &&
         this.$router.push({

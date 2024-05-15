@@ -79,7 +79,6 @@ export default {
 
   methods: {
     async setList(item) {
-      console.log('setList', item)
       this.listId = item.id
 
       await this.$store.dispatch('getLocationDistricts', {
@@ -88,7 +87,6 @@ export default {
     },
 
     async getSelectedList(selectedRegions) {
-      // console.log('selectedRegions', selectedRegions.length)
       const selectedFilters = this.getSelectedFiltersByRole(this.role)
 
       const selectedRegionsItems = Object.values(
@@ -140,7 +138,6 @@ export default {
     },
 
     hoverHandler(block) {
-      // console.log('hoverHandler', block)
       // this.nexBlockElementName = name
       this.$emit('hover-block-name', block)
     },

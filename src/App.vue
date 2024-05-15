@@ -37,7 +37,6 @@ export default {
   },
   methods: {
     notProfileRoute() {
-      // console.log('>>> this.$route.name', this.$route.name);
       return (
         this.$route.name === 'landing-page' ||
         this.$route.name === 'statistic' ||

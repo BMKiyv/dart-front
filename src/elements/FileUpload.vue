@@ -267,15 +267,13 @@ export default {
     },
 
     handleFileDrop(e) {
-      // console.log('handleFileDrop', e);
       if (!this.filesUploaded) {
-        console.log('created');
         this.$emit('input', []);
       }
       this.dragging = false;
       let files = e.dataTransfer.files;
       if (!files) return;
-      // console.log([...files]);
+
       [...files].forEach((f) => {
         if (
           this.filesUploaded &&
@@ -287,7 +285,6 @@ export default {
       });
     },
     handleFileInput(e) {
-      // console.log('handleFileInput', e);
       let files = e.target.files;
       if (!files) return;
       [...files].forEach((f) => {
@@ -300,7 +297,6 @@ export default {
       });
     },
     addFile(file) {
-      // console.log('addFile');
       let fileFormat = file.name.split('.').pop();
 
       // Validation
@@ -340,8 +336,6 @@ export default {
       return fileName;
     },
     removeFile(item) {
-      // console.log(item);
-      // console.log(this.filesUploaded);
       let filesAfterRemove = this.filesUploaded;
       const index = filesAfterRemove.indexOf(item);
       if (index > -1) {
@@ -350,7 +344,6 @@ export default {
       this.$emit('input', filesAfterRemove);
     },
     checkIfSameFileUploaded(file) {
-      // console.log(file);
       let fileFound = false;
       if (!this.filesUploaded) return;
       this.filesUploaded.forEach((element) => {

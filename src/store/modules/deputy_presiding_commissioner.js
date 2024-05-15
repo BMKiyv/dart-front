@@ -86,7 +86,6 @@ export default {
     async getCategorizationDeputyPresiding({ commit }, uuid) {
       let res;
       try {
-        // console.log(uuid);
         res = await getCategorizationDeputyPresiding(uuid);
         commit(
           'SET_CATEGORIZATION_DEPUTYPRESIDING',
@@ -99,7 +98,6 @@ export default {
     async getCommentsDeputyPresiding({ commit }, uuid) {
       let res;
       try {
-        console.log(uuid);
         res = await getCommentsDeputyPresiding(uuid);
         commit('SET_COMMENTS_DEPUTYPRESIDING', res.data.data.criterias);
       } catch (e) {

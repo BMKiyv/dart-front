@@ -79,7 +79,6 @@ export default {
     async getCategorizationCommissioner({ commit }, uuid) {
       let res;
       try {
-        console.log(uuid);
         res = await getCategorizationCommissioner(uuid);
         commit(
           'SET_CATEGORIZATION_COMMISSIONER',
@@ -92,7 +91,6 @@ export default {
     async getCommentsCommissioner({ commit }, uuid) {
       let res;
       try {
-        console.log(uuid);
         res = await getCommentsCommissioner(uuid);
         commit('SET_COMMENTS_COMMISSIONER', res.data.data.criterias);
       } catch (e) {
@@ -107,7 +105,6 @@ export default {
           path: `voting-results/${payload.voting_uuid}`,
         });
         commit('SET_RQUEST_LOADED', true);
-        console.log('>>> Vote accepted');
       } catch (e) {
         console.log('>>> error confirmVote', e);
         // Delete after Boris fix of categorization attributes

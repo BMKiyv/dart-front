@@ -24,7 +24,6 @@ export default {
     },
 
     authSideComponent() {
-      console.log(this.$route.name)
       switch (this.$route.name) {
         case 'auth-password':
           return authSidePassword

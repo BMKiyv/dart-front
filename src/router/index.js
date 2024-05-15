@@ -156,7 +156,6 @@ const router = new VueRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  // console.log('>>> router.beforeEach', to.meta.name);
 
   // to.name !== 'auth-password' &&
   // to.name !== 'landing-page' &&
@@ -175,11 +174,9 @@ router.beforeEach((to, from, next) => {
     to.name !== 'error' &&
     !checkUserToken()
   ) {
-    // console.log('>>> router.beforeEach if');
     next({ name: 'auth-password' })
     store.commit('LOGOUT_USER')
   } else {
-    // console.log('>>> router.beforeEach else');
     store.commit('RESET_TABLE_SORT_DATA')
     store.commit('SET_LAST_PAGE', null)
     next()

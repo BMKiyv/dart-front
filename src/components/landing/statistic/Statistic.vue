@@ -167,7 +167,6 @@ export default {
       try {
         res = await statisticsTableTourism(payload)
         if (res.status === 200) {
-          console.log('>>> getStatisticsTable', res.data.data)
           this.tableData = res.data.data.table
         }
       } catch (e) {

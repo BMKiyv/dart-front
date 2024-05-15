@@ -82,7 +82,6 @@ export default {
   },
   methods: {
     async setList(item) {
-      console.log('item', item.state_id)
       // this.listId = +item.id
       await this.$store.dispatch('getLocationSettlements', {
         district_id: item.id,
@@ -168,7 +167,6 @@ export default {
     },
 
     hoverHandler(block) {
-      // console.log('hoverHandler', block)
       this.$emit('hover-block-name', block)
     },
   },

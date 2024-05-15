@@ -106,7 +106,6 @@ export default {
     },
 
     async getSearchResultsDetails({ commit }, payload) {
-      // // console.log('>>> getSearchResultsDetails');
       try {
         let res;
         res = await getSearchResultsDetails(payload.type, payload.id);
@@ -128,8 +127,6 @@ export default {
         ...getters.getTableSortData,
         ...getters.getCurrentFilter,
       };
-
-      // console.log('>>> getRegistryTableData payload', payload);
 
       try {
         res = await getRegistryTableData(payload);

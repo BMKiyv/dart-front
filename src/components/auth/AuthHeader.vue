@@ -7,7 +7,7 @@
       </router-link>
     </div>
     <Button transparent medium event-none>
-      {{ $t(`${getCurrentLoginUserName}`) }}
+      {{ getCurrentLoginUserName }}
     </Button>
   </div>
 </template>

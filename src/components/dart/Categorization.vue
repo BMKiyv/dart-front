@@ -151,14 +151,9 @@ export default {
       categorizationRequestUUUID
     );
 
-    // console.log('getCategorizationDart dispatched', this.getCategorizationDart);
-    // console.log('>>> status request', this.getCategorizationDart.review_status);
-    // console.log('>>> status request', this.commentsVisible);
-
     this.statusModelHandler();
     if (this.commentsVisible) {
       await this.$store.dispatch('getCommentsDart', categorizationRequestUUUID);
-      console.log('getCommentsDart dispatched', this.getCommentsDart);
     }
 
     this.populateFormWithData();

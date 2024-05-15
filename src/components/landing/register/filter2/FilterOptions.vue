@@ -110,8 +110,6 @@ export default {
   },
   methods: {
     generatingComponents(block) {
-      // console.log('generatingComponents block', block)
-
       // get role for next filter blocks and separate state for every role
       if (block.nextBlockName === 'hotel') {
         this.$store.commit('SET_FILTER_ROLE', 'hotel')

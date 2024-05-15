@@ -186,10 +186,6 @@ export default {
       'getCategorizationDeputyPresiding',
       categorizationRequestUUUID
     );
-    console.log(
-      'getCategorizationDeputyPresiding dispatched',
-      this.getCategorizationDeputyPresiding
-    );
 
     this.statusModelHandler();
 
@@ -256,7 +252,6 @@ export default {
     },
 
     statusModelHandler() {
-      // console.log('statusModelHandler', this.getStatusModel);
       this.getStatusModel.forEach((element) => {
         if (
           element.filing_status ==
@@ -363,7 +358,6 @@ export default {
       if (this.uploadedSchedule[0]) {
         this.dataToSend.append(`schedule_attachment`, this.uploadedSchedule[0]);
       }
-      console.log([...this.dataToSend]);
       this.$store.dispatch('setVotingDateSecretary', this.dataToSend);
       this.$store.dispatch(
         'signVotingDateSecretary',
@@ -373,23 +367,21 @@ export default {
 
     validationPassed() {
       if (!this.votingDate) {
-        console.log('Empty voting date');
         this.votingDateError = true;
         return false;
       }
-      console.log(new Date(this.votingDate).getTime() < Date.now());
+
       if (new Date(this.votingDate).getTime() < Date.now()) {
-        console.log('Date must be after this day');
         this.votingDateError = true;
         this.votingDateErrorText = this.$t('error.date_must_be_after_today');
         return false;
       }
-      console.log(this.uploadedSchedule.length);
+
       if (this.uploadedSchedule.length == 0) {
-        console.log('Empty voting attachment');
         this.uploadedScheduleError = true;
         return false;
       }
+
       return true;
     },
 
@@ -403,7 +395,6 @@ export default {
       if (this.uploadedSchedule[0]) {
         this.dataToSend.append(`schedule_attachment`, this.uploadedSchedule[0]);
       }
-      console.log([...this.dataToSend]);
 
       this.$store.dispatch('setVotingDateSecretary', this.dataToSend);
     },

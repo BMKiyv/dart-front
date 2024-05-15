@@ -231,11 +231,6 @@ export default {
     ); // for key-sign flow
     await this.getCategorizationStructure();
 
-    // console.log(
-    //   'getCategorizationPresiding dispatched',
-    //   this.getCategorizationPresiding
-    // );
-
     this.statusModelHandler();
 
     if (this.commentsVisible) {
@@ -389,7 +384,6 @@ export default {
     },
 
     populateFormWithData() {
-      // console.log(">>> data", this.prefilledCriteris);
       this.structure.map((el) =>
         el.subgroups.map((s) =>
           s.criterias.map(async (s) => {
@@ -457,7 +451,6 @@ export default {
         });
       }
 
-      console.log('>>> signAndSendHandler', [...this.dataToSend]);
       // await this.$store.dispatch(
       //   'signVotingDatePresiding',
       //   this.getCategorizationPresiding.uuid
@@ -471,7 +464,6 @@ export default {
         this.dataToSend.append(`voting_date`, this.votingDate);
         this.dataToSend.append(`schedule_attachment`, this.uploadedSchedule[0]);
       }
-      console.log([...this.dataToSend]);
 
       this.$store.dispatch('setVotingDatePresiding', {
         data: this.dataToSend,

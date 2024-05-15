@@ -25,14 +25,13 @@ export default {
   },
   methods: {
     async setHardwareKeyLibrary() {
-      console.log('>>> setHardwareKeyLibrary');
+
       this.euSign = new EndUser(null, EndUserConstants.EndUserLibraryType.SW);
 
       let res;
 
       try {
         await this.initializeHardwareType();
-        console.log('initializeHardwareType');
         this.$store.commit('SET_INIT_EU_SIGN', true);
       } catch (e) {
         let msg = e.message || e;
@@ -89,17 +88,14 @@ export default {
           })
           .then((result) => {
             if (result) {
-              console.log('EndUser: already initialized');
               resolve();
               return;
             }
 
-            console.log('EndUser: initializing...');
             return this.euSign.Initialize(this.euSettings);
           })
           .then(() => {
             this.initializeMediaLibrary();
-            console.log('EndUser: initialized');
             resolve();
           })
           .catch((e) => {

@@ -57,12 +57,10 @@ export default {
 
     getNumberRoom: {
       get() {
-        // console.log('number_rooms', this.number_rooms)
         return this.number_rooms
       },
       set(val) {
         this.number_rooms = val
-        // console.log('number_rooms', this.number_rooms)
         this.$store.dispatch('updateFiltersByType', {
           selected_list_type: 'hotel_number_of_conference_halls',
           role: this.role,
@@ -79,8 +77,6 @@ export default {
       set(val) {
         this.from = val.from
         this.to = val.to
-        // console.log('from', this.from)
-        // console.log('to', this.to)
         if (!!this.from && !!this.to) {
           this.hotel_conference_halls = `${this.from}-${this.to}`
 

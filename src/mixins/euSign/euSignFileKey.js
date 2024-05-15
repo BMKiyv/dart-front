@@ -29,21 +29,19 @@ export default {
   },
   methods: {
     async setFileKeyLibrary() {
-      console.log('>>> setFileKeyLibrary');
+
       this.euSign = new EndUser(null, EndUserConstants.EndUserLibraryType.JS);
 
       let res;
 
       try {
         await this.initializeFileType();
-        console.log('initializeFileType ready');
 
         this.$store.commit('SET_INIT_EU_SIGN', true);
       } catch (e) {
         let msg = e.message || e;
         this.readingKeyError = true;
         this.readingKeyErrorMsg = msg;
-        console.log('>>> setLibraryType', msg);
       }
     },
 
@@ -52,13 +50,8 @@ export default {
       try {
         isInit = await this.euSign.IsInitialized();
 
-        isInit && console.log('EndUser: already initialized');
-
-        console.log('EndUser: initializing...');
-
         await this.euSign.Initialize(this.euSettings);
 
-        console.log('EndUser: initialized');
       } catch (e) {
         console.log('>>> initializeFileType error', e);
       }
@@ -106,7 +99,6 @@ export default {
 
         if (fileData.file.name.endsWith('.jks')) {
           jksKeys = await this.euSign.GetJKSPrivateKeys(fileData.data);
-          console.log('EndUser: jks keys got');
 
           // Для спрощення прикладу обирається перший ключ
           this.fileKeyReadedData = jksKeys[0].privateKey;
@@ -133,7 +125,6 @@ export default {
       } catch (e) {
         this.readingKeyError = true;
         this.readingKeyErrorMsg = e.message;
-        console.log('>>> readPrivateKey error', e);
       }
     },
 

@@ -105,14 +105,8 @@ export default {
           this.offsetArray.reduce((partial_sum, a) => partial_sum + a, 0)
         ) {
           this.showNavArrows = true;
-          // console.log('>> mm if 1', this.showNavArrows);
-        }
-        // if (entry.borderBoxSize[0].inlineSize < 1150) {
-        //   console.log('>> mm if 2', this.showNavArrows);
-        // }
-        else {
+        } else {
           this.showNavArrows = false;
-          // console.log('>> mm else', this.showNavArrows);
         }
       });
     });

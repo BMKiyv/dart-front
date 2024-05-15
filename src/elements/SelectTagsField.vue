@@ -115,7 +115,7 @@ export default {
       sumOfTagLenght = this.selectedTags.map((tag) => tag.name.length);
       sumOfTagLenght.forEach((el) => (sum += el));
       if (windowWidth <= 767) width = 760;
-      // console.log("getInputCursorWidth <<<<<<<", sumOfTagLenght, sum);
+
       if (sum >= maxSum) {
         width = windowWidth > 1150 ? 80 : 100;
       } else {
@@ -131,19 +131,16 @@ export default {
         return this.selectedTags;
       },
       set(val) {
-        console.log("selectedTags", val);
         this.selectedTags = [...val];
         this.$emit("select-value", this.selectedTags);
       },
     },
     selectedTags: {
       get() {
-        console.log("get", this.value);
         this.tags = this.value;
         return this.value;
       },
       set(value) {
-        // console.log('set', value);
         this.$emit("select-tags", value);
       },
     },
@@ -175,7 +172,6 @@ export default {
     },
     toggleList(event) {
       document.getElementById(this.inputId).focus();
-      // console.log("toggleList", currentEl);
       this.filteredContent = this.items;
       this.isOpenOptions = true;
     },
@@ -187,8 +183,6 @@ export default {
       } else {
         this.filteredContent = this.items;
       }
-
-      console.log("onInput(event)", event.target.value);
     },
     addTag(event) {
       // if (this.tags.length >= 5) {

@@ -49,16 +49,12 @@ export default {
 
   methods: {
     getSelectedList(val) {
-      console.log('getSelectedList activity type', val)
-
       this.$store.dispatch('updateFiltersByType', {
         selected_list_type: 'tour_operator_type_of_activity',
         role: this.role,
         filter_name: this.filterName,
         [this.filterName]: val,
       })
-
-      console.log('filtersLists', this.filtersLists)
     },
   },
 }

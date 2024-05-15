@@ -38,7 +38,7 @@ export default {
 
     async acceptHandler() {
       const { name, payload } = this.getModalHandler;
-      // console.log('>>> accept', this.getModalHandler, payload);
+
       await this.$store.dispatch(name, payload);
       this.closeModal();
     },

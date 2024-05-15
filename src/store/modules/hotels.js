@@ -123,7 +123,6 @@ export default {
     async createFullCategorizationRequest({ commit }, data) {
       let res;
       try {
-        // console.log('>>> createFullCategorizationRequest', data);
         // res = await createFullCategorizationRequest(data);
         res = await addCategorizationRequestDraft(data);
         if (res.status === 200) {
@@ -164,7 +163,6 @@ export default {
       let res;
       try {
         res = await getCategorizationHotel(data);
-        // console.log(">>> getCategorizationHotel", res);
         commit(
           'SET_CATEGORIZATION_FORM_STATE',
           res.data.data.categorization_application
@@ -251,7 +249,6 @@ export default {
       try {
         res = await existingCategorizationInCurrentPeriod();
         if (res.status === 200) {
-          // console.log('>>> check', res.data.data);
           commit(
             'SET_EXISTING_CATEGORISATION',
             res.data.data.is_created_application_in_current_period

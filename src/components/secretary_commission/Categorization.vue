@@ -214,11 +214,6 @@ export default {
       categorizationRequestUUUID
     );
 
-    console.log(
-      'getCategorizationSecretary dispatched',
-      this.getCategorizationSecretary
-    );
-
     this.statusModelHandler();
 
     if (this.commentsVisible) {
@@ -227,7 +222,6 @@ export default {
         categorizationRequestUUUID
       );
     }
-    console.log('getCommentsSecretary dispatched', this.getCommentsSecretary);
 
     this.populateFormWithData();
     this.getScheduleData();
@@ -301,7 +295,6 @@ export default {
 
         // this.dataToSend.append(`voting_date`, '2022-04-28 20:00:00');
 
-        // console.log(">>>> signAndSend", [...this.dataToSend]);
         this.$store.commit(
           'SET_DATA_TO_SIGN',
           this.getCategorizationSecretary.uuid
@@ -324,7 +317,6 @@ export default {
           isSign: false,
         });
       }
-      // console.log(">>>> sendToComissionHead", [...this.dataToSend]);
     },
 
     print() {
@@ -332,7 +324,6 @@ export default {
     },
 
     statusModelHandler() {
-      // console.log('statusModelHandler', this.getStatusModel);
       this.getStatusModel.forEach((element) => {
         if (
           element.filing_status ==
@@ -384,7 +375,6 @@ export default {
     },
 
     populateFormWithData() {
-      // console.log(">>> data", this.prefilledCriteris);
       this.structure.map((el) =>
         el.subgroups.map((s) =>
           s.criterias.map(async (s) => {

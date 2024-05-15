@@ -107,7 +107,6 @@ export default {
       this.$emit('detectSearchValue', this.searchItem);
     },
     addItem(item) {
-      // console.log('item >>>>', this.searchItem);
       this.$emit('getItemId', item.id);
       // this.$router.push({ name: 'search-results', query: this.searchItem });
       this.$router.push({

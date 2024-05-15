@@ -9,8 +9,7 @@ import VueI18n from '@/i18n';
 
 export default {
   validations() {
-    // console.log('>>> valid', this.getSelectedCommissionMember);
-    // this.getSelectedCommissionMember.name === 'Commissioner'
+
     return {
       userData: {
         full_name: {

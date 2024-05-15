@@ -49,7 +49,6 @@ export default {
 
   methods: {
     getSelectedList(val) {
-      console.log('getSelectedList activity type', val)
       this.$store.dispatch('updateFiltersByType', {
         selected_list_type: 'date_of_state_registration',
         role: this.role,

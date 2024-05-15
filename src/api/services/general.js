@@ -1,12 +1,7 @@
 import { Axios, API_VERSION } from '@/api/config';
 import axios from 'axios';
 
-// const cancelTokenSource = axios.CancelToken.source();
-// console.log('Axios cancelTokenSource', cancelTokenSource);
-
-
 export const getRegistryTableData = (data) => {
-  console.log('getRegistryTableData', data);
   const url = `${API_VERSION}/web-site/registry/table`;
   return Axios.get(url, { params: data });
 };
@@ -72,7 +67,6 @@ export const getLocationState = (cancelToken) => {
 };
 
 export const getLocationDistricts = ({ state_id, cancelToken }) => {
-  console.log('getLocationDistricts', state_id, cancelToken);
   const url = `${API_VERSION}/core/geo/districts`;
   return Axios.get(url, { params: { state_id }, cancelToken });
 };

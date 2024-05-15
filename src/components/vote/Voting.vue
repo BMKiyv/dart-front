@@ -185,14 +185,9 @@ export default {
   },
 
   async created() {
-    // console.log(this.$route.params.id);
     await this.$store.dispatch('getShortDataOfVoting', this.$route.params.id);
-    // console.log('getShortDataOfVoting dispatched', this.getShortDataOfVoting);
     await this.$store.dispatch('getTableOfParticipants', this.$route.params.id);
-    // console.log(
-    //   'getTableOfParticipants dispatched',
-    //   this.getTableOfParticipants
-    // );
+
     if (this.getShortDataOfVoting.schedule_attachment.length > 0) {
       let convertedFile = await this.createFile(
         this.getShortDataOfVoting.schedule_attachment[0].original_url,

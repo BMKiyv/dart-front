@@ -94,7 +94,6 @@ export default {
     async getCategorizationPresiding({ commit }, uuid) {
       let res;
       try {
-        // console.log(uuid);
         res = await getCategorizationPresiding(uuid);
         commit(
           'SET_CATEGORIZATION_PRESIDING',
@@ -108,7 +107,6 @@ export default {
     async getCommentsPresiding({ commit }, uuid) {
       let res;
       try {
-        // console.log(uuid);
         res = await getCommentsPresiding(uuid);
         commit('SET_COMMENTS_PRESIDING', res.data.data.criterias);
       } catch (e) {
@@ -138,7 +136,6 @@ export default {
             });
           }
         }
-        console.log('>>>> setVotingDatePresiding', res);
       } catch (e) {
         console.log('>>> setVotingDatePresiding error', e);
         commit('SHOW_NOTIFICATION', true);
@@ -199,7 +196,6 @@ export default {
         // router.push({
         //   path: `voting-results/${payload.voting_uuid}`,
         // });
-        // console.log('>>> Vote accepted');
       } catch (e) {
         console.log('>>> error confirmVote', e);
         commit('SHOW_NOTIFICATION', true);

@@ -101,10 +101,6 @@ export default {
     };
   },
 
-  created() {
-    // console.log(">>>> getCurrentUser", this.getCurrentUser);
-  },
-
   computed: {
     ...mapGetters([
       'getCurrentRole',
@@ -126,14 +122,6 @@ export default {
     },
 
     comments() {
-      // let res = [];
-      // console.log(">>> comment to", this.commentTo );
-
-      // if(this.commentTo==='hotel') {
-      //   res = !!this.getCommentsCategorizations ? this.getCommentsCategorizations[this.uuid] : res;
-      // }
-
-      // return res;
       if (this.commentTo === 'report') {
         return !!this.getReportsComments
           ? this.getReportsComments[this.uuid]
@@ -213,7 +201,7 @@ export default {
     leaveComment() {
       if (this.commentText) {
         var now = moment.utc();
-        // console.log(now.format('DD.MM.YYYY HH:mm'));
+
         let newComment = {
           created_at: now.format('DD.MM.YYYY HH:mm'),
           user: this.getCurrentUser.full_name,
@@ -231,7 +219,6 @@ export default {
           [key]: this.$route.params.id,
         };
         this.commentText = '';
-        console.log('>>> getCurrentRole', this.handlerName);
         this.$store.dispatch(this.handlerName, payload);
       }
     },
