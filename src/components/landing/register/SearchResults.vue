@@ -121,11 +121,11 @@
         </div>
       </div>
 
-      <div class="filter__prompt_message">
+      <div v-if="isFiltered || isSearched" class="filter__prompt_message">
         <div>{{ $t('main.enter_three_symbols') }}</div>
         <div class="filter__prompt_message-results">{{ $t('filter.results_total') }}: {{ getRegisterDataTotalQty }}</div>
       </div>
-      <FilterOptions v-if="isFilter" />
+      <FilterOptions v-if="isFilter" @filtered="onFiltered" />
       <div class="table__search_result">
         <!-- {{ getCurrentFilter }} -->
         <Table
@@ -154,6 +154,8 @@ export default {
     return {
       isFilter: false,
       isSerarch: false,
+      isFiltered: false,
+      isSearched: false,
     }
   },
 
@@ -203,6 +205,15 @@ export default {
       return this.isSelectedFiltersBackEnd.isTourOperatorFiltersSelected
     },
   },
+
+  watch: {
+    getSelectedFiltersCounter() {
+      if(this.isFiltered && this.getSelectedFiltersCounter == 0) {
+        this.isFiltered = false
+      }
+    }
+  },
+
   methods: {
     clearAllHotelFilters() {
       this.$store.commit('SET_CLEAR_HOTEL_FILTERS')
@@ -299,7 +310,17 @@ export default {
       if (val?.length > 3 || val?.length <= 0) {
         this.$store.dispatch('getRegistryTableData')
       }
+
+      if(val?.length > 3) {
+        this.isSearched = true
+      } else if(val?.length <= 0) {
+        this.isSearched = false
+      }
     },
+
+    onFiltered(e) {
+      this.isFiltered = e
+    }
   },
 }
 </script>

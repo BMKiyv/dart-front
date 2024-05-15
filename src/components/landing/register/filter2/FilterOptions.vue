@@ -167,6 +167,8 @@ export default {
         })
       }
 
+      this.$emit('filtered', true)
+
       // if (this.isSelectedFiltersBackEnd.isTourOperatorFiltersSelected) {
       //   this.$store.commit('SET_CLEAR_HOTEL_FILTERS')
       // } else if (this.isSelectedFiltersBackEnd.isHotelFiltersSelected) {
@@ -178,6 +180,8 @@ export default {
       this.$store.commit('SET_CLEAR_ALL_FILTERS')
 
       await this.$store.dispatch('getRegistryTableData')
+
+      this.$emit('filtered', false)
     },
   },
 }
