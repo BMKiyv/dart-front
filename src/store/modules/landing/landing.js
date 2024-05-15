@@ -135,6 +135,7 @@ export default {
         res = await getRegistryTableData(payload);
         if (res.status === 200) {
           commit('SET_REGISTER_DATA', res.data.data.table.items);
+          commit('SET_REGISTER_DATA_TOTAL_QTY', res.data.data.table.total);
           commit('SET_CURRENT_PAGE', res.data.data.table.current_page);
           commit('SET_LAST_PAGE', res.data.data.table.last_page);
         }

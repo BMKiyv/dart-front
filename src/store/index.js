@@ -76,6 +76,7 @@ export default new Vuex.Store({
     pageQty: null,
     currentPage: 1,
     registerData: [],
+    registerDataTotalQty: 0,
     loaderState: false,
     authUser: isLSHasItem('currentUser') ? getFromLS('currentUser') : null,
     newsData: [],
@@ -158,6 +159,10 @@ export default new Vuex.Store({
 
     getRegisterData: (state) => {
       return state.registerData;
+    },
+
+    getRegisterDataTotalQty: (state) => {
+      return state.registerDataTotalQty;
     },
 
     getAuthUserData: (state) => {
@@ -274,6 +279,9 @@ export default new Vuex.Store({
     },
     SET_REGISTER_DATA(state, payload) {
       state.registerData = [...payload];
+    },
+    SET_REGISTER_DATA_TOTAL_QTY(state, payload) {
+      state.registerDataTotalQty = payload;
     },
     SET_LAST_PAGE(state, payload) {
       state.pageQty = payload;

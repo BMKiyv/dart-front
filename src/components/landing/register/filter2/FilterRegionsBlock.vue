@@ -54,6 +54,8 @@ export default {
     ...mapGetters([
       'getSelectedFiltersByRoleAndNameOfFilter',
       'getFilterListOfTerritories',
+      'getCurrentFilterListyByName',
+      'getSelectedFiltersByRole',
     ]),
   },
 
@@ -87,12 +89,54 @@ export default {
 
     async getSelectedList(selectedRegions) {
       // console.log('selectedRegions', selectedRegions.length)
+      const selectedFilters = this.getSelectedFiltersByRole(this.role)
+
+      const selectedRegionsItems = Object.values(
+          selectedRegions.reduce((acc, obj) => ({ ...acc, [obj.id]: obj }), {})
+      );
+
+      this.uncheckChildren(selectedRegionsItems, selectedFilters)
+
       this.$store.dispatch('updateFiltersByType', {
         selected_list_type: 'regions',
         role: this.role,
         filter_name: this.filterName,
-        [this.filterName]: selectedRegions,
+        [this.filterName]: selectedRegionsItems,
       })
+    },
+
+    uncheckChildren(selectedRegionsItems, selectedFilters) {
+      const regionIds = [...new Set(selectedRegionsItems.map(item => item.id))];
+      const selectedDistricts = [];
+
+      for(let i = 0; i < selectedFilters.location_district.length; i++) {
+        if(regionIds.includes(selectedFilters.location_district[i].state_id)) {
+          selectedDistricts.push(selectedFilters.location_district[i])
+        }
+      }
+
+      this.$store.dispatch('updateFiltersByType', {
+        selected_list_type: 'districts',
+        role: this.role,
+        filter_name: 'location_district',
+        location_district: selectedDistricts,
+      });
+
+      const districtIds = [...new Set(selectedFilters.location_district.map(item => item.id))];
+      const selectedSettlements = [];
+
+      for(let i = 0; i < selectedFilters.location_settlement.length; i++) {
+        if(districtIds.includes(selectedFilters.location_settlement[i].district_id)) {
+          selectedSettlements.push(selectedFilters.location_settlement[i])
+        }
+      }
+
+      this.$store.dispatch('updateFiltersByType', {
+        selected_list_type: 'settlements',
+        role: this.role,
+        filter_name: 'location_settlement',
+        location_settlement: selectedSettlements,
+      });
     },
 
     hoverHandler(block) {

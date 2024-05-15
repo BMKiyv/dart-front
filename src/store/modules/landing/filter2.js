@@ -259,7 +259,19 @@ export default {
     getSelectedFiltersByRole: (state) => (role) => state.selectedFilters[role] || [],
     getSelectedFiltersByRoleAndNameOfFilter: (state) => (role, name) => state.selectedFilters[role][name] || [],
 
+    getSelectedFiltersCounter: (state) => {
+      let quantity = 0;
 
+      for(let k in state.selectedFilters) {
+        const type = state.selectedFilters[k];
+
+        for(let filter in type) {
+          quantity += type[filter].length;
+        }
+      }
+
+      return quantity;
+    },
 
     checkIfBoothRoleDataSelected: (state) => hasValue(state.selectedFiltersBackEnd.tour_operator) &&
       hasValue(state.selectedFiltersBackEnd.hotel),
@@ -567,6 +579,23 @@ export default {
       });
     },
 
+    SET_CLEAR_FILTERS_COUNTERS(state) {
+      for(let k in state.filtersLists) {
+        if({}.toString.call(state.filtersLists[k]).slice(8, -1) === 'Array') {
+          state.filtersLists[k].forEach((row) => {
+            if(row.hasOwnProperty('counter')) {
+              row.counter = 0;
+            }
+
+            if(row.id === 'regions') {
+              row.regions.forEach(region => {region.counter = 0});
+              row.districts.forEach(district => {district.counter = 0});
+            }
+          });
+        }
+      }
+    },
+
     SET_CLEAR_ALL_FILTERS(state) {
       state.selectedFilters = {
         tour_operator: {
@@ -591,6 +620,8 @@ export default {
           location_settlement: [],
         },
       }
+
+      this.commit('SET_CLEAR_FILTERS_COUNTERS');
 
       state.selectedFiltersBackEnd = {
         'filter[tour_operator]': null,
@@ -645,6 +676,8 @@ export default {
         location_district: [],
         location_settlement: [],
       }
+
+      this.commit('SET_CLEAR_FILTERS_COUNTERS');
     },
 
     SET_CLEAR_TOUR_OPERATOR_FILTERS(state) {
@@ -665,6 +698,8 @@ export default {
         location_district: [],
         location_settlement: [],
       }
+
+      this.commit('SET_CLEAR_FILTERS_COUNTERS');
     },
 
     SET_TOTAL_COUNTER(state) {
@@ -741,6 +776,7 @@ export default {
         res = await getRegistryTableData(payload);
         if (res.status === 200) {
           commit('SET_REGISTER_DATA', res.data.data.table.items);
+          commit('SET_REGISTER_DATA_TOTAL_QTY', res.data.data.table.total);
           commit('SET_CURRENT_PAGE', res.data.data.table.current_page);
           commit('SET_LAST_PAGE', res.data.data.table.last_page);
         }

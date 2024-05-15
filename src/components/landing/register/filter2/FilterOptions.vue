@@ -27,7 +27,7 @@
       <!-- {{ listNameLvl1 }} - {{ listNameLvl2 }} - {{ listNameLvl3 }} -->
       <div class="filter-options__counter">
         {{ $t('filter.selected_filters.is_select') }}
-        <b>{{ getCountersQuantity }}</b>
+        <b>{{ getSelectedFiltersCounter }}</b>
         {{ $t('filter.selected_filters.filters') }}
       </div>
 
@@ -95,6 +95,7 @@ export default {
       'getCountersQuantity',
       'getCurrentFilterRole',
       'checkIfBoothRoleDataSelected',
+      'getSelectedFiltersCounter',
     ]),
 
     isSelectedFilters() {

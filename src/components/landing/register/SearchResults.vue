@@ -107,7 +107,8 @@
             <span v-else>{{ $t(`filter.${value[0]}`) }}</span>
 
             <b>
-              <span>{{ item.name ? item.name : item.id }}</span>
+              <span v-if="value[0] === 'hotel_star_category'">{{ item.id.split(',')[0] }}</span>
+              <span v-else>{{ item.name ? item.name : item.id }}</span>
             </b>
 
             <div
@@ -121,7 +122,8 @@
       </div>
 
       <div class="filter__prompt_message">
-        {{ $t('main.enter_three_symbols') }}
+        <div>{{ $t('main.enter_three_symbols') }}</div>
+        <div class="filter__prompt_message-results">{{ $t('filter.results_total') }}: {{ getRegisterDataTotalQty }}</div>
       </div>
       <FilterOptions v-if="isFilter" />
       <div class="table__search_result">
@@ -155,12 +157,29 @@ export default {
     }
   },
 
-  created() {
+  async created() {
     if (!!this.$route.params.query) {
       this.searchTableHandler(this.$route.params.query)
       this.$route.params.query = null
     }
-    this.$store.dispatch('getRegistryTableData')
+
+    if(this.getSelectedFiltersCounter > 0) {
+
+      let role = 'tour_operator';
+
+      for (const [key, value] of Object.entries(this.getSelectedFiltersByRole('hotel'))) {
+        if(!!value && value.length > 0) {
+          role = 'hotel';
+          break;
+        }
+      }
+
+      await this.$store.dispatch('getRegistryPageTableData', {
+        role: role,
+      });
+    } else {
+      this.$store.dispatch('getRegistryTableData')
+    }
   },
 
   computed: {
@@ -172,6 +191,8 @@ export default {
       'getRegisterData',
       'getSelectedFiltersByRole',
       'isSelectedFiltersBackEnd',
+      'getSelectedFiltersCounter',
+      'getRegisterDataTotalQty',
     ]),
 
     isShowTypeHotel() {
@@ -464,6 +485,9 @@ svg.filter__icon
   margin-bottom: 40px
   color: $gray
   font-weight: 300
+
+  &-results
+    margin-top: 1rem
   @include xs
     margin-top: 0
 

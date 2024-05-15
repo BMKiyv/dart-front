@@ -431,6 +431,7 @@
     "number_of_quadruple_rooms": "Кількість чотирмісних номерів",
     "number_of_more_rooms": "Кількість номерів з кількість 5-ти і більше спальних місць",
     "hotel_total_beds_quantity": "Загальна кількість ліжко-місць",
+    "total_beds_quantity": "Загальна кількість ліжко-місць",
     "total_capacity": "Загальна місткість",
     "dstu": "ДСТУ",
     "info": "Інформація",
@@ -806,7 +807,8 @@
     "selected_filters": {
       "is_select": "Обрано",
       "filters": "фільтрів"
-    }
+    },
+    "results_total": "Знайдено"
   },
   "editor": {
     "clear_formatting": "Очистити форматування",
