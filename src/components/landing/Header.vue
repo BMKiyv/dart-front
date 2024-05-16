@@ -222,8 +222,12 @@ export default {
   justify-content: space-between
   width: 100%
   gap: 5rem
-  position: relative
+  position: sticky
   z-index: 100
+  top: 0
+  background: linear-gradient(282deg, #FCFBF2 -2.13%, #F9F7E5 -15.44%, #E4F0FF 69.05%)
+  transition: all .3s ease 0s
+
 .menu_list-item
   display: flex
 
