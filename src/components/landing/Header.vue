@@ -13,15 +13,39 @@
       <div class="profile-item" @click="goToProfile">
         <p>{{ $t(`main.my_profile`) }}</p>
       </div>
-      <router-link
-        v-for="{ title, id, href } in headerMenu"
-        :key="id"
-        :to="href"
-        class="nav__link"
-        @click.native="closeSandwichMenu()"
+      <div
+        class="header__nav-item"
+        v-for="(item, i) in headerMenu"
+        :key="item.id"
       >
-        {{ title }}
-      </router-link>
+        <router-link
+          v-if="item.href"
+          :to="item.href"
+          class="nav__link"
+          @click.native="closeSandwichMenu()"
+        >
+          {{ item.title }}
+        </router-link>
+        <div v-else class="nav__link" @click="dropdownToggle(item, i)">{{ item.title }}</div>
+
+        <transition name="slide-toggle">
+        <div v-if="item.children && item.childrenShow" class="header__nav-dropdown">
+          <div class="header__nav-dropdown-menu">
+            <div class="header__nav-dropdown-menu-item" v-for="(children) in item.children" :key="children.id">
+              <router-link
+                v-if="children.href"
+                :to="children.href"
+                class="nav__link"
+                @click.native="closeSandwichMenu()"
+              >
+                {{ children.title }}
+              </router-link>
+            </div>
+          </div>
+        </div>
+        </transition>
+      </div>
+      
       <div v-if="isSandwichOpen && !userData" class="sandwich__login-btns">
         <Button
           transparent
@@ -30,7 +54,7 @@
           iconName="exit-icon"
           @click.native="goToAuth('tour-operator')"
         >
-          {{ $t(`profile.tour_operators`) }}
+          {{ $t(`header.btn.tour_operators`) }}
         </Button>
         <Button
           transparent
@@ -39,7 +63,7 @@
           iconName="exit-icon"
           @click.native="goToAuth('hotels')"
         >
-          {{ $t(`profile.hotels`) }}
+          {{ $t(`header.btn.hotels`) }}
         </Button>
       </div>
       <Button
@@ -98,7 +122,7 @@
         iconName="exit-icon"
         @click.native="goToAuth('tour-operator')"
       >
-        {{ $t(`profile.tour_operators`) }}
+        {{ $t(`header.btn.tour_operators`) }}
       </Button>
       <Button
         transparent
@@ -107,7 +131,7 @@
         iconName="exit-icon"
         @click.native="goToAuth('hotels')"
       >
-        {{ $t(`profile.hotels`) }}
+        {{ $t(`header.btn.hotels`) }}
       </Button>
     </div>
 
@@ -130,16 +154,25 @@ export default {
   data() {
     return {
       isSandwichOpen: false,
+      activeParentIdx: null,
       headerMenu: [
         {
-          id: 'news',
-          title: 'Новини',
-          href: { name: 'landing-page', hash: '#news' },
-        },
-        {
-          id: 'statistic',
-          title: 'Статистика',
-          href: { name: 'landing-page', hash: '#statistic' },
+          id: 'services',
+          title: 'Послуги',
+          href: null,
+          childrenShow: false,
+          children: [
+            {
+              id: 'categorization',
+              title: 'Категоризація',
+              href: '/questions/hotel-categorization-procedure',
+            },
+            {
+              id: 'licensing',
+              title: 'Ліцензування',
+              href: '/questions/tour-operator-license-procedure',
+            },
+          ]
         },
         {
           id: 'register',
@@ -147,9 +180,19 @@ export default {
           href: '/registry',
         },
         {
+          id: 'statistic',
+          title: 'Статистика',
+          href: { name: 'landing-page', hash: '#statistic' },
+        },
+        {
           id: 'questions',
-          title: 'Питання та відповіді',
+          title: 'Часті запитання',
           href: { name: 'landing-page', hash: '#questions' },
+        },
+        {
+          id: 'news',
+          title: 'Новини',
+          href: { name: 'landing-page', hash: '#news' },
         },
         {
           id: 'contacts',
@@ -192,12 +235,15 @@ export default {
 
     goToHome() {
       this.$router.push({ name: 'landing-page' })
+      this.closeSandwichMenu()
+      this.closeDropdown()
     },
     toggleSandwichMenu() {
       this.isSandwichOpen = !this.isSandwichOpen
     },
     closeSandwichMenu() {
       this.isSandwichOpen = false
+      this.closeDropdown()
     },
     toggleMenu() {
       this.isSubAuthMenuVisible = !this.isSubAuthMenuVisible
@@ -205,17 +251,85 @@ export default {
     goToProfile() {
       this.$router.push({ name: this.getCurrentProfilePath })
     },
+    dropdownToggle(item, i) {
+      item.childrenShow = !item.childrenShow;
+      this.activeParentIdx = item.childrenShow ? i : null
+    },
+    closeDropdown() {
+      if(this.activeParentIdx !== null) {
+        this.headerMenu[this.activeParentIdx].childrenShow = false
+      }
+    },
   },
 }
 </script>
 
 <style lang="sass" scoped>
+
+.slide-toggle-enter-active
+   transition-duration: 0.3s
+   transition-timing-function: ease-in
+
+.slide-toggle-leave-active
+   transition-duration: 0.3s
+   transition-timing-function: cubic-bezier(0, 1, 0.5, 1)
+
+.slide-toggle-enter-to,
+.slide-toggle-leave
+   max-height: 100px
+   overflow: hidden
+
+.slide-toggle-enter,
+.slide-toggle-leave-to
+   overflow: hidden
+   max-height: 0
+
+.header__nav-dropdown
+  position: absolute
+  background: #fff
+  width: 100%
+  left: 0
+  margin-top: 52px
+  z-index: 999
+  border-bottom: 1px solid #F5F5F5
+
+  @include s
+    position: relative
+    left: initial
+    margin-top: 0
+
+  &-menu
+    width: 100%
+    display: flex
+    gap: 32px
+    max-width: 1920px
+    background: #fff
+    padding: 3rem 6.4rem 3rem 160px
+
+    @include s
+      gap: 24px
+      padding: 2rem 1.6rem 2rem 1.6rem
+      flex-direction: column
+
+  .nav__link
+    @include xs
+      padding-left: 0 !important
+
+.header__nav-item
+  @include s
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
+    width: 100%
+
 .header__nav .login_block_mobile
   display: none
   @include s
     display: flex
     flex-wrap: wrap
     justify-content: right
+
 .header__landing
   display: flex
   align-items: center
@@ -223,10 +337,13 @@ export default {
   width: 100%
   gap: 5rem
   position: sticky
-  z-index: 100
+  z-index: 102
   top: 0
   background: linear-gradient(282deg, #FCFBF2 -2.13%, #F9F7E5 -15.44%, #E4F0FF 69.05%)
   transition: all .3s ease 0s
+
+  @include s
+    background: #e4f0ff
 
 .menu_list-item
   display: flex
@@ -248,12 +365,22 @@ div .menu_list
   align-items: center
   gap: 5rem
 
+  @include s
+    text-align: center
+  @include xs
+    text-align: left
+
 .profile-item
   padding-left: 1.6rem
   display: none
   width: 100%
   @include s
-    display: block
+    display: inline-block
+    width: auto
+    padding-left: 0
+  @include xs
+    width: 100%
+    padding-left: 1.6rem
 
 .mobile_login__menu
   @include xs
@@ -291,12 +418,12 @@ div .menu_list
   width: 15px
   height: 15px
   margin-right: 10px
-.header__nav a
+.header__nav .nav__link
   color: black
   @include s
     width: 100%
     position: relative
-    padding-left: 2.4rem
+    padding-left: 0
     @include xs
       padding-left: 1.6rem
 
@@ -406,17 +533,34 @@ div .menu_list
   position: relative
   z-index: 9999
 
+.nav__link
+  cursor: pointer
+  display: inline
+  text-underline-offset: 4px
+
+.nav__link.router-link-active
+  border-bottom: none
+  text-decoration: underline
+
 .nav__link.router-link-active:hover
-  margin-top: -1px
+  // margin-top: -1px
+  border-bottom: none
 
 .nav__link:hover
-  border-bottom: 1px solid #000000
-  margin-top: 1px
+  text-decoration: underline
+  // border-bottom: 1px solid #000000
+  // margin-top: 1px
 
 .sandwich__login-btns
   display: none
   @include s
     display: flex
     gap: 16px
+  @include xs
+    flex-direction: column
+
+  .btn__main
+    @include s
+      min-width: 260px
 </style>
 

@@ -183,7 +183,11 @@
   "header": {
     "profile_title": "Електронний кабінет",
     "profile_title_report": "Електронний кабінет",
-    "exit": "Вийти"
+    "exit": "Вийти",
+    "btn": {
+      "tour_operators": "Туроператорам",
+      "hotels": "Категоризація готелів"
+    }
   },
   "voting": {
     "upgrade_results": "Підтвердили пропозицію",
