@@ -1,9 +1,17 @@
+.eu-key__wrapper
+  position: sticky
+  top: 1rem
+
+  @include m
+    position: initial
+    top: initial
+
 .eu-key__items-wrapper
   display: flex
   justify-content: flex-start
   flex-wrap: wrap
   max-width: 1000px
-  margin-bottom: 7rem
+  margin-bottom: 48px
   @include xs
     flex-direction: column
     align-items: start
@@ -31,8 +39,8 @@
 
 
 .eu-key__item-form
-  width: 47%
-  margin-bottom: 6rem
+  width: 100%
+  margin-bottom: 48px
   @include s
     width: 48.5%
   @include xs
@@ -56,6 +64,5 @@
     margin-bottom: 0
 
 .eu-key__btn-login
-  margin-left: auto
   .btn__icon
     width: 8px

@@ -106,8 +106,12 @@ export default {
 };
 </script>
 <style lang="sass" scoped>
-.eu-key__item.active
-  color: $white
-  background-color: $black
-  cursor: default
+.eu-key
+  &__item
+    margin-bottom: 16px
+  
+    &.active
+      color: $white
+      background-color: $black
+      cursor: default
 </style>

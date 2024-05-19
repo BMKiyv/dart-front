@@ -6,9 +6,10 @@
         <span class="auth__back-content">{{ $t('main.back_main') }}</span>
       </router-link>
     </div>
-    <Button transparent medium event-none>
+    <h1 class="auth__header-title">
       {{ getCurrentLoginUserName }}
-    </Button>
+    </h1>
+    <div class="auth__header-space"></div>
   </div>
 </template>
 
@@ -17,8 +18,8 @@ export default {
   computed: {
     getCurrentLoginUserName() {
       return this.$route.name === 'auth-key-hotels'
-        ? this.$t(`sections.hotel`)
-        : this.$t(`sections.tour_operator`)
+        ? this.$t(`header.btn.hotels`)
+        : this.$t(`header.btn.tour_operators`)
     },
   },
   data() {
@@ -40,6 +41,28 @@ export default {
     padding-left: 1.6rem
   border-bottom: 1px solid $gray
 
+  &-title
+    font-size: 32px
+    line-height: 40px
+    font-weight: 400
+    width: 100%
+    text-align: center
+    white-space: nowrap
+
+    @include m
+      font-size: 24px
+
+    @include xs
+      font-size: 18px
+      line-height: 32px
+      margin-top: -3px
+  
+  &-space
+    width: 100%
+
+    @include xs
+      display: none
+
 .auth__back
   display: flex
   justify-content: space-between
@@ -50,6 +73,11 @@ export default {
   align-items: center
   font-size: 1.6rem
   color: $black
+  width: 100%
+  white-space: nowrap
+
+  @include xs
+    font-size: 1.2rem
 
 .auth__back-group
   display: flex
