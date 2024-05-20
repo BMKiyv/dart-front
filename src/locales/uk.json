@@ -633,7 +633,8 @@
     "total_result": "Загальний підсумок",
     "username": "Автор",
     "ip": "IP-адреса",
-    "date_time": "Час події"
+    "date_time": "Час події",
+    "star_category": ""
   },
   "tooltip": {
     "readonly": "Переглянути",

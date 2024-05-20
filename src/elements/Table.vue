@@ -48,6 +48,7 @@
               }"
             >
               {{ !item[headerItem.name] && !headerItem.extra ? '-' : '' }}
+              
               <template v-if="headerItem.name === 'review_status'">
                 <Tooltip
                   :text="$t(`table.${iconStatus(item)}`)"
@@ -59,6 +60,25 @@
                     class="table__status-icon"
                   />
                 </Tooltip>
+              </template>
+              <template v-else-if="headerItem.name === 'star_category'">
+                <star-rating
+                  v-if="item.type_en === 'hotel'"
+                  v-model="item[headerItem.name]"
+                  :active-on-click="false"
+                  :star-size="12"
+                  :fixed-points="1"
+                  :show-rating="false"
+                  :clearable="false"
+                  :padding="4"
+                  :border-width="2"
+                  :inline="true"
+                  :read-only="true"
+                  border-color="#6B6B6B"
+                  active-border-color="#FFB33B"
+                  active-color="#FFB33B"
+                  inactive-color="#fff"
+                />
               </template>
               <template
                 v-else-if="
@@ -136,7 +156,7 @@
               draft: item.filing_status === 'draft',
             }"
             @click="openCardItem(item)"
-          >
+          >123
             <div
               v-for="headerItem in [...columns]"
               :key="headerItem.name"
@@ -212,6 +232,7 @@ import SortTable from '@/elements/SortTable.vue'
 import TableRowMenuItem from '@/elements/TableRowMenuItem.vue'
 import TableDate from '@/elements/TableDate.vue'
 import Pagination from './Pagination.vue'
+import StarRating from 'vue-star-rating'
 
 export default {
   components: {
@@ -219,6 +240,7 @@ export default {
     TableRowMenuItem,
     Pagination,
     TableDate,
+    StarRating,
   },
   props: {
     content: {
@@ -383,6 +405,17 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+
+.table
+
+  &__content
+    .vue-star-rating
+      margin-bottom: 0 !important
+      padding: 0 !important
+
+    .table__report.items__container div
+      padding: 0 !important
+
 .table__header_checkbox,
 .table__checkbox
   // opacity: 0

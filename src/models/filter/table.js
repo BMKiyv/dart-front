@@ -10,6 +10,10 @@ export const table = {
         isSortable: true,
       },
       {
+        name: 'star_category',
+        isSortable: false,
+      },
+      {
         name: 'state',
         isSortable: true,
       },

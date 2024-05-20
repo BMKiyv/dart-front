@@ -40,4 +40,5 @@ export default {
   action: 'minmax(30rem, 3.8fr)',
   date_time: 'minmax(15rem, 1.1fr)',
   ip: 'minmax(15rem, 1.1fr)',
+  star_category: 'minmax(10rem, 4fr)',
 };
