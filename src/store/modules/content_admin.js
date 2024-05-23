@@ -13,6 +13,11 @@ import {
   deletePresentationContentAdmin,
   getPresentationContentAdmin,
   updatePresentationContentAdmin,
+  researchFileTableContentAdmin,
+  createResearchFileContentAdmin,
+  deleteResearchFileContentAdmin,
+  getResearchFileContentAdmin,
+  updateResearchFileContentAdmin,
 } from '@/api/services/content_admin.js';
 import router from '@/router';
 import VueI18n from '@/i18n';
@@ -26,6 +31,8 @@ export default {
     tourismReportArchiveAdmin: null,
     presentationsTableAdmin: null,
     currentPresentationAdmin: null,
+    researchFilesTableAdmin: null,
+    currentResearchFileAdmin: null,
   },
 
   getters: {
@@ -36,6 +43,14 @@ export default {
     getTourismReportArchiveAdmin: (state) => state.tourismReportArchiveAdmin,
     getPresentationsTableAdmin: (state) => state.presentationsTableAdmin,
     getCurrentPresentationAdmin: (state) => state.currentPresentationAdmin,
+    getResearchFilesTableAdmin: (state) => {
+      return state.researchFilesTableAdmin && state.researchFilesTableAdmin.map(el => {
+        el.research_file_type = VueI18n.t(`statistic.${el.type}`)
+
+        return el
+      })
+    },
+    getCurrentResearchFileAdmin: (state) => state.currentResearchFileAdmin,
 
     isStatisticSaved: (state) => state.statisticSaved,
   },
@@ -64,6 +79,12 @@ export default {
     },
     SET_CURRENT_PRESENTATION_CONTENT_ADMIN(state, data) {
       state.currentPresentationAdmin = data;
+    },
+    SET_RESEARCH_FILES_TABLE_CONTENT_ADMIN(state, data) {
+      state.researchFilesTableAdmin = data;
+    },
+    SET_CURRENT_RESEARCH_FILE_CONTENT_ADMIN(state, data) {
+      state.currentResearchFileAdmin = data;
     },
   },
 
@@ -350,6 +371,118 @@ export default {
       } catch (e) {
         console.log(
           '>>> deletePresentationContentAdmin error',
+          e.response.data
+        );
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+
+    async researchFilesTableContentAdmin({ commit, getters }) {
+      let res;
+      try {
+        res = await researchFileTableContentAdmin(getters.getTableSortData);
+        if (res.status === 200) {
+          commit(
+            'SET_RESEARCH_FILES_TABLE_CONTENT_ADMIN',
+            res.data.data.table.items
+          );
+          commit('SET_CURRENT_PAGE', res.data.data.table.current_page);
+          commit('SET_LAST_PAGE', res.data.data.table.last_page);
+        }
+      } catch (e) {
+        console.log(
+          '>>> getResearchFileTableContentAdmin error',
+          e.response.data
+        );
+      }
+    },
+
+    async createResearchFileContentAdmin({ commit }, data) {
+      let res;
+      try {
+        res = await createResearchFileContentAdmin(data);
+        if (res.status === 200) {
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.research_file_created')
+          );
+          router.push({ name: 'content-administrator_research-files-list' });
+        }
+      } catch (e) {
+        console.log(
+          '>>> createResearchFileContentAdmin error',
+          e.response.data
+        );
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+
+    async getResearchFileContentAdmin({ commit }, uuid) {
+      let res;
+      try {
+        res = await getResearchFileContentAdmin({ uuid });
+        if (res.status === 200) {
+          commit(
+            'SET_CURRENT_RESEARCH_FILE_CONTENT_ADMIN',
+            res.data.data.researchFile
+          );
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.research_file_opend')
+          );
+        }
+      } catch (e) {
+        console.log('>>> getResearchContentAdmin error', e.response.data);
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+
+    async updateResearchFileContentAdmin({ commit }, data) {
+      let res;
+      try {
+        res = await updateResearchFileContentAdmin(data);
+        if (res.status === 200) {
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.data_is_saved')
+          );
+          router.push({ name: 'content-administrator_research-files-list' });
+        }
+      } catch (e) {
+        console.log(
+          '>>> updateResearchFileContentAdmin error',
+          e.response.data
+        );
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+
+    async deleteResearchFileContentAdmin({ commit, dispatch }, uuid) {
+      let res;
+      try {
+        res = await deleteResearchFileContentAdmin({ uuid });
+        if (res.status === 200) {
+          dispatch('researchFilesTableContentAdmin');
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.research_file_deleted')
+          );
+        }
+      } catch (e) {
+        console.log(
+          '>>> deleteResearchFileContentAdmin error',
           e.response.data
         );
         commit('SHOW_NOTIFICATION', true);

@@ -68,3 +68,28 @@ export const deletePresentationContentAdmin = (uuid) => {
   const url = `${API_VERSION}/content-administrator/presentations`;
   return Axios.delete(url, { params: uuid });
 };
+
+
+export const researchFileTableContentAdmin = (data) => {
+  const url = `${API_VERSION}/content-administrator/research-files/table`;
+  return Axios.get(url, { params: data });
+};
+
+export const createResearchFileContentAdmin = (data) => {
+  const url = `${API_VERSION}/content-administrator/research-files/create`;
+  return Axios.post(url, data);
+};
+
+export const updateResearchFileContentAdmin = (data) => {
+  const url = `${API_VERSION}/content-administrator/research-files/update`;
+  return Axios.post(url, data);
+};
+
+export const getResearchFileContentAdmin = (uuid) => {
+  const url = `${API_VERSION}/content-administrator/research-files`;
+  return Axios.get(url, { params: uuid });
+};
+export const deleteResearchFileContentAdmin = (uuid) => {
+  const url = `${API_VERSION}/content-administrator/research-files`;
+  return Axios.delete(url, { params: uuid });
+};

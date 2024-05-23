@@ -141,4 +141,45 @@ export const table = {
     ],
     actions: 'edit',
   },
+  'content-administrator_research-files-list': {
+    path_name: 'content-administrator_research-files-review',
+    columns: [
+      {
+        name: 'author',
+        isSortable: true,
+      },
+      {
+        name: 'title',
+        isSortable: true,
+      },
+      {
+        name: 'research_file_type',
+        isSortable: true,
+      },
+      {
+        name: 'created_at',
+        type: 'date',
+        isSortable: true,
+      },
+      {
+        name: 'updated_at',
+        type: 'date',
+        isSortable: true,
+      },
+    ],
+    tooltip: [
+      {
+        name: 'edit',
+        type_action: 'edit',
+        isRouting: true,
+        handler: null,
+      },
+      {
+        name: 'delete',
+        isRouting: false,
+        handler: 'deleteResearchFileContentAdmin',
+      },
+    ],
+    actions: 'edit',
+  },
 };

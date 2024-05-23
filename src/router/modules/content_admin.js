@@ -49,6 +49,31 @@ export default [
         },
       },
       {
+        path: 'research-files',
+        name: 'content-administrator_research-files-list',
+        component: () =>
+          import('@/components/content_admin/ResearchFiles/ResearchFilesList.vue'),
+        meta: {
+          isMenu: true,
+        },
+      },
+      {
+        path: 'research-files/create',
+        name: 'content-administrator_research-files-create',
+        component: () => import('@/components/content_admin/ResearchFiles/ResearchFile.vue'),
+        meta: {
+          isMenu: true,
+        },
+      },
+      {
+        path: 'research-files/:id',
+        name: 'content-administrator_research-files-review',
+        component: () => import('@/components/content_admin/ResearchFiles/ResearchFile.vue'),
+        meta: {
+          isMenu: true,
+        },
+      },
+      {
         path: 'profile',
         name: 'content-administrator_profile',
         component: () => import('@/components/content_admin/Profile.vue'),

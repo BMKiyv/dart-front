@@ -15,6 +15,11 @@ export const menu = [
     rooth_name: 'presentation',
   },
   {
+    name: 'research-files',
+    path_name: 'content-administrator_research-files-list',
+    rooth_name: 'research-files',
+  },
+  {
     name: 'profile',
     path_name: 'content-administrator_profile',
     rooth_name: 'profile',

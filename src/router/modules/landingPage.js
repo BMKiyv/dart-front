@@ -78,6 +78,15 @@ export default [
         },
       },
       {
+        path: '/statistic/:id?',
+        name: 'statisticPage',
+        component: () =>
+          import('@/components/landing/statistic/StatisticDetails.vue'),
+        meta: {
+          name: 'home',
+        },
+      },
+      {
         path: '/questions/:id?',
         name: 'FAQPage',
         component: () =>

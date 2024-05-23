@@ -41,4 +41,5 @@ export default {
   date_time: 'minmax(15rem, 1.1fr)',
   ip: 'minmax(15rem, 1.1fr)',
   star_category: 'minmax(10rem, 4fr)',
+  research_file_type: 'minmax(3rem, 4fr)'
 };

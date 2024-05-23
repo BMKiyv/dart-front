@@ -24,3 +24,8 @@ export const getPresentations = (data) => {
   const url = `${API_VERSION}/web-site/presentations/table`;
   return Axios.get(url, { params: data });
 };
+
+export const getResearchFiles = (data) => {
+  const url = `${API_VERSION}/web-site/research-files/table`;
+  return Axios.get(url, { params: data });
+};

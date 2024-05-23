@@ -42,6 +42,7 @@ import landing from './modules/landing/landing';
 import news from './modules/landing/news';
 import filter from './modules/landing/filter';
 import filter2 from './modules/landing/filter2';
+import statistic from './modules/landing/statistic';
 
 Vue.use(Vuex);
 
@@ -63,6 +64,7 @@ export default new Vuex.Store({
     ecp,
     filter,
     filter2,
+    statistic,
   },
 
   state: {

@@ -156,7 +156,7 @@
               draft: item.filing_status === 'draft',
             }"
             @click="openCardItem(item)"
-          >123
+          >
             <div
               v-for="headerItem in [...columns]"
               :key="headerItem.name"

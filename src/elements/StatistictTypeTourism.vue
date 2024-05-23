@@ -172,6 +172,12 @@ export default {
       },
       deep: true,
     },
+    '$route': {
+      async handler(val) {
+        await this.getSavedTourismReports();
+        await this.getCountriesList();
+      }
+    },
   },
 
   computed: {

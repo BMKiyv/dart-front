@@ -40,6 +40,7 @@ export default {
       return (
         this.$route.name === 'landing-page' ||
         this.$route.name === 'statistic' ||
+        this.$route.name === 'statisticPage' ||
         this.$route.name === 'news' ||
         this.$route.name === 'news-details' ||
         this.$route.name === 'about' ||

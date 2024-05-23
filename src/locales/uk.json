@@ -74,7 +74,10 @@
     "no_presentations": "Презентації відсутні",
     "select_role": "Оберіть роль",
     "theme": "Тема",
-    "message": "Повідомлення"
+    "message": "Повідомлення",
+    "research_file_name": "Назва дослідження",
+    "research_file_type": "Тип дослідження",
+    "import_research_file": "Імпортувати шаблон дослідження"
   },
   "footer": {
     "title": "Єдиний туристичний реєстр",
@@ -136,7 +139,8 @@
     "download_template": "Завантажити шаблон",
     "save": "Зберегти",
     "back_to_list": "Повернутися до списку",
-    "user_create": "Створити користувача"
+    "user_create": "Створити користувача",
+    "look_here": "Подивитися тут"
   },
   "error": {
     "required_field": "Обов'язкове поле",
@@ -634,7 +638,8 @@
     "username": "Автор",
     "ip": "IP-адреса",
     "date_time": "Час події",
-    "star_category": ""
+    "star_category": "",
+    "research_file_type": "Тип"
   },
   "tooltip": {
     "readonly": "Переглянути",
@@ -675,7 +680,13 @@
     "outbound_tourism": "Виїзний туризм",
     "inbound_tourism": "В'їзний туризм",
     "export_template_info": "Для експорту шаблону необхідно зазначити період",
-    "archive": "Архів"
+    "archive": "Архів",
+    "domestic_tourism": "Внутрішній туризм",
+    "inbound": "Вʼїзний туризм",
+    "outbound": "Виїзний туризм",
+    "tax_revenues": "Податкові надходження",
+    "title_research_download": "Завантажити дослідження",
+    "inbound_research_text": "В 2021 році було проведено комплексне опитування іноземних туристів в рамках дослідження туристичної галузі України"
   },
   "sections": {
     "dart": "Спеціаліст ДАРТ",
@@ -724,10 +735,12 @@
     "add_presentation": "Додати презентацію",
     "states_statistic": "Статистика Державної прикордонної служби України",
     "outbound_tourists": "Виїзд українців закордон",
-    "inbound_tourists": "В’їзд іноземних громадян до України",
+    "inbound_tourists": "Кількість в’їздів іноземних громадян в Україну",
     "continent": "Континент",
     "country": "Назва країни",
-    "updated_period": "Період оновлення "
+    "updated_period": "Період оновлення ",
+    "research-files": "Дослідження",
+    "add_research_file": "Додати файл дослідження"
   },
   "notification": {
     "add_key_success": "Ключ успішно доданий",
@@ -757,7 +770,10 @@
     "presentation_created": "Презентацію створено",
     "presentation_opend": "Презентацію відкрито",
     "presentation_deleted": "Презентацію видалено",
-    "user_created": "Новий користувач створено"
+    "user_created": "Новий користувач створено",
+    "research_file_created": "Дослідження створено",
+    "research_file_opend": "Дослідження відкрито",
+    "research_file_deleted": "Дослідження видалено"
   },
   "filter": {
     "region": "Область",

@@ -33,6 +33,7 @@ import AcceptVoteModal from '@/elements/Modals/AcceptVoteModal.vue';
 import PdfViewModal from '@/elements/Modals/PdfViewModal.vue';
 import CreateCertificateModal from '@/elements/Modals/CreateCertificateModal.vue';
 import MapModal from '@/elements/Modals/MapModal.vue';
+import IframeViewModal from '@/elements/Modals/IframeViewModal.vue';
 
 export default {
   components: {
@@ -44,6 +45,7 @@ export default {
     PdfViewModal,
     MapModal,
     CreateCertificateModal,
+    IframeViewModal,
   },
   data() {
     return {};
