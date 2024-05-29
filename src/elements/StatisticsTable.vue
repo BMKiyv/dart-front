@@ -30,6 +30,20 @@
               {{ $t('table.country_name') }}
             </template>
             <template v-else-if="item === 'growth_percentage'"> % </template>
+            <template v-else-if="isStarCategoryHead(item)">
+              {{ $t(`table.${item}`) }}
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_83_1348)">
+                <path d="M11.25 4.875H7.21875L6 1.125L4.78125 4.875H0.75L4.03125 7.125L2.76562 10.875L6 8.53125L9.23438 10.875L7.96875 7.125L11.25 4.875Z" fill="#EDC90D" stroke="#EDC90D" stroke-opacity="0.87" stroke-width="0.5" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_83_1348">
+                <rect width="12" height="12" fill="white"/>
+                </clipPath>
+                </defs>
+              </svg>
+
+            </template>
             <template v-else>
               {{ $t(`table.${item}`) }}
             </template>
@@ -60,6 +74,26 @@
                 </template>
                 <template v-else-if="headerItem === 'growth_percentage'">
                   %:
+                </template>
+                <template v-else-if="isStarCategoryHead(headerItem)">
+                  <star-rating
+                    :rating="parseInt(headerItem.replace('star_category_', ''))"
+                    :active-on-click="false"
+                    :max-rating="parseInt(headerItem.replace('star_category_', ''))"
+                    :star-size="14"
+                    :fixed-points="1"
+                    :show-rating="false"
+                    :clearable="false"
+                    :padding="4"
+                    :border-width="2"
+                    :inline="true"
+                    :read-only="true"
+                    border-color="#6B6B6B"
+                    active-border-color="#FFB33B"
+                    active-color="#FFB33B"
+                    inactive-color="#fff"
+                  />
+
                 </template>
                 <template v-else> {{ $t(`table.${headerItem}`) }}: </template>
               </div>
@@ -135,12 +169,19 @@
 import { mapGetters } from 'vuex';
 import SimplePagination from '@/elements/SimplePagination.vue';
 import NoData from '@/elements/NoData.vue';
+import StarRating from 'vue-star-rating';
+
 export default {
   components: {
     SimplePagination,
     NoData,
+    StarRating,
   },
   props: {
+    tableHead: {
+      type: Array,
+      default: () => [],
+    },
     table: {
       type: Object,
       default: () => {},
@@ -153,12 +194,12 @@ export default {
 
   data() {
     return {
-      tableHead: [
-        'name',
-        'number_of_tourists',
-        'growth_percentage',
-        'number_of_tourists_in_percent',
-      ],
+      // tableHead: [
+      //   'name',
+      //   'number_of_tourists',
+      //   'growth_percentage',
+      //   'number_of_tourists_in_percent',
+      // ],
 
       sort: '',
       sortBy: '',
@@ -248,6 +289,15 @@ export default {
         sort: { item: columns_name, type: this.sort },
       });
       this.$emit('tableHandler');
+    },
+
+    isStarCategoryHead(val) {
+      const regex = new RegExp(/star_category_[0-9]/)
+      return regex.test(val)
+    },
+
+    prepareStarValue() {
+      return 2
     },
   },
 };

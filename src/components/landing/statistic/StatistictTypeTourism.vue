@@ -56,6 +56,7 @@
     </div>
     <div class="statistic__table-block">
       <StatisticsTable
+        :table-head="tableHead"
         :table="table"
         class="statistic__table-item"
         @tableHandler="getStatisticsTable()"
@@ -140,12 +141,19 @@ export default {
       widgetsData: null,
       isWidget: false,
       mapData: null,
+      tableHead: [
+        'name',
+        'number_of_tourists',
+        'growth_percentage',
+        'number_of_tourists_in_percent',
+      ],
     };
   },
 
   async created() {
     await this.getSavedTourismReports();
     await this.getCountriesList();
+    await this.$store.dispatch('getContinents');
   },
 
   watch: {
@@ -176,6 +184,7 @@ export default {
       async handler(val) {
         await this.getSavedTourismReports();
         await this.getCountriesList();
+        await this.$store.dispatch('getContinents');
       }
     },
   },

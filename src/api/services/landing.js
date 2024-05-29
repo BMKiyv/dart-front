@@ -29,3 +29,13 @@ export const getResearchFiles = (data) => {
   const url = `${API_VERSION}/web-site/research-files/table`;
   return Axios.get(url, { params: data });
 };
+
+export const getHotelsByRegions = (data) => {
+  const url = `${API_VERSION}/web-site/statistics/regions/hotels`;
+  return Axios.get(url, { params: data });
+};
+
+export const getTourOperatorsByRegions = (data) => {
+  const url = `${API_VERSION}/web-site/statistics/regions/tour-operators`;
+  return Axios.get(url, { params: data });
+};

@@ -77,7 +77,11 @@
     "message": "Повідомлення",
     "research_file_name": "Назва дослідження",
     "research_file_type": "Тип дослідження",
-    "import_research_file": "Імпортувати шаблон дослідження"
+    "import_research_file": "Імпортувати шаблон дослідження",
+    "finance": {
+      "thousands": "тис.",
+      "millions": "млн."
+    }
   },
   "footer": {
     "title": "Єдиний туристичний реєстр",
@@ -639,7 +643,13 @@
     "ip": "IP-адреса",
     "date_time": "Час події",
     "star_category": "",
-    "research_file_type": "Тип"
+    "research_file_type": "Тип",
+    "star_category_5": "5",
+    "star_category_4": "4",
+    "star_category_3": "3",
+    "star_category_2": "2",
+    "star_category_1": "1",
+    "region_label": "Область"
   },
   "tooltip": {
     "readonly": "Переглянути",
@@ -686,7 +696,17 @@
     "outbound": "Виїзний туризм",
     "tax_revenues": "Податкові надходження",
     "title_research_download": "Завантажити дослідження",
-    "inbound_research_text": "В 2021 році було проведено комплексне опитування іноземних туристів в рамках дослідження туристичної галузі України"
+    "inbound_research_text": "В 2021 році було проведено комплексне опитування іноземних туристів в рамках дослідження туристичної галузі України",
+    "inbound_subtitle": "Статистика Державної прикордонної служби України",
+    "outbound_subtitle": "Статистика Державної прикордонної служби України",
+    "domestic_tourism_subtitle": "",
+    "tax_revenues_subtitle": "",
+    "title_hotels_total": "Кількість готелів на ринку",
+    "title_hotels_by_regions": "Загальна кількість готелів по областях",
+    "title_tour_operators_total": "Кількість туроператорів на ринку",
+    "title_subjects_total": "Кількість зайнятих в галузі загалом",
+    "title_tax_total": "Сплачено податків в туристичній галузі",
+    "title_tour_operators_by_regions": "Загальна кількість туроператорів по областях"
   },
   "sections": {
     "dart": "Спеціаліст ДАРТ",

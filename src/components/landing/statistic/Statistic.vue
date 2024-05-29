@@ -24,6 +24,7 @@
 
       <div class="statistic__table-block">
         <StatisticsTable
+          :table-head="tableHead"
           :table="tableData"
           :pagination="getPaginationData"
           @tableHandler="tableHandler"
@@ -77,6 +78,12 @@ export default {
   },
   data() {
     return {
+      tableHead: [
+        'name',
+        'number_of_tourists',
+        'growth_percentage',
+        'number_of_tourists_in_percent',
+      ],
       tableData: null,
       currentPeriod: null,
       curPage: 1,

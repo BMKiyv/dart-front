@@ -10,18 +10,12 @@
         {{ $t(`statistic.${type}`) }}
       </h2>
     </div>
-    <h5 class="title-h5 statistic__subtitle">
-      {{ $t('sections.states_statistic') }}
+    <h5 v-if="subtitle" class="title-h5 statistic__subtitle">
+      {{ subtitle }}
     </h5>
 
-    <!--<div class="statistic__main">
-      <StatistictTypeTourism type="inbound" class="statistic__type-el" />
-      <StatistictTypeTourism type="outbound" class="statistic__type-el" />
-    </div> -->
-
-
     <div class="statistic__main">
-      <StatistictTypeTourism :type="type" class="statistic__type-el" />
+      <component :is="viewComponentName" :type="type" />
     </div>
 
     <div class="statistic__related" v-if="statisticPages.length">
@@ -75,15 +69,15 @@
 </template>
 
 <script>
-import StatisticsTable from '@/elements/StatisticsTable.vue';
-import StatistictTypeTourism from '@/elements/StatistictTypeTourism.vue';
+import StatistictTypeTourism from './StatistictTypeTourism.vue';
+import StatisticDomesticTourism from './StatisticDomesticTourism.vue';
 import SelectField from '@/elements/SelectField.vue';
 import { mapGetters } from 'vuex';
 
 export default {
   components: {
     StatistictTypeTourism,
-    StatisticsTable,
+    StatisticDomesticTourism,
     SelectField,
   },
   data() {
@@ -91,7 +85,6 @@ export default {
   },
 
   async created() {
-    await this.$store.dispatch('getContinents');
     await this.$store.dispatch('fetchResearchFiles', {
       'filter[type]': this.type,
     });
@@ -100,7 +93,6 @@ export default {
   watch: {
     '$route': {
       async handler(val) {
-        await this.$store.dispatch('getContinents');
         await this.$store.dispatch('fetchResearchFiles', {
           'filter[type]': this.type,
         });
@@ -113,6 +105,20 @@ export default {
 
     type() {
       return this.$store.getters.getStatisticType(this.$route.params.id);
+    },
+
+    subtitle() {
+      return this.$t(`statistic.${this.type}_subtitle`);
+    },
+
+    viewComponentName() {
+      let components = {
+        inbound: 'StatistictTypeTourism',
+        outbound: 'StatistictTypeTourism',
+        domestic_tourism: 'StatisticDomesticTourism',
+      }
+
+      return components[this.type];
     },
 
     statisticPages() {
