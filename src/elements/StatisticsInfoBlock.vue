@@ -7,6 +7,14 @@
       <h2 class="title-h3 statistic__info-tourists-number">
         {{ content }}
       </h2>
+      <div class="statistic__info-tourists-percent" v-if="growthPercent">
+        {{ growthPercent != 0 ? growthPercent : '-' }}
+        <svg-icon
+          name="arrow-statistic"
+          class="statistic__info-arrow"
+          :class="[growthPercent > 0 ? 'grouwth' : 'decrease']"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -22,6 +30,11 @@ export default {
     content: {
       type: String,
       default: '',
+    },
+
+    growthPercent: {
+      type: Number,
+      default: null,
     },
   }
 }

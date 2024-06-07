@@ -39,3 +39,28 @@ export const getTourOperatorsByRegions = (data) => {
   const url = `${API_VERSION}/web-site/statistics/regions/tour-operators`;
   return Axios.get(url, { params: data });
 };
+
+export const getTaxRevenues = () => {
+  const url = `${API_VERSION}/web-site/statistics/tax/tax-revenues`;
+  return Axios.get(url);
+};
+
+export const getTaxRevenuesTable = (data) => {
+  const url = `${API_VERSION}/web-site/statistics/tax/tax-revenues/table`;
+  return Axios.get(url, { params: data });
+};
+
+export const getTourismTax = () => {
+  const url = `${API_VERSION}/web-site/statistics/tax/tourism-tax`;
+  return Axios.get(url);
+};
+
+export const getTourismTaxTable = (data) => {
+  const url = `${API_VERSION}/web-site/statistics/tax/tourism-tax/table`;
+  return Axios.get(url, { params: data });
+};
+
+export const getTaxRevenuesTotal = () => {
+  const url = `${API_VERSION}/web-site/statistics/tax/total`;
+  return Axios.get(url);
+};

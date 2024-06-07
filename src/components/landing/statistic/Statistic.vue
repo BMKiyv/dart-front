@@ -29,7 +29,17 @@
           :pagination="getPaginationData"
           @tableHandler="tableHandler"
           class="statistic__table-item"
-        />
+          :table-footer="tableFooter"
+        >
+          <template #tableFooter_percent="props">
+            {{props.data.percent}}
+            <svg-icon
+              name="arrow-statistic"
+              class="statistic-table__arrow-ico"
+              :class="[tableFooterisGrowth ? 'grouwth' : 'decrease']"
+            />
+          </template>
+        </StatisticsTable>
         <div class="statistic__view-item statistic-main__view-item">
           <h5 class="title-h5 statistic-main__view-title">
             {{ $t(`sections.outbound_tourists`) }}
@@ -123,6 +133,20 @@ export default {
         !!this.tableData?.total_growth_percentage &&
         this.tableData?.total_growth_percentage > 0
       )
+    },
+
+    tableFooter() {
+      return {
+        tourists: this.tableData?.total_number_of_tourists,
+        percent: !!this.tableData
+          ? `${Math.floor(+this.tableData?.total_growth_percentage * 100) / 100}%`
+          : '0%',
+        percentTotal: !!this.tableData?.items?.length ? '100%' : '0%',
+      }
+    },
+
+    tableFooterisGrowth() {
+      return !!this.tableData?.total_growth_percentage && this.tableData?.total_growth_percentage > 0
     },
 
     getPaginationData() {
@@ -243,5 +267,13 @@ export default {
   @include m
     align-self: center
   @include xxs
+
+.statistic-table ::v-deep .statistic-table__footer-item:nth-child(3)
+  text-align: right
+  padding-right: 7px
+  white-space: nowrap
+  @include xs
+    text-align: left
+    padding: 10px
 </style>
 

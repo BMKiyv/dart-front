@@ -58,9 +58,19 @@
       <StatisticsTable
         :table-head="tableHead"
         :table="table"
+        :table-footer="tableFooter"
         class="statistic__table-item"
         @tableHandler="getStatisticsTable()"
-      />
+      >
+        <template #tableFooter_percent="props">
+          {{props.data.percent}}
+          <svg-icon
+            name="arrow-statistic"
+            class="statistic-table__arrow-ico"
+            :class="[tableFooterisGrowth ? 'grouwth' : 'decrease']"
+          />
+        </template>
+      </StatisticsTable>
       <div class="statistic__view-item">
         <div class="statistic__map">
           <div class="statistic__map-info" v-if="!!mapData">
@@ -229,6 +239,20 @@ export default {
         return Math.max.apply(null, arr);
       }
     },
+
+    tableFooter() {
+      return {
+        tourists: this.table?.total_number_of_tourists,
+        percent: !!this.table
+          ? `${Math.floor(+this.table?.total_growth_percentage * 100) / 100}%`
+          : '0%',
+        percentTotal: !!this.table?.items?.length ? '100%' : '0%',
+      }
+    },
+
+    tableFooterisGrowth() {
+      return !!this.table?.total_growth_percentage && this.table?.total_growth_percentage > 0
+    },
   },
 
   methods: {
@@ -283,6 +307,8 @@ export default {
         res = await statisticsTableTourism(payload);
         if (res.status === 200) {
           this.table = await res.data.data.table;
+
+          console.log(res.data.data.table)
           await this.setWidgetsData(
             res.data.data.table.total_number_of_tourists_on_continents
           );
@@ -408,5 +434,12 @@ export default {
 .statistic__map-info-indicator_to
   background-color: #0075ff
 
-  // margin-bottom: 50px
+.statistic-table ::v-deep .statistic-table__footer-item:nth-child(3)
+  text-align: right
+  padding-right: 7px
+  white-space: nowrap
+  @include xs
+    text-align: left
+    padding: 10px
+
 </style>

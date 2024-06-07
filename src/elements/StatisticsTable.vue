@@ -123,7 +123,7 @@
                 }}
               </template>
               <template v-else>
-                {{ !!item[headerItem] ? item[headerItem] : '-' }}
+                <slot :name="headerItem" v-bind:data="item">{{ !!item[headerItem] ? item[headerItem] : '-' }}</slot>
               </template>
             </div>
           </div>
@@ -134,25 +134,16 @@
           </div>
         </template>
 
-        <div class="statistic-table__footer statistic-table__greed">
+        <div v-if="tableFooter" class="statistic-table__footer statistic-table__greed">
           <div class="statistic-table__footer-item">
             {{ $t('table.total_result') }}
           </div>
-          <div class="statistic-table__footer-item">
-            {{ !!getTableFooter.tourists ? getTableFooter.tourists : 0 }}
-          </div>
           <div
-            class="statistic-table__footer-item statistic-table__footer-growth-item"
+            class="statistic-table__footer-item"
+            v-for="(item, i) in tableFooter"
+            :key="i"
           >
-            {{ getTableFooter.percent }}
-            <svg-icon
-              name="arrow-statistic"
-              class="statistic-table__arrow-ico"
-              :class="[isGrowth ? 'grouwth' : 'decrease']"
-            />
-          </div>
-          <div class="statistic-table__footer-item">
-            {{ isTable ? '100%' : '0%' }}
+            <slot :name="`tableFooter_${i}`" v-bind:data="tableFooter">{{ item }}</slot>
           </div>
         </div>
         <SimplePagination
@@ -182,6 +173,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    tableFooter: {
+      type: Object,
+      default: () => {},
+    },
     table: {
       type: Object,
       default: () => {},
@@ -194,13 +189,6 @@ export default {
 
   data() {
     return {
-      // tableHead: [
-      //   'name',
-      //   'number_of_tourists',
-      //   'growth_percentage',
-      //   'number_of_tourists_in_percent',
-      // ],
-
       sort: '',
       sortBy: '',
       curPage: 1,
@@ -229,14 +217,14 @@ export default {
       return this.table?.items.slice(this.curPage - 1, this.toPage);
     },
 
-    getTableFooter() {
-      return {
-        tourists: this.table?.total_number_of_tourists,
-        percent: !!this.table
-          ? `${Math.floor(+this.table?.total_growth_percentage * 100) / 100}%`
-          : '0%',
-      };
-    },
+    // getTableFooter() {
+    //   return {
+    //     tourists: this.table?.total_number_of_tourists,
+    //     percent: !!this.table
+    //       ? `${Math.floor(+this.table?.total_growth_percentage * 100) / 100}%`
+    //       : '0%',
+    //   };
+    // },
 
     getTableHead() {
       return this.tableHead.map((el) => {

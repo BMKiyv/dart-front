@@ -59,7 +59,7 @@
       />
       <StatisticsInfoBlock
         :title="$t('statistic.title_tax_total')"
-        :content="`${taxTotal} ${$t('main.finance.millions')}`"
+        :content="`${taxTotal} ${$t('main.finance.thousands')}`"
       />
     </div>
   </div>
@@ -104,6 +104,7 @@ export default {
   async created() {
     await this.$store.dispatch('fetchHotelsByRegions');
     await this.$store.dispatch('fetchTourOperatorsByRegions');
+    await this.$store.dispatch('fetchTaxRevenuesTotal');
   },
 
   watch: {
@@ -111,12 +112,19 @@ export default {
       async handler(val) {
         await this.$store.dispatch('fetchHotelsByRegions');
         await this.$store.dispatch('fetchTourOperatorsByRegions');
+        await this.$store.dispatch('fetchTaxRevenuesTotal');
       }
     },
   },
 
   computed: {
-    ...mapGetters(['getHotelsByRegions', 'getHotelsTotal', 'getTourOperatorsByRegions', 'getTourOperatorsTotal']),
+    ...mapGetters([
+      'getHotelsByRegions',
+      'getHotelsTotal',
+      'getTourOperatorsByRegions',
+      'getTourOperatorsTotal',
+      'getTaxRevenuesTotal',
+    ]),
 
     hotelsByRegions() {
       return this.getHotelsByRegions.map(row => {
@@ -172,7 +180,7 @@ export default {
     },
 
     taxTotal() {
-      return numberFormat(parseInt(1435247896 / 1000000), 0, 3, ',', ',');
+      return numberFormat(parseInt(this.getTaxRevenuesTotal.total_sum / 1000), 2, 3, ' ', ',');
     },
 
     tourOperatorsByRegions() {
@@ -231,8 +239,9 @@ export default {
     &-block
       ::v-deep .title-h3
         @include m
-          font-size: 4rem
-          line-height: 5.4rem
+          white-space: nowrap
+          font-size: 2.8rem
+          line-height: 5rem
 
   &__info-block
     &--hotels-count,

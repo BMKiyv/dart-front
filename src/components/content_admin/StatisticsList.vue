@@ -41,6 +41,19 @@ export default {
             year: null,
           },
         },
+        {
+          uuid: null,
+          tourism_type: VueI18n.t('statistic.tax_revenues'),
+          period: null,
+          created_at: null,
+          updated_at: null,
+          isExist: false,
+          props: {
+            type_name: 'tax_revenues',
+            quarter: null,
+            year: null,
+          },
+        },
       ],
     };
   },

@@ -7,7 +7,7 @@
 
     <div class="statistic__title-wrapper">
       <h2 class="title-h2 statistic__title">
-        {{ $t(`statistic.${type}`) }}
+        {{ $t(`statistic.${type}_title`) }}
       </h2>
     </div>
     <h5 v-if="subtitle" class="title-h5 statistic__subtitle">
@@ -71,6 +71,7 @@
 <script>
 import StatistictTypeTourism from './StatistictTypeTourism.vue';
 import StatisticDomesticTourism from './StatisticDomesticTourism.vue';
+import StatisticTaxRevenues from './StatisticTaxRevenues.vue';
 import SelectField from '@/elements/SelectField.vue';
 import { mapGetters } from 'vuex';
 
@@ -78,6 +79,7 @@ export default {
   components: {
     StatistictTypeTourism,
     StatisticDomesticTourism,
+    StatisticTaxRevenues,
     SelectField,
   },
   data() {
@@ -116,6 +118,7 @@ export default {
         inbound: 'StatistictTypeTourism',
         outbound: 'StatistictTypeTourism',
         domestic_tourism: 'StatisticDomesticTourism',
+        tax_revenues: 'StatisticTaxRevenues',
       }
 
       return components[this.type];
