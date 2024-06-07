@@ -398,7 +398,7 @@ export default {
         for(let i = 0; i < this.data.length; i++) {
           if(region.katottg == this.data[i].katottg) {
             region.fill = this.data[i]?.fill ? this.data[i].fill : region.fill
-            region.content.text = this.data[i]?.content?.text ? this.data[i].content.text : region.content.text
+            region.content.text = this.data[i]?.content?.text ? this.data[i].content.text : ''
             region.textStyle = this.data[i]?.textStyle ? this.data[i].textStyle : {}
 
             break;
