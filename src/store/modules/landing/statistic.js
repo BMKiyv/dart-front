@@ -7,6 +7,7 @@ import {
   getTourismTax,
   getTourismTaxTable,
   getTaxRevenuesTotal,
+  getStatisticTotal,
 } from '@/api/services/landing';
 
 export default {
@@ -71,6 +72,8 @@ export default {
         year: null,
       }
     },
+
+    total: {},
   },
 
   getters: {
@@ -111,6 +114,8 @@ export default {
     getTourismTaxTableTotalSumGrowth: (state) => state.tourismTaxTableTotalSumGrowth,
 
     getTaxRevenuesTotal: (state) => state.taxRevenuesTotal,
+
+    getStatisticTotal: (state) => state.total,
   },
 
   mutations: {
@@ -183,6 +188,13 @@ export default {
     SET_TAX_REVENUES_TOTAL(state, data) {
       state.taxRevenuesTotal = {
         ...state.taxRevenuesTotal,
+        ...data,
+      }
+    },
+
+    SET_STATISTIC_TOTAL(state, data) {
+      state.total = {
+        ...state.total,
         ...data,
       }
     },
@@ -383,6 +395,26 @@ export default {
       } catch (e) {
         console.log(
           '>>> fetchTaxRevenuesTotal error',
+          e.response.data
+        );
+      }
+    },
+
+    async fetchStatisticTotal({ commit }, payload) {
+      let res;
+
+      try {
+        res = await getStatisticTotal(payload);
+
+        if (res.status === 200) {
+          commit(
+            'SET_STATISTIC_TOTAL',
+            res.data.data.data
+          );
+        }
+      } catch (e) {
+        console.log(
+          '>>> fetchStatisticTotal error',
           e.response.data
         );
       }

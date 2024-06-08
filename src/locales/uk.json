@@ -80,7 +80,8 @@
     "import_research_file": "Імпортувати шаблон дослідження",
     "finance": {
       "thousands": "тис.",
-      "millions": "млн."
+      "millions": "млн.",
+      "UAH": "грн."
     }
   },
   "footer": {
@@ -729,7 +730,11 @@
     "tax_revenues_table_title": "Відсоткова частка кожного виду діяльності",
     "tourism_tax_table_title": "Детальніше по обласиях",
     "growth_up": "Падіння",
-    "growth_down": "Зростання"
+    "growth_down": "Зростання",
+    "domestic_tourism_link_desc": "Кількість платників податків в туристичній галузі",
+    "inbound_link_desc": "Кількість вʼїздів іноземців в Україну",
+    "outbound_link_desc": "Кількість виїздів українців за кордон",
+    "tax_revenues_link_desc": "Отримано податків з туристичної галузі"
   },
   "sections": {
     "dart": "Спеціаліст ДАРТ",
@@ -749,6 +754,7 @@
     "profile": "Профіль",
     "news": "Новини",
     "statistic": "Статистика",
+    "statistic_home": "Статистика туристичної галузі {y}",
     "hotel_requests": "Заявки готелів",
     "tour_operator_reports": "Звіти туроператорів",
     "vote_history": "Історія голосування",

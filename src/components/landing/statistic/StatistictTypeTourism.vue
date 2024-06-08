@@ -307,8 +307,6 @@ export default {
         res = await statisticsTableTourism(payload);
         if (res.status === 200) {
           this.table = await res.data.data.table;
-
-          console.log(res.data.data.table)
           await this.setWidgetsData(
             res.data.data.table.total_number_of_tourists_on_continents
           );

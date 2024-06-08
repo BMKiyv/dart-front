@@ -64,3 +64,8 @@ export const getTaxRevenuesTotal = () => {
   const url = `${API_VERSION}/web-site/statistics/tax/total`;
   return Axios.get(url);
 };
+
+export const getStatisticTotal = (data) => {
+  const url = `${API_VERSION}/web-site/statistics/total`;
+  return Axios.get(url, { params: data });
+};
