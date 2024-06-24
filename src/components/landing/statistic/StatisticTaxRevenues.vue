@@ -445,9 +445,12 @@ export default {
     },
 
     async fetchTaxRevenuesTable(params = {}) {
+
+      if(!this.currentPeriod?.year) return;
+
       await this.$store.dispatch('fetchTaxRevenuesTable', {
-        quarter: this.currentPeriod.quarter,
-        year: this.currentPeriod.year,
+        quarter: this.currentPeriod?.quarter,
+        year: this.currentPeriod?.year,
         ...params,
       });
 
@@ -513,9 +516,12 @@ export default {
     },
 
     async fetchTourismTaxTable(params = {}) {
+
+      if(!this.currentPeriod?.year) return;
+      
       await this.$store.dispatch('fetchTourismTaxTable', {
-        quarter: this.currentPeriod.quarter,
-        year: this.currentPeriod.year,
+        quarter: this.currentPeriod?.quarter,
+        year: this.currentPeriod?.year,
         ...params,
       });
     },
