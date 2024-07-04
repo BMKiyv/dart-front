@@ -207,10 +207,17 @@ export default {
   },
   computed: {
     ...mapGetters(['getCurrentUser', 'getCurrentProfilePath']),
+    
     userName() {
-      return this.getCurrentUser && this.getCurrentUser.name_of_legal_entity
-        ? this.getCurrentUser.name_of_legal_entity
-        : 'test user'
+      let userName = 'test user'
+
+      if(this.getCurrentUser && this.getCurrentUser.name_of_legal_entity) {
+        userName = this.getCurrentUser.name_of_legal_entity
+      } else if(this.getCurrentUser && this.getCurrentUser.full_name) {
+        userName = this.getCurrentUser.full_name
+      }
+
+      return userName
     },
   },
   watch: {

@@ -119,3 +119,18 @@ export const getEventLogActionsAccessAdmin = () => {
   const url = `${API_VERSION}/access-administrator/event-log/actions`;
   return Axios.get(url);
 };
+
+export const getTableOfCertificationAgenciesAccessAdmin = (data) => {
+  const url = `${API_VERSION}/access-administrator/users/certification-agencies/table`;
+  return Axios.get(url, { params: data });
+};
+
+export const createCertificationAgencyAccessAdmin = (data) => {
+  const url = `${API_VERSION}/access-administrator/users/certification-agencies/create`;
+  return Axios.post(url, data);
+};
+
+export const updateCertificationAgencyAccessAdmin = (data) => {
+  const url = `${API_VERSION}/access-administrator/users/certification-agencies/update`;
+  return Axios.post(url, data);
+};

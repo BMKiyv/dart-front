@@ -13,6 +13,7 @@ import deputyPresidingCommissioner from './modules/deputy_presiding_commissioner
 import secretaryCommission from './modules/secretary_of_the_commission'
 import hotel from './modules/hotel'
 import tourOperator from './modules/tour_operator'
+import certificationAgency from './modules/certification_agency'
 
 Vue.use(VueRouter)
 
@@ -33,6 +34,7 @@ const routes = [
   ...secretaryCommission,
   ...hotel,
   ...tourOperator,
+  ...certificationAgency,
 
   {
     path: '/view-vote-result-categorisation/:id',

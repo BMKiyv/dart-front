@@ -88,6 +88,36 @@ export default [
         },
       },
       {
+        path: 'certification-agency',
+        name: 'access-administrator_certification-agency-list',
+        component: () =>
+          import('@/components/access_admin/CertificationAgencyList.vue'),
+        meta: {
+          isMenu: true,
+        },
+      },
+      {
+        path: 'certification-agency/create',
+        name: 'access-administrator_certification-agency-create-user',
+        component: () =>
+          import('@/components/access_admin/CertificationAgencyUser.vue'),
+        meta: {
+          name: 'create_certification_agency_user',
+          isMenu: false,
+          goBack: -1,
+        },
+      },
+      {
+        path: 'certification-agency/:id',
+        name: 'access-administrator_certification-agency-review-user',
+        component: () =>
+          import('@/components/access_admin/CertificationAgencyUser.vue'),
+        meta: {
+          name: 'create_certification_agency_user',
+          isMenu: true,
+        },
+      },
+      {
         path: 'access-administrator-user',
         name: 'access-administrator_access-admin-list',
         component: () =>

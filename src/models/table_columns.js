@@ -22,6 +22,7 @@ export default {
   organization_name: 'minmax(15rem, 8fr)',
   full_name: 'minmax(15rem, 8fr)',
   working_phone_number: 'minmax(15rem, 4fr)',
+  phone: 'minmax(15rem, 4fr)',
   phone_number: 'minmax(15rem, 4fr)',
   date_of_voting: 'minmax(15rem, 4fr)',
   signed_at: 'minmax(15rem, 4fr)',
@@ -41,5 +42,6 @@ export default {
   date_time: 'minmax(15rem, 1.1fr)',
   ip: 'minmax(15rem, 1.1fr)',
   star_category: 'minmax(10rem, 4fr)',
-  research_file_type: 'minmax(3rem, 4fr)'
+  research_file_type: 'minmax(3rem, 4fr)',
+  certification_agency_full_name: 'minmax(15rem, 8fr)'
 };

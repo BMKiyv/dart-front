@@ -25,6 +25,11 @@ export const menu = [
     rooth_name: 'content_administrator',
   },
   {
+    name: 'certification_agency',
+    path_name: 'access-administrator_certification-agency-list',
+    rooth_name: 'content_administrator',
+  },
+  {
     name: 'access_administrator',
     path_name: 'access-administrator_access-admin-list',
     rooth_name: 'access_administrator',

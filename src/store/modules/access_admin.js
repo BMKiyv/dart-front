@@ -23,6 +23,9 @@ import {
   updateAccessAdminAccessAdmin,
   getEventLogTabelAccessAdmin,
   getEventLogActionsAccessAdmin,
+  getTableOfCertificationAgenciesAccessAdmin,
+  createCertificationAgencyAccessAdmin,
+  updateCertificationAgencyAccessAdmin,
 } from '@/api/services/access_admin.js';
 import router from '@/router';
 import VueI18n from '@/i18n';
@@ -46,6 +49,7 @@ export default {
       title: VueI18n.t('sections.commissioner'),
     },
     selectedActionsAccessAdmin: [],
+    tableOfCertificationAgenciesAccessAdmin: [],
   },
 
   getters: {
@@ -69,6 +73,7 @@ export default {
 
     getSelectedCommissionMember: (state) => state.selectedCommissionMember,
     getSelectedActionsAccessAdmin: (state) => state.selectedActionsAccessAdmin,
+    getTableOfCertificationAgenciesAccessAdmin: (state) => state.tableOfCertificationAgenciesAccessAdmin
   },
 
   mutations: {
@@ -95,6 +100,9 @@ export default {
     },
     SET_TABLE_OF_CONTENT_ACCESS_ADMIN(state, data) {
       state.tableOfContentAccessAdmin = data;
+    },
+    SET_TABLE_OF_CERTIFICATION_AGENIES_ACCESS_ADMIN(state, data) {
+      state.tableOfCertificationAgenciesAccessAdmin = data;
     },
     SET_TABLE_OF_ACCESS_ACCESS_ADMIN(state, data) {
       state.tableOfAccessAccessAdmin = data;
@@ -246,6 +254,68 @@ export default {
         );
       }
     },
+    async getTableOfCertificationAgenciesAccessAdmin({ commit, getters }) {
+      try {
+        let res;
+        res = await getTableOfCertificationAgenciesAccessAdmin(getters.getTableSortData);
+        if (res.status === 200) {
+          commit('SET_TABLE_OF_CERTIFICATION_AGENIES_ACCESS_ADMIN', res.data.data);
+          commit('SET_CURRENT_PAGE', res.data.data.table.current_page);
+          commit('SET_LAST_PAGE', res.data.data.table.last_page);
+        }
+      } catch (e) {
+        console.log(
+          '>>> error getTableOfCertificationAgenciesAccessAdmin',
+          e.response.data.error
+        );
+      }
+    },
+    async createCertificationAgencyAccessAdmin({ commit }, data) {
+      try {
+        let res;
+        res = await createCertificationAgencyAccessAdmin(data);
+        if (res.status === 200) {
+          commit('GET_IS_ERROR', false);
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.user_created')
+          );
+          router.push({ name: 'access-administrator_certification-agency-list' });
+        }
+      } catch (e) {
+        console.log('>>> error createCertificationAgencyAccessAdmin', e.response);
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data.message);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+    async updateCertificationAgencyAccessAdmin({ commit, dispatch }, payload) {
+      const { data, isRoute = true } = payload;
+      try {
+        let res;
+        res = await updateCertificationAgencyAccessAdmin(data);
+        if (res.status === 200) {
+          commit('GET_IS_ERROR', false);
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.data_is_saved')
+          );
+          if (!!isRoute) {
+            router.push({ name: 'access-administrator_certification-agency-list' });
+          } else {
+            dispatch('getTableOfCertificationAgenciesAccessAdmin');
+          }
+        }
+      } catch (e) {
+        console.log('>>> error updateCertificationAgencyAccessAdmin', e.response);
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data.message);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+
     async getTableOfAccessAccessAdmin({ commit, getters }) {
       try {
         let res;

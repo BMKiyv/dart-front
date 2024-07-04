@@ -15,7 +15,12 @@
           <div v-html="getRouteNameFormText"></div>
         </div>
         <!-- {{ $t('main.sign_in_to_tour_operator_text') }} -->
-        <EuKey />
+        <template v-if="type === 'hotel'">
+          <AuthPasswordSimple />
+        </template>
+        <template v-else>
+          <EuKey />
+        </template>
       </div>
     </div>
   </div>
@@ -23,9 +28,13 @@
 
 <script>
 import EuKey from '@/elements/euKey/EuKey.vue'
+import AuthPasswordSimple from '@/components/auth/login/AuthPasswordSimple.vue'
 
 export default {
-  components: { EuKey },
+  components: {
+    EuKey,
+    AuthPasswordSimple,
+  },
   data() {
     return {
       isShowContent: false,

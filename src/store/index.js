@@ -43,6 +43,7 @@ import news from './modules/landing/news';
 import filter from './modules/landing/filter';
 import filter2 from './modules/landing/filter2';
 import statistic from './modules/landing/statistic';
+import certificationAgency from './modules/certification_agency';
 
 Vue.use(Vuex);
 
@@ -65,6 +66,7 @@ export default new Vuex.Store({
     filter,
     filter2,
     statistic,
+    certificationAgency,
   },
 
   state: {

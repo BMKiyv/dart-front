@@ -271,4 +271,43 @@ export const table = {
     tooltip: null,
     actions: null,
   },
+
+  'access-administrator_certification-agency-list': {
+    path_name: 'access-administrator_certification-agency-review-user',
+    columns: [
+      {
+        name: 'certification_agency_full_name',
+        isSortable: true,
+      },
+      {
+        name: 'created_at',
+        type: 'date',
+        isSortable: true,
+      },
+      {
+        name: 'phone',
+        isSortable: true,
+      },
+    ],
+    tooltip: [
+      {
+        name: 'readonly',
+        type_action: 'readonly',
+        isRouting: true,
+        handler: null,
+      },
+      {
+        name: 'edit',
+        type_action: 'edit',
+        isRouting: true,
+        handler: null,
+      },
+      {
+        isBlock: true,
+        name: '',
+        handler: 'blockUnblockContentAdminAccessAdmin',
+      },
+    ],
+    actions: 'edit',
+  },
 };

@@ -469,7 +469,12 @@
     "password_repeat": "Повторіть пароль",
     "valid_certificate": "Свідоцтво чинне",
     "suspended_certificate": "Свідоцтво призупинено",
-    "revoked_certificate": "Свідоцтво анулювано"
+    "revoked_certificate": "Свідоцтво анулювано",
+    "certification_agency_full_name": "Назва органу сертифікації",
+    "certification_agency_phone": "Телефон",
+    "certification_agency_edrpou": "ЄДРПОУ",
+    "certification_agency_data": "Дані органу сертифікації",
+    "certification_agency_working_email": "Робоча електронна пошта"
   },
   "categorization": {
     "name_of_accommodation": "Найменування засобу розміщення",
@@ -658,7 +663,9 @@
     "tourism_tax__name": "Область",
     "tourism_tax__sum": "Кількість тис.грн.",
     "tourism_tax__dynamic": "Динаміка",
-    "tourism_tax__total_sum_growth": "%"
+    "tourism_tax__total_sum_growth": "%",
+    "phone": "Телефон",
+    "certification_agency_full_name": "Орган сертифікації"
   },
   "tooltip": {
     "readonly": "Переглянути",
@@ -739,6 +746,7 @@
   "sections": {
     "dart": "Спеціаліст ДАРТ",
     "content_administrator": "Адміністратор контенту",
+    "certification_agency": "Органи сертифікації",
     "access_administrator": "Адміністратор доступу",
     "presiding_commissioner": "Голова Членів Комісії",
     "deputy_presiding_commissioner": "Заступник Голови Членів Комісії",
@@ -789,7 +797,9 @@
     "country": "Назва країни",
     "updated_period": "Період оновлення ",
     "research-files": "Дослідження",
-    "add_research_file": "Додати файл дослідження"
+    "add_research_file": "Додати файл дослідження",
+    "certification-agency_to_register": "Зареєструвати орган сертифікації",
+    "create_certification_agency_user": "Створення нового Органу сертифікації"
   },
   "notification": {
     "add_key_success": "Ключ успішно доданий",
@@ -1044,7 +1054,7 @@
       },
       "form": {
         "title": "Вхід для органу сертифікації",
-        "text": "Для подання заяви на отримання категорії готелям органу сертифікації необхідно подати заяву на створення робочого кабінету органу. Якщо ви вже зареєструвалися - ласкаво просимо"
+        "text": "Для подання заяви на отримання категорії готелям органу сертифікації необхідно подати заяву на створення робочого кабінету органу на електронну пошту <a href='mailto:adminservice@tourism.gov.ua'>adminservice@tourism.gov.ua</a>. Якщо ви вже зареєструвалися - ласкаво просимо"
       }
     },
     "tour-operator": {
