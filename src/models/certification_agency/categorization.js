@@ -21,7 +21,7 @@ export default [
     filing_status: 'draft',
     review_status: 'waiting_for_submission',
     // buttons: ['saveAsDraft', 'signAndSend', 'print'],
-    buttons: ['saveAsDraft', 'signAndSend'],
+    buttons: ['saveAsDraft', 'certification_agency_signAndSend'],
     comments_visible: false,
     can_comment: false,
     edit: 'can_edit_all_fields',

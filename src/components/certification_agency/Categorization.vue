@@ -1,127 +1,148 @@
 <template>
-  <div class="profile__wrapper">
-    <div class="categorisation categorisation__wrapper" v-if="structure">
-      <div
-        class="profile__section"
-        :style="{ order: group.order_position }"
-        v-for="(group, id_0) in structure"
-        :key="`${group.uuid}${id_0}`"
-      >
-        <h4 class="title-h4 profile__title" v-if="!!group.title">
-          {{ group.title }}
-        </h4>
+  <div class="profile__wrapper categorisation__hotel">
+    <div class="categorisation__hotel-search">
+      <h5 class="title-h5 profile__subtitle">Оберіть готель</h5>
+      <div class="categorisation__hotel-search-alert" v-html="$t('categorization.hotel_select_desc', {url: hotelsSignUrl})"></div>
+      <div class="categorisation__hotel-search-form">
+        <SelectField
+        v-model="hotel"
+        :items="[]"
+        :title="'Пошук по назві або ЄДРПОУ'"
+        :inputId="`hotels_input`"
+        class="statistic-type__filter-select"
+        @search-input="onHotelsSearch"
+        :search-callback="hotelsSearchHandler"
+        titleKey="title"
+        value="uuid"
+        isObjectType
+        valueToReturn="object"
+        :isInactive="!isCreateRoute"
+      />
+      </div>
+    </div>
+    <template v-if="hotel && !isCategorisationCreate">
+      <div class="categorisation categorisation__wrapper" v-if="structure">
         <div
-          class="categorisation__block"
-          :style="{ order: subgroup.order_position }"
-          v-for="(subgroup, id_1) in group.subgroups"
-          :key="`${subgroup.uuid}${id_1}`"
+          class="profile__section"
+          :style="{ order: group.order_position }"
+          v-for="(group, id_0) in structure"
+          :key="`${group.uuid}${id_0}`"
         >
-          <h5 class="title-h5 profile__subtitle" v-if="!!subgroup.title">
-            {{ subgroup.title }}:
-          </h5>
+          <h4 class="title-h4 profile__title" v-if="!!group.title">
+            {{ group.title }}
+          </h4>
           <div
-            :class="[
-              subgroup.criterias[0].type === 'images'
-                ? 'image__grid'
-                : 'profile__grid',
-            ]"
+            class="categorisation__block"
+            :style="{ order: subgroup.order_position }"
+            v-for="(subgroup, id_1) in group.subgroups"
+            :key="`${subgroup.uuid}${id_1}`"
           >
+            <h5 class="title-h5 profile__subtitle" v-if="!!subgroup.title">
+              {{ subgroup.title }}:
+            </h5>
             <div
-              v-for="(item, id_2) in subgroup.criterias"
-              :key="`${item.uuid}${id_2}`"
-              :class="`${item.classnames}`"
-              :style="{ order: item.order_position }"
-              :id="item.uuid"
+              :class="[
+                subgroup.criterias[0].type === 'images'
+                  ? 'image__grid'
+                  : 'profile__grid',
+              ]"
             >
-              <text-field
-                v-if="['text', 'number', 'rating'].includes(item.type)"
-                v-model="item.value"
-                :is-error="
-                  $v.structureData.$each[id_0].subgroups.$each[id_1].criterias
-                    .$each[id_2].$error
-                "
-                :stars-read-only="editIsDisabled(item.uuid) || !isEditable"
-                :error-text="$t(`error.required_field`)"
-                :title="item.title"
-                :is-rate="item.type === 'rating'"
-                :is-icon="item.type === 'text_icon'"
-                :value-mask="item.mask"
-                :is-required="item.validation.includes('required')"
-                :is-integer="item.validation.includes('int')"
-                :is-inactive="editIsDisabled(item.uuid) || !isEditable"
-                icon-name="actual"
-                :can-comment="canComment"
-                :is-commentable="commentsVisible"
-                :is-last-comment-visible="true"
-                :uuid="item.uuid"
-                :id="item.uuid"
-              />
-              <FileUpload
-                v-else-if="['file', 'files'].includes(item.type)"
-                :id="item.uuid"
-                v-model="item.value"
-                :is-error="
-                  $v.structureData.$each[id_0].subgroups.$each[id_1].criterias
-                    .$each[id_2].$error
-                "
-                :error-text="$t(`error.required_field`)"
-                :title="item.title"
-                :is-multiple="item.type == 'files'"
-                :valid-formats="fileTypes(item.validation)"
-                :max-size-k-b="fileSizeLimit(item.validation)"
-                :is-download-only="!editIsDisabled(item.uuid) && !isEditable"
-                :can-comment="canComment"
-                :is-commentable="commentsVisible"
-                :is-inactive="editIsDisabled(item.uuid) || !isEditable"
-                :uuid="item.uuid"
-                @uploadFiles="uploadFiles($event, item)"
-                @dropError="item.error = false"
-              />
-              <PhotoUpload
-                v-else-if="['images'].includes(item.type)"
-                :id="item.uuid"
-                :uuid="item.uuid"
-                v-model="item.value"
-                :is-error="
-                  $v.structureData.$each[id_0].subgroups.$each[id_1].criterias
-                    .$each[id_2].$error
-                "
-                :error-text="$t(`error.required_field`)"
-                :photos-uploaded="item.value"
-                :title="item.title"
-                is-multiple
-                :valid-formats="fileTypes(item.validation)"
-                :can-comment="canComment"
-                :is-commentable="commentsVisible"
-                :is-disabled="editIsDisabled(item.uuid) || !isEditable"
-                :is-inactive="editIsDisabled(item.uuid) || !isEditable"
-                :max-size-k-b="fileSizeLimit(item.validation)"
-                @uploadFiles="uploadFiles($event, item)"
-              />
               <div
+                v-for="(item, id_2) in subgroup.criterias"
+                :key="`${item.uuid}${id_2}`"
                 :class="`${item.classnames}`"
-                v-else-if="item.type === 'switcher'"
+                :style="{ order: item.order_position }"
+                :id="item.uuid"
               >
-                <Switcher
+                <text-field
+                  v-if="['text', 'number', 'rating'].includes(item.type)"
+                  v-model="item.value"
+                  :is-error="
+                    $v.structureData.$each[id_0].subgroups.$each[id_1].criterias
+                      .$each[id_2].$error
+                  "
+                  :stars-read-only="editIsDisabled(item.uuid) || !isEditable"
+                  :error-text="$t(`error.required_field`)"
+                  :title="item.title"
+                  :is-rate="item.type === 'rating'"
+                  :is-icon="item.type === 'text_icon'"
+                  :value-mask="item.mask"
+                  :is-required="item.validation.includes('required')"
+                  :is-integer="item.validation.includes('int')"
+                  :is-inactive="editIsDisabled(item.uuid) || !isEditable"
+                  icon-name="actual"
+                  :can-comment="canComment"
+                  :is-commentable="commentsVisible"
+                  :is-last-comment-visible="true"
                   :uuid="item.uuid"
+                  :id="item.uuid"
+                />
+                <FileUpload
+                  v-else-if="['file', 'files'].includes(item.type)"
+                  :id="item.uuid"
+                  v-model="item.value"
+                  :is-error="
+                    $v.structureData.$each[id_0].subgroups.$each[id_1].criterias
+                      .$each[id_2].$error
+                  "
+                  :error-text="$t(`error.required_field`)"
+                  :title="item.title"
+                  :is-multiple="item.type == 'files'"
+                  :valid-formats="fileTypes(item.validation)"
+                  :max-size-k-b="fileSizeLimit(item.validation)"
+                  :is-download-only="!editIsDisabled(item.uuid) && !isEditable"
                   :can-comment="canComment"
                   :is-commentable="commentsVisible"
                   :is-inactive="editIsDisabled(item.uuid) || !isEditable"
-                  v-model="item.value"
+                  :uuid="item.uuid"
+                  @uploadFiles="uploadFiles($event, item)"
+                  @dropError="item.error = false"
                 />
+                <PhotoUpload
+                  v-else-if="['images'].includes(item.type)"
+                  :id="item.uuid"
+                  :uuid="item.uuid"
+                  v-model="item.value"
+                  :is-error="
+                    $v.structureData.$each[id_0].subgroups.$each[id_1].criterias
+                      .$each[id_2].$error
+                  "
+                  :error-text="$t(`error.required_field`)"
+                  :photos-uploaded="item.value"
+                  :title="item.title"
+                  is-multiple
+                  :valid-formats="fileTypes(item.validation)"
+                  :can-comment="canComment"
+                  :is-commentable="commentsVisible"
+                  :is-disabled="editIsDisabled(item.uuid) || !isEditable"
+                  :is-inactive="editIsDisabled(item.uuid) || !isEditable"
+                  :max-size-k-b="fileSizeLimit(item.validation)"
+                  @uploadFiles="uploadFiles($event, item)"
+                />
+                <div
+                  :class="`${item.classnames}`"
+                  v-else-if="item.type === 'switcher'"
+                >
+                  <Switcher
+                    :uuid="item.uuid"
+                    :can-comment="canComment"
+                    :is-commentable="commentsVisible"
+                    :is-inactive="editIsDisabled(item.uuid) || !isEditable"
+                    v-model="item.value"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <template v-else>
-      <LoaderContent />
+      <template v-else>
+        <LoaderContent />
+      </template>
     </template>
-    <div class="no-print">
+    <div class="no-print" v-if="hotel">
       <ButtonsBlock
         :buttons="buttonsArray"
-        :disabledSign="!isUserHasEuKey"
         :disabledDownLoad="!isCertificate"
         :disabledAchive="!isAchive"
         @print="print()"
@@ -138,12 +159,13 @@
 <script>
 import { mapGetters } from 'vuex';
 import { requiredIf } from 'vuelidate/lib/validators';
-import { getCategorizationFormStructure } from '@/api/services/certification_agency.js';
+import { getCategorizationFormStructure, searchHotels } from '@/api/services/certification_agency.js';
 import FileUpload from '@/elements/FileUpload.vue';
 import PhotoUpload from '@/elements/PhotoUpload.vue';
 import Switcher from '@/elements/Switcher.vue';
 import ButtonsBlock from '@/elements/ButtonsBlock.vue';
 import LoaderContent from '@/elements/LoaderContent.vue';
+import SelectField from "@/elements/SelectField.vue";
 
 export default {
   components: {
@@ -152,6 +174,7 @@ export default {
     Switcher,
     ButtonsBlock,
     LoaderContent,
+    SelectField,
   },
 
   data() {
@@ -167,6 +190,8 @@ export default {
       idx: 0,
       structure: null,
       isSaved: false,
+      hotel: null,
+      hotelsSearchQuery: '',
     };
   },
 
@@ -183,6 +208,9 @@ export default {
         'getCategorizationHotelCA',
         categorizationRequestUUUID
       );
+
+      this.hotel = this.getCategorizationHotelCA?.hotel
+
       this.populateFormWithData();
     } else {
     }
@@ -202,7 +230,7 @@ export default {
 
   watch: {
     isCategorisationCreate(val) {
-      val && this.$router.push({ name: 'hotel_categorizations-list' });
+      val && this.$router.push({ name: 'certificate_agency_hotel_categorizations-list' });
       this.$store.commit('SET_CATEGORISATION_DRAFT_SAVED', false);
     },
 
@@ -237,6 +265,14 @@ export default {
       'isCategorizationDraftSaved',
       'isUserHasEuKey',
     ]),
+
+    hotelsSignUrl() {
+      return `${window.location.origin}/hotels/sign-in`
+    },
+
+    isCreateRoute() {
+      return this.$route.name === 'certification_agency_hotel_categorization-create' ? true : false;
+    },
 
     isCategorisationCreate() {
       return !this.getModalState && this.isCategorizationDraftSaved;
@@ -341,7 +377,34 @@ export default {
     },
   },
 
+  destroyed() {
+    clearInterval(this.timeout)
+  },
+
   methods: {
+    onHotelsSearch(e) {
+      this.hotelsSearchQuery = e
+    },
+    async hotelsSearchHandler(vm) {
+      if (this.timeout) clearTimeout(this.timeout); 
+
+      this.timeout = setTimeout(async () => {
+        if(this.hotelsSearchQuery.length < 3) return;
+
+        const response = await searchHotels(this.hotelsSearchQuery);
+
+        const arr = response.data.data.hotels;
+        vm.items.splice(0, vm.items.length);
+        vm.items.push(...arr);
+
+        vm.filteredContent = vm.items;
+
+        if (!!this.hotelsSearchQuery && !vm.isMultiSelect) {
+          vm.filteredContent = vm.items;
+        }
+      }, 500);
+    },
+
     async getCategorizationStructure() {
       let data = { lang: 'uk' };
       if (this.$route.params.activity !== 'create' && !!this.$route.params.id) {
@@ -495,11 +558,11 @@ export default {
 
     async createAndSignReport() {
 
-      this.$store.commit('modal/SET_MODAL', {
-            state: true,
-            name: 'add-key',
-            size: 'l',
-          });
+      // this.$store.commit('modal/SET_MODAL', {
+      //       state: true,
+      //       name: 'add-key',
+      //       size: 'l',
+      //     });
 
       this.gatherAllCriteriasCreate();
       this.$v.$reset();
@@ -510,7 +573,7 @@ export default {
           .scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else {
         this.$store.dispatch(
-          'createFullCategorizationRequest',
+          'createFullCategorizationRequestCA',
           this.dataToSend
         );
       }
@@ -518,8 +581,7 @@ export default {
 
     editDraft() {
       this.gatherAllCriteriasEdit();
-
-      this.$store.dispatch('editCategorizationRequest', this.dataToSend);
+      this.$store.dispatch('editCategorizationRequestCA', this.dataToSend);
     },
 
     signAndSendReport() {
@@ -531,12 +593,13 @@ export default {
           .getElementById(this.errorFieldId)
           .scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else {
-        this.$store.commit(
-          'SET_DATA_TO_SIGN',
-          this.getCategorizationHotelCA.uuid
-        );
+        // this.$store.commit(
+        //   'SET_DATA_TO_SIGN',
+        //   this.getCategorizationHotelCA.uuid
+        // );
         this.$store.dispatch(
-          'signEditedCategorizationRequest',
+          'createFullCategorizationRequestCA',
+          /*'signEditedCategorizationRequestCA',*/
           this.dataToSend
         );
       }
@@ -579,6 +642,8 @@ export default {
           })
         )
       );
+
+      this.dataToSend.append(`hotel_uuid`, this.hotel.uuid);
     },
 
     gatherAllCriteriasEdit() {
@@ -587,6 +652,7 @@ export default {
         'categorization_application_uuid',
         this.getCategorizationHotelCA.uuid
       );
+      this.dataToSend.append(`hotel_uuid`, this.hotel.uuid);
 
       this.structure.map((el) =>
         el.subgroups.map((s) =>
@@ -742,4 +808,24 @@ export default {
 .categorisation__wrapper, .profile__section
   display: flex
   flex-direction: column
+
+.categorisation
+  min-height: 20vh
+
+.categorisation__hotel
+  min-height: 500px
+  
+  &-search
+    margin-bottom: 4rem
+
+    .profile__subtitle
+      margin-bottom: 2rem
+
+    &-alert
+      margin-bottom: 4rem
+      max-width: 700px
+
+    &-form
+      max-width: 700px
+
 </style>

@@ -105,6 +105,7 @@ export default {
     ...mapGetters([
       'getCurrentRole',
       'getCommentsHotel',
+      'getCommentsHotelCA',
       'getCommentsDart',
       'getCurrentUser',
       'getCommentsSecretary',
@@ -131,6 +132,11 @@ export default {
           case 'hotel': {
             return this.getCommentsHotel[this.uuid]
               ? this.getCommentsHotel[this.uuid]
+              : [];
+          }
+          case 'certification_agency': {
+            return this.getCommentsHotelCA[this.uuid]
+              ? this.getCommentsHotelCA[this.uuid]
               : [];
           }
           case 'dart':

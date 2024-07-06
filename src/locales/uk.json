@@ -106,6 +106,8 @@
   },
   "buttons": {
     "sign_and_send": "Підписати та відправити",
+    "certification_agency_signAndSend": "Відправити",
+    "certification_agency_sign_and_send": "Відправити",
     "sign_and_visit": "Підписати та відправити",
     "next_step": "Далі",
     "add_draft": "Додати в чернетку",
@@ -194,8 +196,11 @@
     "profile_title_report": "Електронний кабінет",
     "exit": "Вийти",
     "btn": {
-      "tour_operators": "Туроператорам",
-      "hotels": "Категоризація готелів"
+      "tour-operator": "Туроператорам",
+      "hotel": "Категоризація готелів",
+      "hotels": "Готель",
+      "certification-agency": "Категоризація готелів",
+      "auth-password": "Авторизація"
     }
   },
   "voting": {
@@ -550,7 +555,8 @@
       "link": "попередніх",
       "txt_1": "результатів голосування для ознайомлення."
     },
-    "categorization_vote_counted": "Голос зараховано"
+    "categorization_vote_counted": "Голос зараховано",
+    "hotel_select_desc": "*Якщо ви подаєте документи на категоризацію готеля, що раніше не мав категорії - представнику готеля необхідно пройти аутентифікацію за посиланням <a href='{url}' target='_blank'>{url}</a>"
   },
   "table": {
     "categorization_name": "Назва документу",
@@ -786,6 +792,7 @@
     "create_content_administrator_user": "Створення нового Адміністратора контенту",
     "create_access_administrator_user": "Створення нового Адміністратора доступу",
     "change_star_category": "Змінити категорію зірковості",
+    "certification_agency_change_star_category": "Подати заяву на категоризацію",
     "categorization_request_edit": "Заявка на категоризацію",
     "statistics": "Статистика",
     "presentations": "Презентації",
@@ -1048,7 +1055,16 @@
     "btn": {
       "contentMore": "Показати більше" 
     },
-    "hotel": {
+    "hotels": {
+      "content": {
+        "title": ""
+      },
+      "form": {
+        "title": "Авторизуватися для входу в особистий кабінет",
+        "text": ""
+      }
+    },
+    "certification-agency": {
       "content": {
         "title": "Як отримати зірку"
       },

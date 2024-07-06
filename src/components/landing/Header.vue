@@ -54,16 +54,16 @@
           iconName="exit-icon"
           @click.native="goToAuth('tour-operator')"
         >
-          {{ $t(`header.btn.tour_operators`) }}
+          {{ $t(`header.btn.tour-operator`) }}
         </Button>
         <Button
           transparent
           medium
           isRightIcon
           iconName="exit-icon"
-          @click.native="goToAuth('hotels')"
+          @click.native="goToAuth('certification-agency')"
         >
-          {{ $t(`header.btn.hotels`) }}
+          {{ $t(`header.btn.hotel`) }}
         </Button>
       </div>
       <Button
@@ -122,16 +122,16 @@
         iconName="exit-icon"
         @click.native="goToAuth('tour-operator')"
       >
-        {{ $t(`header.btn.tour_operators`) }}
+        {{ $t(`header.btn.tour-operator`) }}
       </Button>
       <Button
         transparent
         medium
         isRightIcon
         iconName="exit-icon"
-        @click.native="goToAuth('hotels')"
+        @click.native="goToAuth('certification-agency')"
       >
-        {{ $t(`header.btn.hotels`) }}
+        {{ $t(`header.btn.hotel`) }}
       </Button>
     </div>
 

@@ -8,12 +8,9 @@
         <Button
           isControl
           iconName="star"
-          :disabled="
-            isHotelRequestTableExistsDraft || isExistsCategorisationInCurPeriod
-          "
           @click.native="createReport"
         >
-          {{ $t('sections.change_star_category') }}
+          {{ $t('sections.certification_agency_change_star_category') }}
         </Button>
         <div class="tooltip-wrapper" v-if="isExistsCategorisationInCurPeriod">
           <Tooltip

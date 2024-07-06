@@ -6,6 +6,9 @@ import {
   getCategorizationFormStructure,
   getCategorizationHotel,
   deleteCategorizationRequest,
+  editCategorizationRequest,
+  createFullCategorizationRequest,
+  getCommentsHotel,
 } from '@/api/services/certification_agency.js';
 import router from '@/router';
 import VueI18n from '@/i18n';
@@ -17,11 +20,14 @@ export default {
     categorizationFormStateCA: [],
     hotelRequestTableExistsDraftCA: false,
     existingCategorizationCA: false,
+    categorizationDraftSavedCA: false,
+    сommentsHotelCA: [],
   },
 
   getters: {
     getTableOfCategorizationsHotelCA: (state) => state.tableOfCategorizationsHotelsCA,
     getCategorizationHotelCA: (state) => state.categorizationFormStateCA,
+    getCommentsHotelCA: (state) => state.сommentsHotelCA,
   },
 
   mutations: {
@@ -40,9 +46,21 @@ export default {
     SET_CATEGORIZATION_FORM_STATE_CA(state, data) {
       state.categorizationFormStateCA = data;
     },
+
+    SET_CATEGORISATION_DRAFT_SAVEDCA_CA(state, value) {
+      state.categorizationDraftSavedCA = value;
+    },
+
+    SET_COMMENTS_HOTEL_CA(state, data) {
+      state.сommentsHotelCA = data;
+    },
   },
 
   actions: {
+    clearStore({ commit }) {
+      commit('CLEAR_STORE');
+    },
+    
     async getTableOfCategorizationsHotelCA({ commit, getters, dispatch }) {
       try {
         let res;
@@ -102,7 +120,10 @@ export default {
         router.push({ name: 'certificate_agency_hotel_categorizations-list' });
       } catch (e) {
         commit('SHOW_NOTIFICATION', true);
-        commit('GET_RESPONSE_MESSAGE', e.response.data.message);
+
+        for(let k in e.response.data.errors) {
+          commit('GET_RESPONSE_MESSAGE', e.response.data.errors[k][0]);
+        }
         commit('GET_IS_ERROR', true);
       }
     },
@@ -138,6 +159,92 @@ export default {
         commit('SHOW_NOTIFICATION', true);
         commit('GET_RESPONSE_MESSAGE', e.response);
         commit('GET_IS_ERROR', true);
+      }
+    },
+
+    async editCategorizationRequestCA({ commit }, data) {
+      let res;
+      try {
+        res = await editCategorizationRequest(data);
+        if (res.status === 200) {
+          router.push({ name: 'certificate_agency_hotel_categorizations-list' });
+          commit('GET_IS_ERROR', false);
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.data_is_saved')
+          );
+        }
+      } catch (e) {
+        commit('SHOW_NOTIFICATION', true);
+        commit('GET_RESPONSE_MESSAGE', e.response.data.message);
+        commit('GET_IS_ERROR', true);
+      }
+    },
+
+    async createFullCategorizationRequestCA({ commit }, data) {
+      let res;
+      try {
+        res = await createFullCategorizationRequest(data);
+        // res = await addCategorizationRequestDraft(data);
+        if (res.status === 200) {
+          router.push({ name: 'certificate_agency_hotel_categorizations-list' });
+          // commit('SET_CATEGORISATION_DRAFT_SAVED_CA', true);
+          commit('GET_IS_ERROR', false);
+          commit('SHOW_NOTIFICATION', true);
+          commit(
+            'GET_RESPONSE_MESSAGE',
+            VueI18n.t('notification.data_is_saved')
+          );
+          commit(
+            'SET_DATA_TO_SIGN',
+            res.data.data.categorization_application.uuid
+          );
+          // commit('modal/SET_MODAL', {
+          //   state: true,
+          //   name: 'add-key',
+          //   size: 'l',
+          // });
+        }
+      } catch (e) {
+        commit('SHOW_NOTIFICATION', true);
+        // commit('GET_RESPONSE_MESSAGE', e.response.data?.errors.application);
+        for(let k in e.response.data.errors) {
+          commit('GET_RESPONSE_MESSAGE', e.response.data.errors[k][0]);
+        }
+        commit('GET_IS_ERROR', true);
+        // router.push({ name: 'certificate_agency_hotel_categorizations-list' });
+        console.log(
+          '>>> createFullCategorizationRequestCA error',
+          e.response.data?.errors.application
+        );
+      }
+    },
+
+    async signEditedCategorizationRequestCA({ commit }, data) {
+      let res;
+      try {
+        res = await editCategorizationRequest(data);
+        if (res.status === 200) {
+          commit('SET_CATEGORISATION_DRAFT_SAVED', true);
+          // commit('modal/SET_MODAL', {
+          //   state: true,
+          //   name: 'add-key',
+          //   size: 'l',
+          // });
+        }
+      } catch (e) {
+        console.log('>>>> signEditedCategorizationRequestCA', e);
+      }
+    },
+
+    async getCommentsHotelCA({ commit }, uuid) {
+      let res;
+      try {
+        res = await getCommentsHotel(uuid);
+        commit('SET_COMMENTS_HOTEL_CA', res.data.data.criterias);
+      } catch (e) {
+        console.log('>>> getCommentsHotelCA error', e);
       }
     },
 

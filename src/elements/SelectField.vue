@@ -169,6 +169,9 @@ export default {
       type: Boolean,
       default: false,
     },
+    searchCallback: {
+      type: Function,
+    }
   },
 
   data() {
@@ -222,18 +225,26 @@ export default {
       immediate: true,
     },
 
-    searchQuery: function (val) {
-      this.filteredContent = this.items;
+    searchQuery: async function (val) {
+      this.$emit('search-input', val)
 
-      if (!!val && !this.isMultiSelect) {
+      if(this.searchCallback) {
+        await this.searchCallback(this)
+      }
+
+      this.$nextTick(() => {
         this.filteredContent = this.items;
-        const query = this.searchQuery.toLowerCase();
-        this.filteredContent = this.items.filter((item) => {
-          let value = String(item[this.titleKey]).toLowerCase();
-          
-          return value.includes(query);
-        });
-      } else this.filteredContent = this.items;
+
+        if (!!val && !this.isMultiSelect) {
+          this.filteredContent = this.items;
+          const query = this.searchQuery.toLowerCase();
+          this.filteredContent = this.items.filter((item) => {
+            let value = String(item[this.titleKey]).toLowerCase();
+            
+            return value.includes(query);
+          });
+        } else this.filteredContent = this.items;
+      })
     },
   },
 

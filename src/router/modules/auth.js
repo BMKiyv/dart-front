@@ -28,6 +28,14 @@ export default [
         },
       },
       {
+        path: '/certification-agency/sign-in',
+        name: 'auth-key-certification-agency',
+        component: () => import('@/components/auth/login/AuthKey.vue'),
+        meta: {
+          name: 'auth',
+        },
+      },
+      {
         path: '/reset-password',
         name: 'reset-password',
         component: () =>

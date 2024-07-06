@@ -1,24 +1,22 @@
 <template>
   <div class="auth__block">
     <div class="auth__block-row">
-      <div class="auth__block-col auth__block-col--left">
+      <div class="auth__block-col auth__block-col--left" v-if="getRouteNameContent">
         <h2>{{ getRouteNameContentTitle }}</h2>
         <div ref="content" :class="{'auth__block-content': true, active: isShowContent}" v-html="getRouteNameContent"></div>
         <Button v-if="!isShowContent" class="auth__block-content-btn" @click.native="showContent">{{ $t('auth.btn.contentMore') }}</Button>
       </div>
-      <div class="auth__block-col auth__block-col--right">
+      <div :class="{'auth__block-col auth__block-col--right':true, 'col-6': !getRouteNameContent}">
         <h1 class="title-h2 auth__title">
           {{ getRouteNameFormTitle }}
         </h1>
-        <!-- {{ $route.name }} -->
         <div class="auth__subtitle">
           <div v-html="getRouteNameFormText"></div>
         </div>
-        <!-- {{ $t('main.sign_in_to_tour_operator_text') }} -->
-        <template v-if="type === 'hotel'">
+        <template v-if="type === 'certification-agency'">
           <AuthPasswordSimple />
         </template>
-        <template v-else>
+        <template v-else-if="type === 'hotels' || type === 'tour-operator'">
           <EuKey />
         </template>
       </div>
@@ -53,7 +51,7 @@ export default {
     // },
 
     type() {
-      return this.$route.name === 'auth-key-tour-operator' ? 'tour-operator' : 'hotel'
+      return this.$route.name.replace('auth-key-', '')
     },
 
     getRouteNameContentTitle() {
@@ -61,10 +59,19 @@ export default {
     },
 
     getRouteNameContent() {
-      const localizationKey =
-        this.type === 'tour-operator'
-          ? 'tour-operator-license-procedure'
-          : 'hotel-categorization-procedure'
+      let localizationKey = ''
+
+      switch (this.type) {
+        case 'tour-operator':
+            localizationKey = 'tour-operator-license-procedure'
+          break;
+
+        case 'certification-agency':
+            localizationKey = 'hotel-categorization-procedure'
+          break;
+      }
+
+      if(!localizationKey) return '';
 
       const localizationObject =  this.$i18n.messages[this.$i18n.locale].faq[localizationKey].description
 
@@ -160,6 +167,9 @@ export default {
 
       &--right
         width: 40%
+
+        &.col-6
+          width: 50%
 
         @include m
           width: 100%

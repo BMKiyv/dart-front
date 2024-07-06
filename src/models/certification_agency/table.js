@@ -7,13 +7,17 @@ export const table = {
         isSortable: true,
       },
       {
-        name: 'number',
+        name: 'name_of_legal_entity',
         isSortable: true,
-        // alignCenter: true
       },
       {
         name: 'categorization_name',
         isSortable: true,
+      },
+      {
+        name: 'number',
+        isSortable: true,
+        // alignCenter: true
       },
       {
         name: 'submitted_at',

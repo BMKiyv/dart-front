@@ -22,6 +22,15 @@
       >{{ $t('buttons.sign_and_send') }}
     </Button>
     <Button
+      v-if="buttons.includes('certification_agency_signAndSend')"
+      :disabled="disabledSign"
+      icon-name="arrow"
+      id="sign_and_send"
+      isRightIcon
+      @click.native="$emit('signAndSend')"
+      >{{ $t('buttons.certification_agency_signAndSend') }}
+    </Button>
+    <Button
       v-if="buttons.includes('makeImprovement')"
       id="sign_and_send"
       icon-name="arrow"
@@ -36,7 +45,7 @@
       id="sign_and_send"
       isRightIcon
       @click.native="$emit('createAndSignReport')"
-      >{{ $t('buttons.sign_and_send') }}
+      >{{ $t('buttons.certification_agency_sign_and_send') }}
     </Button>
     <Button
       v-if="buttons.includes('sendForImprovement')"

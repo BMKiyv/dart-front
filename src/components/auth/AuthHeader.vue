@@ -17,9 +17,7 @@
 export default {
   computed: {
     getCurrentLoginUserName() {
-      return this.$route.name === 'auth-key-hotels'
-        ? this.$t(`header.btn.hotels`)
-        : this.$t(`header.btn.tour_operators`)
+      return this.$t(`header.btn.${this.$route.name.replace('auth-key-', '')}`)
     },
   },
   data() {

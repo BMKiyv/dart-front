@@ -3,7 +3,7 @@ export default [
     path: '/certification-agency',
     name: 'certification_agency',
     component: () => import('@/components/certification_agency/Main.vue'),
-    redirect: { name: 'certification_agency_profile' },
+    redirect: { name: 'certificate_agency_hotel_categorizations-list' },
 
     children: [
       {

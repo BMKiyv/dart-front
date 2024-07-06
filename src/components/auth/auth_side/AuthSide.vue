@@ -19,7 +19,8 @@ export default {
     getAuthKeyRoute() {
       return (
         this.$route.name === 'auth-key-hotels' ||
-        this.$route.name === 'auth-key-tour-operator'
+        this.$route.name === 'auth-key-tour-operator' ||
+        this.$route.name === 'auth-key-certification-agency'
       )
     },
 
@@ -29,6 +30,7 @@ export default {
           return authSidePassword
         case 'auth-key-hotels':
         case 'auth-key-tour-operator':
+        case 'auth-key-certification-agency':
           return authSideKey
         case 'reset-password':
           return authSideRestore
