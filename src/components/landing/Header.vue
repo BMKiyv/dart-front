@@ -273,6 +273,9 @@ export default {
 
 <style lang="sass" scoped>
 
+.logo-icon
+  min-width: 4.8rem
+
 .slide-toggle-enter-active
    transition-duration: 0.3s
    transition-timing-function: ease-in
@@ -372,6 +375,9 @@ div .menu_list
   align-items: center
   gap: 5rem
 
+  @media screen and (max-width: 1280px)
+    gap: 3rem
+
   @include s
     text-align: center
   @include xs
@@ -399,6 +405,14 @@ div .menu_list
 .login__block
   @include s
     display: none
+
+  .btn
+    white-space: nowrap
+
+    @media screen and (max-width: 1280px)
+      padding: 10px 16px
+      font-size: 13px
+
 .option_user_menu
   transform: translateY(12px)
   @include s
@@ -425,8 +439,14 @@ div .menu_list
   width: 15px
   height: 15px
   margin-right: 10px
+
 .header__nav .nav__link
   color: black
+  white-space: nowrap
+
+  @media screen and (max-width: 1280px)
+    font-size: 13px
+
   @include s
     width: 100%
     position: relative
