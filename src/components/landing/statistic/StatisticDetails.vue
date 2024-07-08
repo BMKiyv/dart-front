@@ -10,6 +10,7 @@
         {{ $t(`statistic.${type}_title`) }}
       </h2>
     </div>
+    <div v-if="type === 'outbound'" class="statistic__title-alert">{{ $t(`statistic.${type}_title_alert`) }}</div>
     <h5 v-if="subtitle" class="title-h5 statistic__subtitle">
       {{ subtitle }}
     </h5>
@@ -180,6 +181,10 @@ export default {
 
   &.main__wrapper
     padding-bottom: 7rem
+
+  &__title
+    &-alert
+      margin-bottom: 4rem
 
   &__related
     display: flex
