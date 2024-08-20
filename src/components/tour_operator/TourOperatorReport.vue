@@ -335,11 +335,11 @@ export default {
               let val = this.getAuthUserData[key];
               if (key in this.getAuthUserData) {
                 if (key === 'district') {
-                  val = this.getAuthUserData.district.public_name;
+                  val = this.getAuthUserData.district?.public_name;
                 } else if (key === 'state') {
-                  val = this.getAuthUserData.state.public_name;
+                  val = this.getAuthUserData.state?.public_name;
                 } else if (key === 'settlement') {
-                  val = this.getAuthUserData.settlement.public_name;
+                  val = this.getAuthUserData.settlement?.public_name;
                 }
               }
               c.value = !!val ? `${val}` : val;
