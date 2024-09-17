@@ -206,8 +206,8 @@
   "voting": {
     "upgrade_results": "Підтвердили пропозицію",
     "upgrade": "Підтвердити",
-    "revision_results": "Відправили пропозицію на доопрацювання",
-    "revision": "На доопрацювання",
+    "revision_results": "Утрималися",
+    "revision": "Утримався",
     "declined_results": "Відхилили пропозицію",
     "declined": "Відхилити",
     "downgrade_results": "Запропонували знизити зірковість готелю",
