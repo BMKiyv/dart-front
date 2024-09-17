@@ -1,9 +1,9 @@
 export const menu = [
-  {
-    name: 'tour_operator_reports',
-    path_name: 'presiding-commissioner_tour-operator-reports',
-    rooth_name: 'tour-operator-report'
-  },
+  // {
+  //   name: 'tour_operator_reports',
+  //   path_name: 'presiding-commissioner_tour-operator-reports',
+  //   rooth_name: 'tour-operator-report'
+  // },
   {
     name: 'vote',
     path_name: 'presiding-commissioner_votes-list',

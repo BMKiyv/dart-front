@@ -3,26 +3,26 @@ export default [
     path: '/presiding-commissioner',
     name: 'presiding_commissioner',
     component: () => import('@/components/presiding_commissioner/Main.vue'),
-    redirect: { name: 'presiding-commissioner_tour-operator-reports' },
+    redirect: { name: 'presiding-commissioner_votes-list' },
 
     children: [
-      {
-        path: 'tour-operator-reports',
-        name: 'presiding-commissioner_tour-operator-reports',
-        component: () =>
-          import('@/components/presiding_commissioner/TourOperatorReports.vue'),
-        meta: {
-          isMenu: true,
-        },
-      },
-      {
-        path: 'tour-operator-reports/:id',
-        name: 'presiding-commissioner_tour-operator-report_review',
-        component: () => import('@/components/presiding_commissioner/TourOperatorReport.vue'),
-        meta: {
-          isMenu: true     
-        },
-      },
+      // {
+      //   path: 'tour-operator-reports',
+      //   name: 'presiding-commissioner_tour-operator-reports',
+      //   component: () =>
+      //     import('@/components/presiding_commissioner/TourOperatorReports.vue'),
+      //   meta: {
+      //     isMenu: true,
+      //   },
+      // },
+      // {
+      //   path: 'tour-operator-reports/:id',
+      //   name: 'presiding-commissioner_tour-operator-report_review',
+      //   component: () => import('@/components/presiding_commissioner/TourOperatorReport.vue'),
+      //   meta: {
+      //     isMenu: true     
+      //   },
+      // },
       {
         path: 'votes-list',
         name: 'presiding-commissioner_votes-list',
