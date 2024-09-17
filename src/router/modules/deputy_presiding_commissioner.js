@@ -4,28 +4,28 @@ export default [
     name: 'deputy_presiding_commissioner',
     component: () =>
       import('@/components/deputy_presiding_commissioner/Main.vue'),
-    redirect: { name: 'deputy-presiding-commissioner_tour-operator-reports' },
+    redirect: { name: 'deputy-presiding-commissioner_votes-list' },
 
     children: [
-      {
-        path: 'tour-operator-reports',
-        name: 'deputy-presiding-commissioner_tour-operator-reports',
-        component: () =>
-          import(
-            '@/components/deputy_presiding_commissioner/TourOperatorReports.vue'
-          ),
-        meta: {
-          isMenu: true,
-        },
-      },
-      {
-        path: 'tour-operator-reports/:id',
-        name: 'deputy-presiding-commissioner_tour-operator-report_review',
-        component: () => import('@/components/deputy_presiding_commissioner/TourOperatorReport.vue'),
-        meta: {
-          isMenu: true     
-        },
-      },
+      // {
+      //   path: 'tour-operator-reports',
+      //   name: 'deputy-presiding-commissioner_tour-operator-reports',
+      //   component: () =>
+      //     import(
+      //       '@/components/deputy_presiding_commissioner/TourOperatorReports.vue'
+      //     ),
+      //   meta: {
+      //     isMenu: true,
+      //   },
+      // },
+      // {
+      //   path: 'tour-operator-reports/:id',
+      //   name: 'deputy-presiding-commissioner_tour-operator-report_review',
+      //   component: () => import('@/components/deputy_presiding_commissioner/TourOperatorReport.vue'),
+      //   meta: {
+      //     isMenu: true     
+      //   },
+      // },
       {
         path: 'votes-list',
         name: 'deputy-presiding-commissioner_votes-list',
