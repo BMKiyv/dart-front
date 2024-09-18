@@ -170,6 +170,10 @@ export default {
           isSortable: true,
         },
         {
+          name: 'comment',
+          isSortable: false,
+        },
+        {
           name: 'date_of_voting',
           isSortable: true,
           type: 'date',

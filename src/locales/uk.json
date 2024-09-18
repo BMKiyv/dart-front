@@ -216,7 +216,8 @@
     "categorization_request": "Заявка на категоризацію",
     "categorization_back": "Повернутись до перегляду заявки",
     "categorization_request_comments": "Загальна кількість коментарів",
-    "in_waiting": "В очікуванні"
+    "in_waiting": "В очікуванні",
+    "declined_comment_label": "Вкажіть причину"
   },
   "report": {
     "general_economic_indicators": "Загальні економічні показники",
@@ -671,7 +672,8 @@
     "tourism_tax__dynamic": "Динаміка",
     "tourism_tax__total_sum_growth": "%",
     "phone": "Телефон",
-    "certification_agency_full_name": "Орган сертифікації"
+    "certification_agency_full_name": "Орган сертифікації",
+    "comment": "Коментар"
   },
   "tooltip": {
     "readonly": "Переглянути",

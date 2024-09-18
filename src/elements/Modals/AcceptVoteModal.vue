@@ -9,6 +9,15 @@
           {{ $t(`voting.${chosenDecision}`) }}
         </Button>
       </div>
+      <TextField
+        v-if="chosenDecision === 'declined'"
+        class="accept__comment"
+        v-model="comment"
+        :title="$t('voting.declined_comment_label')"
+        isRequired
+        :isError="errors.comment"
+        @input="onCommentInput"
+      />
       <div class="accept__content">
         {{ $t('modals.voting_result_subtitle') }}
       </div>
@@ -26,11 +35,23 @@
 
 <script>
 import { mapGetters } from 'vuex';
+import TextField from '../TextField.vue';
 
 export default {
   data() {
-    return {};
+    return {
+      comment: '',
+
+      errors: {
+        comment: false,
+      }
+    };
   },
+
+  components: {
+    TextField,
+  },
+
   computed: {
     ...mapGetters('modal', [
       'getModalProps',
@@ -51,9 +72,23 @@ export default {
     async acceptHandler() {
       const { name, payload } = this.getModalHandler;
 
+      payload.comment = this.comment
+
+      if(this.getModalHandler.payload.vote === 'declined') {
+        if(!this.comment.length) {
+          this.errors.comment = true
+          
+          return false
+        }
+      }
+
       await this.$store.dispatch(name, payload);
       this.closeModal();
     },
+
+    onCommentInput(e) {
+      this.errors.comment = !this.comment.length ? true : false
+    }
   },
 };
 </script>
@@ -66,4 +101,8 @@ export default {
 .accept__content
   color: $gray
   margin-bottom: 60px
+
+::v-deep .accept__comment
+  input 
+    text-align: left
 </style>

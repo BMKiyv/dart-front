@@ -6,6 +6,7 @@ export default {
   number: 'minmax(15rem, 4fr)',
   submitted_at: 'minmax(15rem, 4fr)',
   voting_at: 'minmax(15rem, 4fr)',
+  comment: 'minmax(15rem, 6fr)',
   tooltip: '1fr',
   request_number: 'minmax(15rem, 4fr)',
   voting_commissioner: 'minmax(15rem, 8fr)',
