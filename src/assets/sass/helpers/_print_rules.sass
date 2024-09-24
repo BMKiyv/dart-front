@@ -6,13 +6,22 @@
     color: #000
     box-shadow: none
     text-shadow: none
-	
-  .profile__wrapper, .main__wrapper, .header__wrapper, .header__row-role, .profile__section
+
+  .header__row-role
+    padding: 0
+    margin-bottom: 0 !important
+    padding-bottom: 5mm !important
+
+  .header__wrapper
+    margin: 0
+    padding: 1.5cm 1.2cm 0 1.2cm
+
+  .main__wrapper, .profile__section
     margin: 0
     padding: 0
   
   .profile__wrapper
-    padding: 0
+    padding: 0 1.2cm
 
   html, body
     height: 297mm
@@ -42,10 +51,31 @@
   .header__title
     font-size: 12mm
     line-height: 12mm
-    margin-bottom: 0mm
+    margin-bottom: 0
+    padding-bottom: 0
   
   .profile__title, .profile__block, .profile__grid, .profile__subtitle
     margin-bottom: 10mm
+
+  div.categorisation__block
+    padding: 1cm 0 0cm 0
+
+  .profile__grid
+    margin-bottom: 0
+
+  .profile__section
+    page-break-inside: avoid
+
+  .profile__section:first-child
+    page-break-inside: auto
+
+  .profile__section h4
+    padding-top: 1cm
+    padding-bottom: 0 !important
+    margin-bottom: .5cm !important
+
+  .voting-date__block
+    page-break-inside: avoid
 
       
 
