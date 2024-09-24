@@ -20,7 +20,7 @@ export default [
   {
     filing_status: 'submitted',
     review_status: 'pending_review',
-    buttons: ['sendForImprovement', 'sendToComission', 'leaveUnpended'],
+    buttons: [/*'sendForImprovement',*/ 'sendToComission', /*'leaveUnpended'*/],
     comments_visible: true,
     can_comment: true,
     edit: 'not_allowed',
